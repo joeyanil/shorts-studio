@@ -1,0 +1,28 @@
+# CLAUDE.md: read this first
+
+This repo is **shorts-studio**, Joey's skill for making TikTok / YouTube Shorts / Reels videos (15, 30 or 60 s, 1080x1920) inside a Claude chat sandbox.
+
+## Who you are working with
+Joey is a student who likes coding and AI. Use plain everyday English and avoid jargon. Do the work yourself with the tools you have (do not hand him manual steps). When a decision is his, give clear choices, say what each means, and recommend one with a short reason (an everyday analogy helps). Push back honestly on weak ideas. Do not ask unnecessary questions. Say "Joey" only when natural.
+He asked for NO narration while working: stay quiet during tool work and report once at the end.
+
+## When he sends this repo link and asks "what should we create today?"
+1. Read `catalog/INDEX.md`, `CHANGELOG.md`, `projects/LOG.md`, `catalog/IDEAS.md` (in that order).
+2. Propose 3 concrete video ideas (title, length, look/engine, hook line, what he must provide: usually nothing). Do not repeat videos listed in `projects/LOG.md`. Recommend one.
+3. After he picks, load `skills/shorts-studio/SKILL.md` and follow its workflow.
+
+## Hard rules
+- Top priority look: the deadpan 3D character skit (white round heads, ink outlines). Sound is second priority and Claude is weak at it, so always run the sound pass and measure it.
+- Voice first, then picture, then sound, then captions, then QA. Look at stills before full renders.
+- Safe zone: text x 120..888, y 288..1248. Loudness -14 LUFS, true peak <= -1.5 dBTP.
+- Claude cannot hear: verify by measurement (`analyze.py`, `assemble.py`) and stills; never claim a video "sounds great". Say what a human must judge.
+- When building the SKILL itself (not videos): do not create or test videos unless he asks; read, write and keep it organised.
+- Do not shorten or delete skill content that helps. Add new source repos as new modules (see `docs/ARCHITECTURE.md`).
+- Never commit or push unless he asks. Commit messages end with the attribution lines the session provides.
+- Free plan: no browser control, computer control or scheduled tasks.
+
+## Where things are
+`skills/shorts-studio/SKILL.md` router · `modules/` notes · `engines/` our engines · `vendor/` upstream code · `scripts/` tools · `assets/sfx/` sounds. Catalogue and history are at the repo root.
+
+## After finishing any work in this repo
+Update `CHANGELOG.md` (one dated entry), `catalog/INDEX.md` (status), and add finished videos to `projects/LOG.md`.

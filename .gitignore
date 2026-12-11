@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+work/
+out/
+renders/
+*.part
+.DS_Store
+# big downloaded sample packs (fetch them when needed)
+**/core/audio/instruments/
