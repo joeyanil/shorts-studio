@@ -1,0 +1,29 @@
+# Friction
+
+[Friction](https://friction.graphics) is a powerful and versatile motion graphics application that allows you to create vector and raster animations for web and video.
+
+![Screenshot of Friction 1.0.0](https://friction.graphics/assets/screenshots/100/friction-100-linux-screenshot.png?v=2)
+
+## Documentation
+
+See https://friction.graphics/documentation for generic documentation.
+
+### Build instructions
+
+* [Linux](https://friction.graphics/documentation/source-linux.html)
+* [Windows](https://friction.graphics/documentation/source-windows.html)
+* [macOS](https://friction.graphics/documentation/source-macos.html)
+
+## License (GPL-3.0-only)
+
+Friction is copyright &copy; Ole-André Rodlie and contributors.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3.
+
+**This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the [GNU General Public License](LICENSE.md) for more details.**
+
+Friction is based on [enve](https://github.com/MaurycyLiebner/enve) - Copyright &copy; Maurycy Liebner and contributors.
+
+Third-party software may contain other OSS licenses, see 'Help' > 'About' > 'Licenses' in Friction.
+
+Source code for third-party software can be downloaded [here](https://download.friction.graphics/distfiles/).
