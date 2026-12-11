@@ -1,0 +1,11 @@
+/target/
+/crates/motionframe-web-worker/pkg/
+/crates/motionframe-web/dist/
+/crates/motionframe-web/static/
+/crates/motionframe-web/.worker-dir
+.DS_Store
+**/.DS_Store
+
+# macOS packaging outputs (scripts/package-macos.sh)
+/MotionFrame.app/
+/*.dmg
