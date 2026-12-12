@@ -1,0 +1,63 @@
+{
+ "_note": "30 s mini story. Music style: lofi (calm), comedy (bouncy), cinematic (dramatic), phonk (edit/hype). Silence the music 0.4 s before the turn if you want a punch line.",
+ "length": 30,
+ "voice": {
+  "file": "work/voice.wav",
+  "start": 0.3,
+  "gain_db": 0
+ },
+ "music": {
+  "style": "lofi",
+  "drop_at": 21,
+  "seed": 7,
+  "end": "hit",
+  "under_voice_db": -10,
+  "gain_db": -6
+ },
+ "sfx": [
+  {
+   "t": 0.2,
+   "name": "lib:whoosh:2",
+   "level": "normal"
+  },
+  {
+   "t": 5.0,
+   "name": "lib:ui-blip:1",
+   "level": "soft"
+  },
+  {
+   "t": 11.0,
+   "name": "lib:whoosh:3",
+   "level": "normal",
+   "note": "scene change"
+  },
+  {
+   "t": 14.5,
+   "name": "typing",
+   "level": "soft"
+  },
+  {
+   "t": 21.0,
+   "name": "lib:impact:2",
+   "level": "hit",
+   "note": "the turn"
+  },
+  {
+   "t": 29.4,
+   "name": "chime_up",
+   "level": "soft"
+  }
+ ],
+ "beds": [
+  {
+   "name": "room_tone",
+   "gain_db": -32,
+   "start": 0,
+   "end": 30
+  }
+ ],
+ "master": {
+  "lufs": -14,
+  "ceiling_dbtp": -1.5
+ }
+}

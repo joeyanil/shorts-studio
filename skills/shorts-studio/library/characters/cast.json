@@ -1,0 +1,336 @@
+{
+ "_about": "Character presets for engines/three3d. Pass opts to ctx.character(opts) inside a film (merged over the house base: white flat round head headR .3, dark-brown ink, noodle limbs, white mittens). All characters share one head size on purpose: differences come from clothes and hats only. Colours are used exactly as written (flatCloth). Options: jacket, jacket2, style:'tunic', civil, details[hoodie,vest,polo,buttons,belt,collar,tie,bow,pocket,sash], pattern[kind,colour] (stripes hstripes pinstripe plaid dots zigzag), hat(cap nonla boonie beret pith), hatCol, capBack, moust, knit, tieCol, btn, beltCol, collarCol. The first 13 (thua, chief, ti, extra1-10) are the original cast built into main.js and available as ctx.cast.*; the rest are ready-made modern presets (the last five are NEW and not yet visually checked: look at a still first).",
+ "named": {
+  "thua": {
+   "role": "hero boy: orange plaid buttoned shirt, red cap (reference boy)",
+   "opts": {
+    "jacket": "#ee7a10",
+    "jacket2": "#b85a08",
+    "style": "tunic",
+    "details": [
+     "buttons"
+    ],
+    "btn": "#6a3208",
+    "pattern": [
+     "plaid",
+     "#c95f06"
+    ],
+    "hat": "cap",
+    "hatCol": "#e43a2a"
+   }
+  },
+  "chief": {
+   "role": "older authority figure: brown pinstripe tunic, conical hat, moustache",
+   "opts": {
+    "jacket": "#8a5634",
+    "jacket2": "#5e3a22",
+    "style": "tunic",
+    "civil": true,
+    "details": [
+     "buttons",
+     "belt"
+    ],
+    "btn": "#f1e3c4",
+    "beltCol": "#3a2416",
+    "pattern": [
+     "pinstripe",
+     "#c08a5a"
+    ],
+    "hat": "nonla",
+    "moust": true
+   }
+  },
+  "ti": {
+   "role": "girl: yellow dotted top with pink scarf collar",
+   "opts": {
+    "jacket": "#f2cf2c",
+    "jacket2": "#c9a516",
+    "style": "tunic",
+    "details": [
+     "collar"
+    ],
+    "collarCol": "#ee5d9f",
+    "pattern": [
+     "dots",
+     "#f39ac2"
+    ]
+   }
+  }
+ },
+ "extras": {
+  "extra1": {
+   "role": "background crowd / coworker, colour variant 1",
+   "opts": {
+    "jacket": "#f39a1e",
+    "jacket2": "#c87414",
+    "details": [
+     "buttons",
+     "belt",
+     "tie"
+    ],
+    "pattern": [
+     "stripes",
+     "#ffffff"
+    ],
+    "btn": "#d9a83a",
+    "knit": false,
+    "style": "tunic",
+    "civil": true,
+    "tieCol": "#1d3c8f",
+    "hat": "nonla"
+   }
+  },
+  "extra2": {
+   "role": "background crowd / coworker, colour variant 2",
+   "opts": {
+    "jacket": "#f2cf2c",
+    "jacket2": "#c9a516",
+    "details": [
+     "buttons",
+     "bow"
+    ],
+    "pattern": [
+     "zigzag",
+     "#e0a60f"
+    ],
+    "btn": "#d9a83a",
+    "knit": false,
+    "style": "tunic",
+    "civil": true,
+    "tieCol": "#e8448a"
+   }
+  },
+  "extra3": {
+   "role": "background crowd / coworker, colour variant 3",
+   "opts": {
+    "jacket": "#e5483a",
+    "jacket2": "#b02e24",
+    "details": [
+     "belt",
+     "collar"
+    ],
+    "pattern": [
+     "stripes",
+     "#f6d2c9"
+    ],
+    "btn": "#d9a83a",
+    "knit": true,
+    "style": "tunic",
+    "civil": true,
+    "hat": "nonla"
+   }
+  },
+  "extra4": {
+   "role": "background crowd / coworker, colour variant 4",
+   "opts": {
+    "jacket": "#2fb3a6",
+    "jacket2": "#1f8379",
+    "details": [
+     "buttons",
+     "belt",
+     "tie"
+    ],
+    "pattern": [
+     "plaid",
+     "#16857a"
+    ],
+    "btn": "#d9a83a",
+    "knit": false,
+    "style": "tunic",
+    "civil": true,
+    "tieCol": "#f2cf2c",
+    "hat": "nonla"
+   }
+  },
+  "extra5": {
+   "role": "background crowd / coworker, colour variant 5",
+   "opts": {
+    "jacket": "#6cc04a",
+    "jacket2": "#4a9431",
+    "details": [
+     "pocket",
+     "bow"
+    ],
+    "pattern": [
+     "dots",
+     "#3d8a24"
+    ],
+    "btn": "#d9a83a",
+    "knit": false,
+    "style": "tunic",
+    "civil": true,
+    "tieCol": "#ffffff"
+   }
+  },
+  "extra6": {
+   "role": "background crowd / coworker, colour variant 6",
+   "opts": {
+    "jacket": "#9a6ad6",
+    "jacket2": "#6e46a6",
+    "details": [
+     "buttons",
+     "sash"
+    ],
+    "pattern": [
+     "hstripes",
+     "#c5a6ef"
+    ],
+    "btn": "#d9a83a",
+    "knit": true,
+    "style": "tunic",
+    "civil": true,
+    "hat": "nonla"
+   }
+  },
+  "extra7": {
+   "role": "background crowd / coworker, colour variant 7",
+   "opts": {
+    "jacket": "#f27fb2",
+    "jacket2": "#c4558a",
+    "details": [
+     "sash",
+     "belt",
+     "tie"
+    ],
+    "pattern": [
+     "plaid",
+     "#ffffff"
+    ],
+    "btn": "#d9a83a",
+    "knit": false,
+    "style": "tunic",
+    "civil": true,
+    "tieCol": "#c8352f",
+    "hat": "nonla"
+   }
+  },
+  "extra8": {
+   "role": "background crowd / coworker, colour variant 8",
+   "opts": {
+    "jacket": "#3f8de0",
+    "jacket2": "#2a65a8",
+    "details": [
+     "buttons",
+     "bow"
+    ],
+    "pattern": [
+     "pinstripe",
+     "#bcd8f7"
+    ],
+    "btn": "#d9a83a",
+    "knit": false,
+    "style": "tunic",
+    "civil": true,
+    "tieCol": "#f2cf2c"
+   }
+  },
+  "extra9": {
+   "role": "background crowd / coworker, colour variant 9",
+   "opts": {
+    "jacket": "#f6efe0",
+    "jacket2": "#cfc4ad",
+    "details": [
+     "pocket",
+     "belt"
+    ],
+    "pattern": [
+     "hstripes",
+     "#e7a54c"
+    ],
+    "btn": "#d9a83a",
+    "knit": true,
+    "style": "tunic",
+    "civil": true,
+    "hat": "nonla"
+   }
+  },
+  "extra10": {
+   "role": "background crowd / coworker, colour variant 10",
+   "opts": {
+    "jacket": "#c9874a",
+    "jacket2": "#94602f",
+    "details": [
+     "buttons",
+     "collar",
+     "tie"
+    ],
+    "pattern": [
+     "dots",
+     "#f6efe0"
+    ],
+    "btn": "#d9a83a",
+    "knit": false,
+    "style": "tunic",
+    "civil": true,
+    "tieCol": "#2f6b3a",
+    "hat": "nonla"
+   }
+  }
+ },
+ "modern": {
+  "hero_hoodie": {
+   "role": "modern deadpan guy: blue hoodie, red cap worn backwards (the smoke/paycut hero)",
+   "opts": {
+    "jacket": "#3d5a9c",
+    "jacket2": "#2d4478",
+    "details": [
+     "hoodie"
+    ],
+    "hat": "cap",
+    "hatCol": "#e43a2a",
+    "capBack": true
+   }
+  },
+  "boss_vest": {
+   "role": "office boss: grey vest with tie",
+   "opts": {
+    "jacket": "#6b7280",
+    "jacket2": "#4b5563",
+    "details": [
+     "vest",
+     "collar",
+     "tie"
+    ],
+    "tieCol": "#c8352f",
+    "pattern": [
+     "pinstripe",
+     "#9ca3af"
+    ]
+   }
+  },
+  "clerk_polo": {
+   "role": "shop clerk: green polo, name-tag pocket",
+   "opts": {
+    "jacket": "#2f9e6a",
+    "jacket2": "#1f7a4f",
+    "details": [
+     "polo",
+     "pocket"
+    ]
+   }
+  },
+  "intern_beanie": {
+   "role": "intern: yellow knit sweater, beanie-style hat",
+   "opts": {
+    "jacket": "#f2cf2c",
+    "jacket2": "#c9a516",
+    "knit": true,
+    "hat": "beret",
+    "hatCol": "#2a2a2a"
+   }
+  },
+  "explorer_pith": {
+   "role": "explorer/doctor-know-it-all: tan shirt, pith helmet",
+   "opts": {
+    "jacket": "#c9a36a",
+    "jacket2": "#9c7a45",
+    "details": [
+     "pocket",
+     "belt"
+    ],
+    "hat": "pith",
+    "hatCol": "#e8d9b0"
+   }
+  }
+ }
+}

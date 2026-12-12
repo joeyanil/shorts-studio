@@ -1,0 +1,63 @@
+{
+ "_note": "60 s story/explainer. Two music sections: set drop_at on the main turn (~70%). Add 1 sfx per visible action; keep beds under everything.",
+ "length": 60,
+ "voice": {
+  "file": "work/voice.wav",
+  "start": 0.3,
+  "gain_db": 0
+ },
+ "music": {
+  "style": "cinematic",
+  "drop_at": 42,
+  "seed": 7,
+  "end": "hit",
+  "under_voice_db": -10,
+  "gain_db": -6
+ },
+ "sfx": [
+  {
+   "t": 0.2,
+   "name": "lib:whoosh:1",
+   "level": "normal"
+  },
+  {
+   "t": 8.0,
+   "name": "lib:transition:1",
+   "level": "normal"
+  },
+  {
+   "t": 20.0,
+   "name": "lib:riser:1",
+   "level": "normal",
+   "note": "builds to the turn"
+  },
+  {
+   "t": 42.0,
+   "name": "lib:impact:1",
+   "level": "hit",
+   "note": "main turn"
+  },
+  {
+   "t": 50.0,
+   "name": "lib:whoosh:4",
+   "level": "normal"
+  },
+  {
+   "t": 59.2,
+   "name": "ding",
+   "level": "soft"
+  }
+ ],
+ "beds": [
+  {
+   "name": "room_tone",
+   "gain_db": -32,
+   "start": 0,
+   "end": 60
+  }
+ ],
+ "master": {
+  "lufs": -14,
+  "ceiling_dbtp": -1.5
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "_note": "15 s gag. Voice 40-55 words starting at 0.3 s. Move every t to your own beat times (voice.words.json). Sfx names: synth names from `soundlab.py list` or lib:<category>[:n] or file:path.wav",
+ "length": 15,
+ "voice": {
+  "file": "work/voice.wav",
+  "start": 0.3,
+  "gain_db": 0
+ },
+ "music": {
+  "style": "comedy",
+  "drop_at": 9.5,
+  "seed": 7,
+  "end": "hit",
+  "under_voice_db": -10,
+  "gain_db": -6
+ },
+ "sfx": [
+  {
+   "t": 0.25,
+   "name": "lib:whoosh:1",
+   "level": "normal",
+   "note": "hook enters"
+  },
+  {
+   "t": 3.2,
+   "name": "pop",
+   "level": "soft"
+  },
+  {
+   "t": 6.8,
+   "name": "record_scratch",
+   "level": "hit",
+   "note": "the 'wait what' stop"
+  },
+  {
+   "t": 9.5,
+   "name": "boom",
+   "level": "hit",
+   "note": "on the turn (same time as music drop_at)"
+  },
+  {
+   "t": 14.6,
+   "name": "ding",
+   "level": "soft",
+   "note": "tail"
+  }
+ ],
+ "beds": [
+  {
+   "name": "room_tone",
+   "gain_db": -32,
+   "start": 0,
+   "end": 15
+  }
+ ],
+ "master": {
+  "lufs": -14,
+  "ceiling_dbtp": -1.5
+ }
+}
