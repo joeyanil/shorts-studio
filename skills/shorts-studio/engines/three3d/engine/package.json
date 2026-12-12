@@ -9,9 +9,9 @@
     "render": "node render.cjs out/video.mp4 1080 1920 30"
   },
   "dependencies": {
-    "three": "0.170.0",
-    "postprocessing": "6.39.6",
     "n8ao": "2.0.1",
-    "puppeteer-core": "23.11.1"
+    "postprocessing": "6.39.6",
+    "puppeteer-core": "^26.1.0",
+    "three": "0.170.0"
   }
 }
