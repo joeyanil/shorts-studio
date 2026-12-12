@@ -12,6 +12,7 @@ Everything here is ready to copy into a new video. Paths are inside `skills/shor
 | Sample films | `engines/three3d/engine/films/paycut.js` (15 s worked example), `smoke.js` (4 s minimal) | Copy as a starting point |
 | Fonts | `engines/three3d/engine/film/Anton.ttf`, `Inter-Black.otf`; more via `vendor/lemo-opuscar/tools/fonts_npm.sh` | Captions and titles |
 | Cue sheets (15/30/60 s) | `library/cue-sheets/*.json` | Starting sound mixes for `soundlab.py mix` |
+| Music tracks (finished, reusable) | `library/music/INDEX.md` | Background music and songs made before: check here first |
 | Story template | `library/scripts/deadpan-story-template.md` | Writing the script |
 | Sound effects (CC0) | `assets/sfx/`, `assets/sfx/TOP-PICKS.md` | Whooshes, impacts, ui, meme sounds |
 | Film styles (99) | `vendor/lemo-opuscar/styles/` | Looks to borrow (palette, camera, type) |
