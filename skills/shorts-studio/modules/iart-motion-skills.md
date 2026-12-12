@@ -100,7 +100,7 @@ draw back-to-front explicitly, claim() every text box so layout-check prints CLE
 Use this engine for: poetic/ambient pieces, hand-drawn explainers, diagrams, anything that must look 2D. Use the 3D engine for the deadpan 3D-character look.
 For the music of such films prefer OUR soundlab (richer, measured); window.SCORE is the fallback when the film must be one self-contained HTML.
 
-## 9. OTHER PACKS - what they add (read their SKILL.md only if the job calls for it; paths in /tmp/src/iart-packs/<pack>/skills/*)
+## 9. OTHER PACKS - what they add (read their SKILL.md only if the job calls for it; paths in vendor/iart-motion-skills/packs/<pack>/skills/*)
 - webgl-animation: threejs-animation (GLTF clip crossfade, instancing, camera lerp), particle-system (confetti/snow/sparks, curl-noise flow fields), shader-glsl (dissolve, displacement, glitch, chromatic aberration) -> usable as HTML pages in our frame renderer (SwiftShader WebGL works, slow for heavy shaders).
 - data-animation: chart-animation (bar-chart race from CSV), animated-infographic, presentation-video. generative-illustration: slow poetic loops. ad-video / ecommerce: promo structure (problem-benefit-proof-CTA).
 - tiktok lower-thirds + countdown-video: small overlays; digit-flip countdown reference.

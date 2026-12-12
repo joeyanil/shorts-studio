@@ -33,7 +33,7 @@ The closest thing in the whole collection to Joey's top priority: a viral "story
 - SOUND: we generate music/SFX with soundlab instead of ElevenLabs (cost + not available): feed `sound.json`-style cue lists into engines/soundlab (their sound.json events: file, peak time, peak offset, gain, trim, fade; times can reference WORDS like `"went+0.12"`; our cue sheet uses seconds, so convert via the words table).
 - VOICE: Kokoro (offline) instead of ElevenLabs. Joey's own voice is still better: ask once.
 - "Never copy their characters/lines/music/fonts": same in our skill. Cast, world, colours, fonts, music are Joey's.
-- Time: their loop ran hours; here sessions are interactive. Do 3-6 focused rounds at a time and show contact sheets (`scripts/sheet.py`, `side.py`) to Joey.
+- Time: their loop ran hours; here sessions are interactive. Do 3-6 focused rounds at a time and show contact sheets (`vendor/style-short/kit/scripts/sheet.py`, `side.py`) to Joey.
 
 ## SOUND (references/sound.md, condensed)
 Bed = one steady instrumental from first frame to last, under the voice the whole time, set by MEASURED bed-under-voice (reverse-video's meter; start 20-22 LU, their own testing: LUFS alone left the bed 6-10 dB too quiet unnoticed for 131 rounds). Effects: as many as theirs, peak on the action frame, under the music. Music cues in ElevenLabs drift (fade in/out): ask for +10 s, find the steady part, loop on a bar line with 0.25 s crossfade: our musicgen makes exact loops, no such trouble.

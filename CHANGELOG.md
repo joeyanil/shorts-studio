@@ -2,6 +2,13 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-12: Audit, security fixes, reusable library
+- Security: bumped vulnerable packages (three3d engine puppeteer-core 23 -> 26 with start-check, Remotion 4.0.549 in style-short and claude-shorts, zod 4), removed two old pnpm lockfiles. npm audit now reports 0 on every lockfile.
+- New `skills/shorts-studio/library/`: 18 character presets (`characters/cast.json` + `lineup.jpg`), prop catalogue (140 Kenney + 53 KayKit), 15/30/60 s cue-sheet templates (the 15 s one mix-tested), deadpan story template, `library/INDEX.md`.
+- New sample film `cast-lineup.js` (character contact sheet). The last 5 presets are new and unchecked visually.
+- New `scripts/srt_to_words.py`: transcript/SRT -> word times for captions (no Whisper here); tested with captions.py.
+- Docs: `catalog/WHAT-EACH-REPO-DOES.md` (plain English per repo), `catalog/START-HERE.md`; fixed wrong paths and a non-existent `--align` flag in modules.
+
 ## 2026-12-11: Repo structure + final sync
 - Added root docs: README, CLAUDE.md, catalog (INDEX, IDEAS), projects/LOG.md, docs/ARCHITECTURE.md so any Claude given the repo link can see what exists and suggest ideas.
 - Wrote the master `SKILL.md` router (looks table, workflow, specs, safe zone, QA, limits, licences).

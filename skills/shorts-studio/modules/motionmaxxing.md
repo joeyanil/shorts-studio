@@ -15,13 +15,13 @@ A director's brain plus a deterministic HTML/GSAP engine for motion-graphics fil
 ## TESTED HERE (sandbox, 2026-12-10)
 | Piece | Result |
 |---|---|
-| `scripts/providers.sh` | ready: true (Chrome /usr/bin/google-chrome, ffmpeg 6.1.1, node 22, numpy/PIL). ElevenLabs key: none. Codex image generation: none. HyperFrames: not installed. |
-| `scripts/render.mjs` | needs `CHROME_PATH=/usr/bin/google-chrome`. Selftest page still in 0.9 s. A 2 s range of the demo at `--scale 0.5` -> 960x540, 60 frames, ~7.5 fps render speed (so a 30 s 1080p film ~ 3-6 min, a 15 s ~ 2-3 min; DOM pages are fast, WebGL slower). Writes `<out>.events.json`. |
+| `vendor/motionmaxxing/scripts/providers.sh` | ready: true (Chrome /usr/bin/google-chrome, ffmpeg 6.1.1, node 22, numpy/PIL). ElevenLabs key: none. Codex image generation: none. HyperFrames: not installed. |
+| `vendor/motionmaxxing/scripts/render.mjs` | needs `CHROME_PATH=/usr/bin/google-chrome`. Selftest page still in 0.9 s. A 2 s range of the demo at `--scale 0.5` -> 960x540, 60 frames, ~7.5 fps render speed (so a 30 s 1080p film ~ 3-6 min, a 15 s ~ 2-3 min; DOM pages are fast, WebGL slower). Writes `<out>.events.json`. |
 | Vertical | `Motion.film({width:1080,height:1920})` is honoured: render.mjs reported `page: 1080x1920`, still verified by eye. USE `templates/film-vertical.html` (ours: 1080x1920, safe zone comment, headline 96 px with 120 px side padding so it stays inside x 120..960). |
-| `scripts/look.py` | works (sheet.jpg, cuts, shots, gates G0/G2/G3, motion band). On the 2 s demo clip: G0 PASS, G2 PASS, G3 FAIL (ends mid-motion, expected for a clip). |
-| `scripts/lint.mjs` | works: GATE G5 PASS on the demo. |
-| `scripts/sync.mjs` | works with ANY words.json `[{"word","start","end"}]` (3 test words -> frame table with onset = start - 2 f). |
-| `scripts/mix.py` | works with local files: `--vo clip@t --music m.wav --events ev.json --duck --out mix.wav` -> -14.0 LUFS, duck 9.0 dB measured OK, true peak -10.9 on the test. (Its true-peak target is -1 dBTP; we then still pass the result through scripts/assemble.py for our -1.5 dBTP ceiling.) |
+| `vendor/motionmaxxing/scripts/look.py` | works (sheet.jpg, cuts, shots, gates G0/G2/G3, motion band). On the 2 s demo clip: G0 PASS, G2 PASS, G3 FAIL (ends mid-motion, expected for a clip). |
+| `vendor/motionmaxxing/scripts/lint.mjs` | works: GATE G5 PASS on the demo. |
+| `vendor/motionmaxxing/scripts/sync.mjs` | works with ANY words.json `[{"word","start","end"}]` (3 test words -> frame table with onset = start - 2 f). |
+| `vendor/motionmaxxing/scripts/mix.py` | works with local files: `--vo clip@t --music m.wav --events ev.json --duck --out mix.wav` -> -14.0 LUFS, duck 9.0 dB measured OK, true peak -10.9 on the test. (Its true-peak target is -1 dBTP; we then still pass the result through scripts/assemble.py for our -1.5 dBTP ceiling.) |
 | `voice.py` (ElevenLabs VO / SFX / music), `imagegen.py` (Codex image gen), `vo-local` (macOS `say`) | NOT available here. Substitutes below. |
 | `brand.mjs` (capture a site: colours, fonts, logo, screenshots) | not run: needs live site access from Chrome; many sites are blocked in the sandbox. If Joey gives a brand, ask him for logo/colours/screenshots instead, or try it and fall back. |
 | hero3d (Three.js hero object) | present, not run: WebGL on software GL ~ several fps; render only the hero beat with `--from/--to`. |

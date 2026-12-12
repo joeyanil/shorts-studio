@@ -26,7 +26,7 @@ Establish crane-down (24-28 mm) → hero low angle slow push (38 mm, shallow DOF
 - Grades: dim (default, exposure .42, sat 1.2, contrast 1.22, warm .07, vignette .55), bright, night. Frame luma ~100-130/255; the head is the brightest thing.
 - Characters are tall (heads ~2.2 m): aim the camera with `headC(c)`.
 - Look defaults: headR .3, ink 4.5 px #2a1612, noodle limbs, white mittens. Differences come from clothes and hats, never head size.
-- Sets: office (default), home (`&set=home`), track. Props: Kenney 141 + KayKit 53.
+- Sets: office (default), home (`&set=home`), track. Props: Kenney 140 + KayKit 53.
 - Budget: run `node bench.cjs "&film=<name>" 540 960` first; software GL is slow, so a 15-30 s film is a long background render. Use `--workers 2`, resumable.
 
 ## GOTCHAS

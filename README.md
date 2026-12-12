@@ -21,6 +21,8 @@ CLAUDE.md                 rules for any Claude working in this repo
 README.md                 this file
 CHANGELOG.md              what was built and when
 catalog/INDEX.md          every engine and module: type, status, what it is good for
+catalog/START-HERE.md      how Joey uses this repo (start here)
+catalog/WHAT-EACH-REPO-DOES.md  plain-English guide to every source repo
 catalog/IDEAS.md          video formats, hooks and ready-to-build ideas per engine
 projects/LOG.md           log of finished videos (add one line per video)
 docs/ARCHITECTURE.md      how the pieces fit, folder conventions, how to add a new source repo
@@ -29,6 +31,7 @@ skills/shorts-studio/     THE SKILL
   modules/                one note per source repo or method (purpose, recipes, numbers, gotchas)
   engines/three3d/        our 3D character engine (three.js) and film API
   engines/soundlab/       voice (Kokoro), music, SFX, mixer, analyzer
+  library/                reusable characters, props, cue sheets, templates
   vendor/                 full upstream code of each source repo (heavy media removed)
   scripts/                setup, doctor, assemble, captions, mocap converter
   assets/sfx/             CC0 and credited sound effects

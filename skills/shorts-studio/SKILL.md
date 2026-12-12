@@ -54,7 +54,7 @@ If two looks fit, pick the lighter one (render time matters: 3D software GL is s
 
 1. **Brief** (one line): topic, length, look, where it will post. Default 1080x1920, 30 fps, H.264, AAC.
 2. **Story/script** before pictures. Count words: ~4 words per second (15 s ~ 55 words, 30 s ~ 110, 60 s ~ 220; shorter for gags). Structure for retention: hook in the first 1-2 s (state the odd claim as a fact, or a visual shock), one idea per beat, a turn near 70%, a payoff, last line cut mid-sentence or a callback so it loops. Nothing important in the first 3 s except the hook. Details: `modules/three3d-shorts.md` (deadpan formula), `modules/iart-motion-skills.md` (retention craft).
-3. **Voice first** (it fixes timing): `engines/soundlab/voice.py` (Kokoro) writes `voice.wav` + `voice.words.json` (word times). With a real recording use `scripts/captions.py --align` or ask for a transcript (no Whisper).
+3. **Voice first** (it fixes timing): `engines/soundlab/voice.py` (Kokoro) writes `voice.wav` + `voice.words.json` (word times). With a real recording ask for a transcript or SRT (no Whisper here) and run `scripts/srt_to_words.py`.
 4. **Shot plan**: list beats with time, picture, sound event. Every beat has a size, angle and a motivated move; 2-3.5 s per shot in skits; a cut or change every 1-3 s in 15-30 s shorts.
 5. **Build the pictures in the chosen engine**. Draft small and cheap (540x960, `--fast`), LOOK at 3 stills with Read (framing, safe zone, faces, contrast) before any full render. Render the full size once, in the background if long (resumable).
 6. **Sound pass** (`modules/sound-studio.md`): music bed (style + drop on the turn), effects on every visible action (whoosh before, impact on, tick for UI), room tone, silence before the punch line. Mix with `soundlab.py mix` cue sheet; run `analyze.py` and look at its PNG.
@@ -113,10 +113,13 @@ modules/              one note per source repo / method: PURPOSE, WHEN, RECIPES,
 engines/three3d/      our 3D character engine (three.js) + FILM-API.md + films/ + render_farm.cjs
 engines/soundlab/     voice (Kokoro), music (8 styles), 60+ SFX, mixer, analyzer
 vendor/<name>/        full upstream code + docs of each source repo (heavy media removed)
-scripts/              setup.sh, doctor.py, assemble.py, captions.py, mocap_to_film.py
+library/              reusable blocks: 18 character presets + sheet, prop catalogue, cue-sheet templates, story template (see library/INDEX.md)
+scripts/              setup.sh, doctor.py, assemble.py, captions.py, srt_to_words.py, mocap_to_film.py
 assets/sfx/           CC0 + credited sound effects with manifest
 ```
 
 NOTE on `UPSTREAM-SKILL.md`: a skill may contain only one `SKILL.md`, so every upstream repo's own SKILL.md is stored as `vendor/<name>/.../UPSTREAM-SKILL.md`. Whenever a module says "SKILL.md" about a vendored repo, read that `UPSTREAM-SKILL.md`.
+
+BEFORE making anything new (a character, prop, cue sheet, script), look in `library/INDEX.md`: reuse first, and add new good pieces there.
 
 Rule of thumb for reading: SKILL.md (this) -> the module row from the router -> the engine's own SKILL.md/README under `vendor/<name>/` only for details you need. Our conventions (safe zone, loudness, caption position, voice first) override any upstream default.
