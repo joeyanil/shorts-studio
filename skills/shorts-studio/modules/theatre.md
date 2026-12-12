@@ -29,7 +29,7 @@ Verified here: `npm i @theatre/core@0.7.2`, sampling at 0/0.5/1/... returns exac
 - `@theatre/r3f` integrates with react-three-fiber: not used (our 3D engine is plain three.js).
 
 ## SKIPPED
-Studio UI, r3f bindings, sync-server, the monorepo itself (only LICENSE, README and the basic-dom example kept in `vendor/theatre-reference/`).
+Studio UI, r3f bindings, sync-server, the monorepo itself (only LICENSE, README and our sampling helper kept in `vendor/theatre-reference/`).
 
 ## CREDIT
 theatre-js/theatre (core Apache-2.0, studio AGPL-3.0). Helper `theatre_sample.cjs` is ours.
