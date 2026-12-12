@@ -10,7 +10,11 @@ git clone --filter=blob:none --depth 1 --sparse https://github.com/joeyanil/shor
 cd ~/shorts-studio && git sparse-checkout set catalog docs projects skills/shorts-studio/scripts skills/shorts-studio/modules skills/shorts-studio/library
 sh skills/shorts-studio/scripts/get_repo.sh <profiles>      # adds parts, pulls latest
 ```
-(With a token add `-c http.extraHeader="Authorization: Basic $(printf 'x-access-token:%s' $GH_TOKEN | base64 -w0)"` to the git commands: `get_repo.sh` does this for you when `GH_TOKEN` is set.)
+The repo is **private**, so the first clone needs the key. Set it for the shell with environment variables (nothing is written to disk):
+```
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader GIT_CONFIG_VALUE_0="Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+```
+`get_repo.sh` and `save_project.sh` do this for you whenever `GH_TOKEN` is set. Tested 2026-12-13: core clone = 0.7 MB, `three3d sound` adds up to 22 MB.
 
 | Job | Profiles | Size added |
 |---|---|---|

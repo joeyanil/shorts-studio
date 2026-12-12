@@ -39,11 +39,14 @@ for p in "$@"; do
     *) echo "unknown profile: $p (see the header of this script)"; exit 1;;
   esac
 done
-if [ -n "$GH_TOKEN" ]; then H="Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; GIT="git -c http.extraHeader=$H"; else GIT="git"; fi
+GIT=git
+if [ -n "$GH_TOKEN" ]; then   # token used only through environment variables, never written to disk
+  export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader GIT_CONFIG_VALUE_0="Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+fi
 if [ -d "$DEST/.git" ]; then
-  cd "$DEST"; $GIT pull -q --ff-only origin main 2>&1 | tail -2 || true
+  cd "$DEST"; $GIT pull -q --ff-only origin main || echo "(could not update: continuing with the copy on disk)"
 else
-  $GIT clone -q --filter=blob:none --depth 1 --sparse "$URL" "$DEST" 2>&1 | tail -2
+  $GIT clone -q --filter=blob:none --depth 1 --sparse "$URL" "$DEST" || { echo "clone failed. The repo is private: export GH_TOKEN=<key Joey gives> and run again (or ask Joey for a key)."; exit 1; }
   cd "$DEST"
 fi
 git config user.name  >/dev/null 2>&1 || git config user.name  "Joey"
