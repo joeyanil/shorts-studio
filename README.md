@@ -25,6 +25,13 @@ catalog/START-HERE.md      how Joey uses this repo (start here)
 catalog/WHAT-EACH-REPO-DOES.md  plain-English guide to every source repo
 catalog/IDEAS.md          video formats, hooks and ready-to-build ideas per engine
 projects/LOG.md           log of finished videos (add one line per video)
+projects/<date-slug>/     one working folder per video or song (source, audio, music, renders, notes)
+docs/GUIDE.md             detailed playbook: session start, working loop, music/songs, engine choice
+docs/REPO-MANAGEMENT.md   sparse clone, folder rules, saving/pushing, what to commit, adding repos
+docs/TEST-FIRST.md        the rule: probe before saying a tool will not work (cheap tests)
+docs/MODULE-TEMPLATE.md   checklist to add a new source repo
+docs/ROADMAP.md           next rounds (sound hearing, new repos)
+catalog/PATHS.md          which folders/profile each job needs, with sizes
 docs/ARCHITECTURE.md      how the pieces fit, folder conventions, how to add a new source repo
 skills/shorts-studio/     THE SKILL
   SKILL.md                router + workflow + specs (start here)

@@ -2,6 +2,12 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-13
+- Added working-folder system: `projects/<date-slug>/` via `scripts/new_project.sh`; `scripts/save_project.sh` commits and pushes finished work (size guards, no frames).
+- Added `scripts/get_repo.sh` (sparse clone with profiles) and `catalog/PATHS.md` (sizes per job).
+- Added TEST-FIRST rule: `scripts/probe.sh`, `docs/TEST-FIRST.md`; rule in CLAUDE.md and SKILL.md.
+- Added `docs/GUIDE.md`, `REPO-MANAGEMENT.md`, `MODULE-TEMPLATE.md`, `ROADMAP.md`; `library/music/`.
+
 ## 2026-12-12: Audit, security fixes, reusable library
 - Security: bumped vulnerable packages (three3d engine puppeteer-core 23 -> 26 with start-check, Remotion 4.0.549 in style-short and claude-shorts, zod 4), removed two old pnpm lockfiles. npm audit now reports 0 on every lockfile.
 - New `skills/shorts-studio/library/`: 18 character presets (`characters/cast.json` + `lineup.jpg`), prop catalogue (140 Kenney + 53 KayKit), 15/30/60 s cue-sheet templates (the 15 s one mix-tested), deadpan story template, `library/INDEX.md`.

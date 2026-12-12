@@ -18,11 +18,17 @@ He asked for NO narration while working: stay quiet during tool work and report 
 - Claude cannot hear: verify by measurement (`analyze.py`, `assemble.py`) and stills; never claim a video "sounds great". Say what a human must judge.
 - When building the SKILL itself (not videos): do not create or test videos unless he asks; read, write and keep it organised.
 - Do not shorten or delete skill content that helps. Add new source repos as new modules (see `docs/ARCHITECTURE.md`).
-- Never commit or push unless he asks. Commit messages end with the attribution lines the session provides.
+- **Saving:** when a piece of work is finished or reaches a good stopping point, SAVE IT TO GITHUB in the same session with `skills/shorts-studio/scripts/save_project.sh "message"` (needs the key `GH_TOKEN` Joey gives; ask in one line if missing; remind him to delete the key afterwards). He has asked for this: finished work must persist in the repo. Never force-push. Do not push half-broken skill changes. Commit messages end with the attribution lines the session provides.
+- **TEST FIRST (strong rule):** never say a tool "won't work in the sandbox" without running `sh skills/shorts-studio/scripts/probe.sh` (cheap, seconds). Believe the probe, try one fix, and only then report exactly what failed. See `docs/TEST-FIRST.md`. Keep tests tiny: no video renders, outputs through `tail`.
+- **Do not clone the whole repo.** Sparse clone core, then add only the profiles the job needs: `docs/REPO-MANAGEMENT.md`, `catalog/PATHS.md`, `scripts/get_repo.sh`.
+- Work lives in `projects/YYYY-MM-DD-slug/` (made by `new_project.sh`): source, audio, music, renders, notes, so any session can resume. Reusable pieces go to `library/` (music in `library/music/`).
 - Free plan: no browser control, computer control or scheduled tasks.
+
+## Detailed guides
+`docs/GUIDE.md` (session playbook, music/songs, engine choice) · `docs/REPO-MANAGEMENT.md` (sparse clone, folders, saving, what to commit) · `docs/TEST-FIRST.md` · `docs/MODULE-TEMPLATE.md` (add a new repo) · `docs/ROADMAP.md` · `catalog/PATHS.md`.
 
 ## Where things are
 `skills/shorts-studio/SKILL.md` router · `modules/` notes · `engines/` our engines · `vendor/` upstream code · `scripts/` tools · `assets/sfx/` sounds. Catalogue and history are at the repo root.
 
 ## After finishing any work in this repo
-Update `CHANGELOG.md` (one dated entry), `catalog/INDEX.md` (status), and add finished videos to `projects/LOG.md`.
+Update `CHANGELOG.md` (one dated entry), `catalog/INDEX.md` (status), add finished videos to `projects/LOG.md`, then `save_project.sh`.

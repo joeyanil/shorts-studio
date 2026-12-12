@@ -11,6 +11,9 @@ Paths are inside `skills/shorts-studio/`. "Type" tells you what the thing is: EN
 | scripts/assemble.py, captions.py | TOOL | READY | Frames + audio + word-pop captions -> checked mp4 | SKILL.md |
 | scripts/mocap_to_film.py | TOOL | READY (synthetic-tested) | FreeMoCap body data -> character hand/hip targets | modules/freemocap.md |
 | scripts/setup.sh, doctor.py | TOOL | READY | Session setup and health check | SKILL.md |
+| scripts/probe.sh | TOOL | READY (tested) | TEST FIRST: tiny checks that tools work in the sandbox | docs/TEST-FIRST.md |
+| scripts/get_repo.sh | TOOL | READY | Sparse clone: core + only the profiles a job needs | docs/REPO-MANAGEMENT.md |
+| scripts/new_project.sh, save_project.sh | TOOL | READY | Project folder per video/song; commit + push finished work | docs/GUIDE.md |
 | scripts/srt_to_words.py | TOOL | READY | Transcript/SRT -> word times for captions (no Whisper) | modules/sound-studio.md |
 | library/ | ASSETS | READY | 18 characters, prop catalogue, cue sheets, story template | library/INDEX.md |
 | assets/sfx | SOUND assets | READY | CC0/credited effects: whoosh, impact, ui, ghost-cc0 meme sounds | modules/sound-studio.md |

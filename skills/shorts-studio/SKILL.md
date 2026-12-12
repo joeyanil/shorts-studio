@@ -11,9 +11,12 @@ If this skill sits in a GitHub repo, `CLAUDE.md`, `README.md`, `CHANGELOG.md` an
 
 ## 0. First 60 seconds of any session
 
+0. **Get only what you need.** If the repo is not on disk, sparse-clone core and add profiles for the chosen route (`sh scripts/get_repo.sh three3d sound`; see `docs/REPO-MANAGEMENT.md`, `catalog/PATHS.md`). Never clone all 120 MB unless a job needs it.
+0b. **TEST FIRST.** Never say a tool will not work in the sandbox before running `sh scripts/probe.sh` (seconds, tiny output). Believe it; try one fix; then report exactly what failed (`docs/TEST-FIRST.md`).
+0c. **Start a project folder** for any video or song: `sh scripts/new_project.sh <slug> <look>` -> `projects/YYYY-MM-DD-slug/` (source, audio, music, renders, notes). **Save finished work to GitHub** with `sh scripts/save_project.sh "message"` (needs `GH_TOKEN`, the key Joey gives; ask once if missing). Reusable pieces go to `library/` (music in `library/music/`).
 1. `bash scripts/setup.sh` (installs Kokoro voice + python packages; ~1-2 min) then `python3 scripts/doctor.py`. Fix what it reports.
 2. Environment for engines (set per shell): `CHROME_PATH=/usr/bin/google-chrome`, `CHROME_BIN=/usr/bin/google-chrome REMOTION_GL=swangle` (Remotion), `PLAYWRIGHT_CHROME=/usr/bin/google-chrome LEMO_ANGLE=swiftshader` (lemo), `LEMO_OLD_FFMPEG=1`.
-3. Work in a scratch folder (`work/`), never edit upload originals; install node engines only for the engine you pick: `bash scripts/setup.sh --only <name>`.
+3. Work inside the project folder (scratch frames in its `frames/`), never edit upload originals; install node engines only for the engine you pick: `bash scripts/setup.sh --only <name>`.
 4. Sandbox facts: Linux 2 CPUs, ~6 GB RAM, no GPU, ffmpeg 6.1, Node 22, Python 3.13. Reachable: GitHub releases/clone, npm, PyPI, crates.io. Blocked: Hugging Face (so no Whisper), github.com/google/fonts, YouTube/TikTok/IG downloads, most CDNs and Google Fonts, apt. Fonts: `sh vendor/lemo-opuscar/tools/fonts_npm.sh <dir> <fontsource-id>:<weight>`.
 
 ## When asked "what should we create today?"
@@ -113,8 +116,8 @@ modules/              one note per source repo / method: PURPOSE, WHEN, RECIPES,
 engines/three3d/      our 3D character engine (three.js) + FILM-API.md + films/ + render_farm.cjs
 engines/soundlab/     voice (Kokoro), music (8 styles), 60+ SFX, mixer, analyzer
 vendor/<name>/        full upstream code + docs of each source repo (heavy media removed)
-library/              reusable blocks: 18 character presets + sheet, prop catalogue, cue-sheet templates, story template (see library/INDEX.md)
-scripts/              setup.sh, doctor.py, assemble.py, captions.py, srt_to_words.py, mocap_to_film.py
+library/              reusable blocks: 18 character presets + sheet, prop catalogue, cue-sheet templates, story template, music/ (see library/INDEX.md)
+scripts/              setup.sh, doctor.py, probe.sh (test first), get_repo.sh (sparse clone), new_project.sh, save_project.sh, assemble.py, captions.py, srt_to_words.py, mocap_to_film.py
 assets/sfx/           CC0 + credited sound effects with manifest
 ```
 
