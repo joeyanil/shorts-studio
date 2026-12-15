@@ -53,3 +53,7 @@ No Whisper here (Hugging Face blocked): for a real recording, ask Joey for the t
 
 ## CREDIT
 soundlab from claude-animated-shorts (mromidev, MIT) extended by us; SFX credits in `assets/sfx/TOP-PICKS.md`/`LICENSES.md`; lemo-opuscar sampler (MIT code; sample licences above); Kokoro (Apache-2.0).
+
+
+## ADDED 2026-12-14: notes -> real instruments, no fluidsynth
+`python3 scripts/midi_render.py song.mid out.wav` renders MIDI with TinySoundFont and the system GM soundfont (tested). Compose with mido (`modules/music-gen-skill.md`) or use the pure-synthesis electronic renderer (`modules/claude-skills-base.md`). Music theory helpers: `modules/music-skills-vocaler.md`. Singing voice: not solved here (see `docs/ROADMAP.md`).
