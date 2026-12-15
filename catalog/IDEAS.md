@@ -46,3 +46,13 @@ Use this when asked "what should we create today?". Pick ideas that are NOT in `
 
 ## Checklist before proposing an idea
 Does it need anything we cannot do (transcription, downloads, GPU, paid generators)? If yes, pick the nearest ready alternative and say so. Does Joey need to provide anything? Prefer ideas that need nothing.
+
+## New formats unlocked 2026-12-14
+- **It draws itself** (anidoodle / claude-drawing-skill): a picture appears stroke by stroke while a deadpan line is spoken; end on the finished image. 15 s, loops.
+- **Chalkboard in 30 s** (khan-explainer / handdraw-skill): explain one idea with arrows and circles.
+- **Pixel-art mini story** (pixel-art-studio + codixel): 270x480 art x4, RPG dialogue box captions, 12 fps steps.
+- **Maths that moves** (Manim): a proof or algorithm in 30 s, Text() not LaTeX.
+- **Make-the-song shorts** (music-gen-skill + `midi_render.py`): write a 4-chord loop, render it, make a lyric-less beat video; later add vocals when the sound round brings a singer.
+- **Cut-paper explainer** (papercut / paper-reel): explain a new AI tool or app in 30 s.
+- **Faceless niche shorts** (claude-faceless-shorts-creator): chess, maths, dev tips; beats.json workflow.
+- **Series bible**: pick a niche with `social-media-skills`, make a content matrix, plan 12 episodes, commit it to `projects/_planning/`.

@@ -3,7 +3,7 @@
 Read order for a new session: `CLAUDE.md` -> this guide (skim) -> `catalog/INDEX.md` -> `CHANGELOG.md` -> `projects/LOG.md` -> `catalog/IDEAS.md`.
 
 ## 1. Session start (always)
-1. **Get the repo cheaply.** Sparse clone, core only (commands in `docs/REPO-MANAGEMENT.md` section 1). Do not clone the whole 120 MB.
+1. **Get the repo cheaply.** Sparse clone, core only (commands in `docs/REPO-MANAGEMENT.md` section 1). Do not clone the whole 270 MB.
 2. **Read the history:** `git log --oneline | head -20`, `CHANGELOG.md`, `projects/LOG.md`, and any project folder marked unfinished (`Status:` in `projects/*/PROJECT.md` that is not `posted`).
 3. **If Joey just said "what should we create today?"**: propose 3 ideas (never repeat `projects/LOG.md`), each with title, length, look/engine, hook line, and whether it needs anything from him. Recommend one with a reason and an everyday analogy if the choice is hard. Mix: one safe (top-priority deadpan 3D), one stretch (a different engine he has not used yet: say what it looks like), one music/sound idea. Look at `catalog/IDEAS.md` and `catalog/INDEX.md` for engines he has never used and suggest them.
 4. **If he is continuing something:** open that project's `PROJECT.md` and resume from "How to rebuild".

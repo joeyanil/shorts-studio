@@ -1,6 +1,6 @@
 # REPO MANAGEMENT: how Claude gets, uses, saves and grows this repo
 
-The repo is ~120 MB and ~6,000 files, mostly upstream code in `vendor/`. **Never clone all of it unless a job really needs every part.**
+The repo is ~270 MB and ~9,000 files, mostly upstream code in `vendor/`. **Never clone all of it unless a job really needs every part.**
 
 ## 1. Get only what you need (sparse clone)
 Only set `GH_TOKEN` when you must push (or the repo is private): `export GH_TOKEN=<key Joey gives>`, and never write it into any file.
@@ -27,7 +27,13 @@ export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader GIT_CONFIG_VALUE_0="
 | Cut / retime / reverse / edit existing clips | `edit` | ~18 MB |
 | VFX, pixel art, easing/theatre references | `fx` | ~8 MB |
 | Webcam mocap / AI-video notes (PC-only parts) | `mocap` | ~11 MB |
-| Everything | `all` | ~120 MB |
+| Hand-drawn / painted / whiteboard looks | `draw sound` | ~46 MB |
+| Pixel art | `pixel` | ~2 MB |
+| Maths animation (Manim) | `math` + `sh scripts/setup_manim.sh` | ~10 MB + 400 MB env |
+| Songs, backing tracks, lyric/music videos | `music sound` | ~36 MB |
+| Ideas, hooks, scripts, strategy (no building) | `creative` | ~22 MB |
+| Explainer/faceless/Remotion pipelines | `explainer sound` | ~64 MB |
+| Everything | `all` | ~270 MB |
 
 Rules: start with `core`, read `skills/shorts-studio/SKILL.md` and the one module note for the chosen route, then add ONLY that route's profile. Re-run `get_repo.sh` to add more; it never re-downloads what it already has. If a note says "see vendor/X", `get_repo.sh` has a profile containing X (see its header) or run `git sparse-checkout add skills/shorts-studio/vendor/X`.
 

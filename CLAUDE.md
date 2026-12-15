@@ -24,6 +24,9 @@ He asked for NO narration while working: stay quiet during tool work and report 
 - Work lives in `projects/YYYY-MM-DD-slug/` (made by `new_project.sh`): source, audio, music, renders, notes, so any session can resume. Reusable pieces go to `library/` (music in `library/music/`).
 - Free plan: no browser control, computer control or scheduled tasks.
 
+## Ideas and creativity
+When Joey asks what to make, follow `catalog/CREATIVITY.md` (idea loop with the viral-content, social-media and screenwriting skills), check `catalog/IDEAS.md` and `projects/LOG.md`, and propose 3 ideas. Music: notes -> sound with `scripts/midi_render.py`; singing is not possible here yet (`docs/ROADMAP.md`).
+
 ## Detailed guides
 `docs/GUIDE.md` (session playbook, music/songs, engine choice) · `docs/REPO-MANAGEMENT.md` (sparse clone, folders, saving, what to commit) · `docs/TEST-FIRST.md` · `docs/MODULE-TEMPLATE.md` (add a new repo) · `docs/ROADMAP.md` · `catalog/PATHS.md`.
 

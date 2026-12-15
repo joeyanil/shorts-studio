@@ -2,6 +2,15 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-14
+- Merged 14 repos Joey sent plus the awesome-claude-video-skills list (2 were already in: ClaudeAnimationBase, LottieFiles motion-design-skill): anidoodle, huashu-art-motion, claude-drawing-skill, motion-skill, HandDraw-Skill, manim_skill, 3b1b/manim, ManimCommunity/manim, javascript-animation-skills, codixel, pixel-art-studio, Aseprite-Plugin, plus the pasted pixel-art skill text.
+- Music research round: music-gen-skill, claude-skills-base (music skills only), Vocaler music-skills, claude-ai-music-skills. New `scripts/midi_render.py` replaces fluidsynth.
+- From the awesome list (video, music, creativity): 33 curated repos (stickman, papercut, faceless shorts, lyric/painted MV, subtle captions, Remotion skills, bang-motion, hypit, lottie...) + creativity set (viral-content-skills, social-media-skills, anthropic-creative-skills). 60 more candidates in `catalog/CANDIDATES.md`.
+- 62 new module notes, new sparse-clone profiles (draw, pixel, math, music, creative, explainer, qa), `catalog/CREATIVITY.md`, `catalog/LICENSES.md`.
+- Tested: anidoodle still, Manim CE still (conda), pixel-art-studio, codixel core, claude-drawing-skill, midi_render.py, electronic renderer. NOT run: handdraw build (blocked by sandbox safety check in that session), huashu beyond a status probe, most explainer repos (read only).
+- Security: Remotion bumped to 4.0.549 in 3 templates; explainroo `tar` override; lockfiles audited.
+- Known: manim needs conda-forge (pip fails); no LaTeX; singing voice still unsolved.
+
 ## 2026-12-13
 - Added working-folder system: `projects/<date-slug>/` via `scripts/new_project.sh`; `scripts/save_project.sh` commits and pushes finished work (size guards, no frames).
 - Added `scripts/get_repo.sh` (sparse clone with profiles) and `catalog/PATHS.md` (sizes per job).

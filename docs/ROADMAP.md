@@ -8,6 +8,11 @@ Problem: Claude cannot hear, so music/voice quality is judged only by measuremen
 - Beat-synced editing helpers (cuts and hits on the beat).
 Procedure for each: `docs/MODULE-TEMPLATE.md`. Test with `probe.sh`-style tiny checks only.
 
+## Done 2026-12-14
+- Notes -> real instrument audio works without fluidsynth: `scripts/midi_render.py` (TinySoundFont + system soundfont), electronic synth renderer from `claude-skills-base`. Instrumental music is now possible without Suno.
+- Singing is still unsolved here (see Joey's research note in CHANGELOG): English singing models need a GPU or blocked hosts. Options: Joey makes vocals in Suno / on his PC and brings the audio; try `mortiflix-singer` (CPU, English) next round; skip Mandarin-only `ai-voice-sing`.
+- Instrumental fixes still to do: remove clicks (short fades), trim trailing silence, brighten the high end (EQ/exciter) in `engines/soundlab`.
+
 ## Known gaps (also in CHANGELOG)
 - No full video has been rendered yet by the skill (Joey asked to build first). First real video = real test: expect small fixes, record them in CHANGELOG.
 - Last 5 character presets not visually checked. FreeMoCap converter only synthetic-tested.

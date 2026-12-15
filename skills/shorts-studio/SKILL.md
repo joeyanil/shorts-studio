@@ -47,6 +47,17 @@ Do this before building anything:
 | Teardown/recreate a viral video (cuts, camera, palette, loudness, captions) | `vendor/reverse-video`, `vendor/style-short` | `modules/reverse-video.md`, `modules/style-short.md` |
 | Tracking-box "AI thinking" HUD micro-videos | `vendor/ff-tracking` | `modules/ff-tracking.md` |
 | Colour grade / film look / loops / text cards | scenario-skills (color-grade, motion-loops, text-overlay) | `modules/scenario-skills.md` |
+| **Hand-drawn / illustrated look** (32 styles: crayon, chalk, watercolour, woodcut, risograph; picture draws itself; storybook) | `vendor/anidoodle` (tested), `vendor/claude-drawing-skill` (83 painted styles, tested), `vendor/huashu-art-motion`, `vendor/handdraw-skill`, `vendor/line-art-animation` | `modules/anidoodle.md`, `modules/claude-drawing-skill.md`, `modules/huashu-art-motion.md` |
+| Whiteboard / chalk-talk / stickman explainers | `vendor/khan-explainer`, `vendor/handdraw-skill`, `vendor/stickman-video-director`, `vendor/stick-figure-shorts` | `modules/khan-explainer.md`, `modules/stickman-video-director.md` |
+| Pixel-art video and sprites | `vendor/pixel-art-studio` (tested), `vendor/codixel` (tested), rules in `vendor/pixel-art-engine-skill` | `modules/pixel-art-studio.md`, `modules/codixel.md`, `modules/pixel-art-engine-skill.md` |
+| Maths / algorithm / physics animation (3Blue1Brown style) | Manim Community (`sh scripts/setup_manim.sh`, tested) | `modules/manim-community.md`, `modules/manim-skill.md` |
+| Cut-paper reels, faceless explainers, niche shorts pipelines | `vendor/papercut-explainer`, `vendor/paper-reel`, `vendor/claude-faceless-shorts-creator`, `vendor/explainroo` | `modules/papercut-explainer.md`, `modules/claude-faceless-shorts-creator.md` |
+| Remotion work (any React video route) | `vendor/remotion-skills` | `modules/remotion-skills.md` |
+| **MUSIC: write notes, hear real instruments, make a backing track** | `scripts/midi_render.py` (tested), `vendor/music-gen-skill`, `vendor/claude-skills-base` (electronic renderer, tested) | `modules/music-gen-skill.md`, `modules/claude-skills-base.md`, `modules/sound-studio.md` |
+| Music thinking: chords, melody, structure, lyrics, hooks, prompts for Suno etc., mix feedback | `vendor/music-skills`, `vendor/claude-ai-music-skills` | `modules/music-skills-vocaler.md`, `modules/claude-ai-music-skills.md` |
+| Music videos / lyric videos / painted MV | `vendor/lyric-mv-kit`, `vendor/paint-mv-skills`, `vendor/claude-mv-skill`, `vendor/wish-motion-skills`, `vendor/dancing-notes` | `modules/lyric-mv-kit.md`, `modules/paint-mv-skills.md` |
+| **IDEAS / CREATIVITY / SOCIAL (what to post, hooks, scripts, niche, strategy)** | `vendor/viral-content-skills`, `vendor/social-media-skills`, `vendor/screenwriting-skills`, `vendor/make-the-film`, `vendor/anthropic-creative-skills` | `catalog/CREATIVITY.md`, `modules/viral-content-skills.md`, `modules/social-media-skills.md` |
+| Reverse-engineer a viral video into reusable structure | `vendor/viral-video-decomposer`, `vendor/viralforge`, `vendor/video-agent-skills` | `modules/viral-video-decomposer.md`, `modules/viralforge.md` |
 | Sound for anything: voice, music, SFX, mix, analysis | `engines/soundlab`, `assets/sfx` | `modules/sound-studio.md` |
 | Motion-vector flipbook sprites for effects | `vendor/motionframe` | `modules/motionframe.md` |
 | Only on Joey's own PC/GPU (documented, not runnable here) | Friction app, FreeMoCap, MotionClone | `modules/friction.md`, `modules/freemocap.md`, `modules/motionclone.md` |
