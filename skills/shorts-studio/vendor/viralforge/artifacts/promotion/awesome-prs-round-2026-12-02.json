@@ -1,0 +1,450 @@
+[
+  {
+    "repo": "suncloudsmoon/awesome-open-source-ai",
+    "project": "ViralForge",
+    "url": "https://github.com/suncloudsmoon/awesome-open-source-ai/pull/18",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Tools; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "LinuxSuRen/awesome-ai",
+    "project": "ViralForge",
+    "url": "https://github.com/LinuxSuRen/awesome-ai/pull/146",
+    "status": "submitted",
+    "categoryEvidence": "Adds a canonical YAML entry, leaving the CI-generated README untouched. Public repository and open-source license checked."
+  },
+  {
+    "repo": "tejasrsuthar/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/tejasrsuthar/awesome-ai-tools/pull/51",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🎬 Video & Audio Tools; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "swiftsimplify/awesome-open-source-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/swiftsimplify/awesome-open-source-ai-tools/pull/17",
+    "status": "submitted",
+    "categoryEvidence": "Source repository is maintained, publicly licensed and above the 50-star threshold. Adds the actual local tool / public recorded lesson player to the matching category."
+  },
+  {
+    "repo": "suncloudsmoon/awesome-open-source-ai",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/suncloudsmoon/awesome-open-source-ai/pull/19",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Tools; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "LinuxSuRen/awesome-ai",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/LinuxSuRen/awesome-ai/pull/147",
+    "status": "submitted",
+    "categoryEvidence": "Adds a canonical YAML entry, leaving the CI-generated README untouched. Public repository and open-source license checked."
+  },
+  {
+    "repo": "tejasrsuthar/awesome-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/tejasrsuthar/awesome-ai-tools/pull/52",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🎓 Education & Learning; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "swiftsimplify/awesome-open-source-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/swiftsimplify/awesome-open-source-ai-tools/pull/18",
+    "status": "submitted",
+    "categoryEvidence": "Source repository is maintained, publicly licensed and above the 50-star threshold. Adds the actual local tool / public recorded lesson player to the matching category."
+  },
+  {
+    "repo": "opensource-joe/awesome-open-source-AI",
+    "project": "ViralForge",
+    "url": "https://github.com/opensource-joe/awesome-open-source-AI/pull/4",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Model Context Protocol (MCP); source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "sajadh76/awesome-AI-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/sajadh76/awesome-AI-tools/pull/320",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🧮 Mathematics and Calculations; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "sajadh76/awesome-AI-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/sajadh76/awesome-AI-tools/pull/321",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🧰 Other Tools; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "OuterSpacee/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/OuterSpacee/awesome-ai-tools/pull/109",
+    "status": "submitted",
+    "categoryEvidence": "Adds the implemented local stdio MCP tool, not a hosted generation service. No external model call is required for the local analysis path."
+  },
+  {
+    "repo": "DhanushNehru/awesome-mcp-servers",
+    "project": "ViralForge",
+    "url": "https://github.com/DhanushNehru/awesome-mcp-servers/pull/221",
+    "status": "submitted",
+    "categoryEvidence": "Implemented stdio server: node /absolute/path/ViralForge/mcp/server.mjs. Tools: list_cases, get_case, analyze_video, build_project. MCP initialization, tools/list, list_cases and analyze_video were exercised locally with documented Python dependencies. This is local analysis/project export, not integrated model rendering."
+  },
+  {
+    "repo": "mcp-finder/awesome-mcp-servers",
+    "project": "ViralForge",
+    "url": "https://github.com/mcp-finder/awesome-mcp-servers/pull/29",
+    "status": "submitted",
+    "categoryEvidence": "Implemented stdio server: node /absolute/path/ViralForge/mcp/server.mjs. Tools: list_cases, get_case, analyze_video, build_project. MCP initialization, tools/list, list_cases and analyze_video were exercised locally with documented Python dependencies. This is local analysis/project export, not integrated model rendering."
+  },
+  {
+    "repo": "habitoai/awesome-mcp-servers",
+    "project": "ViralForge",
+    "url": "https://github.com/habitoai/awesome-mcp-servers/pull/461",
+    "status": "submitted",
+    "categoryEvidence": "Implemented stdio server: node /absolute/path/ViralForge/mcp/server.mjs. Tools: list_cases, get_case, analyze_video, build_project. MCP initialization, tools/list, list_cases and analyze_video were exercised locally with documented Python dependencies. This is local analysis/project export, not integrated model rendering."
+  },
+  {
+    "repo": "0xSojalSec/Awesome-AI-resources",
+    "project": "ViralForge",
+    "url": "https://github.com/0xSojalSec/Awesome-AI-resources/pull/10",
+    "status": "submitted",
+    "categoryEvidence": "Implemented stdio server: node /absolute/path/ViralForge/mcp/server.mjs. Tools: list_cases, get_case, analyze_video, build_project. MCP initialization, tools/list, list_cases and analyze_video were exercised locally with documented Python dependencies. This is local analysis/project export, not integrated model rendering."
+  },
+  {
+    "repo": "ExMapo/awesome-productivity-mcp-servers",
+    "project": "ViralForge",
+    "url": "https://github.com/ExMapo/awesome-productivity-mcp-servers/pull/97",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under ✍️ Content & Publishing; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "TensorBlock/awesome-mcp-servers",
+    "project": "ViralForge",
+    "url": "https://github.com/TensorBlock/awesome-mcp-servers/pull/7728",
+    "status": "submitted",
+    "categoryEvidence": "Adds one bullet to the Multimedia Processing category page as the README requests. No npm package is claimed; the source server uses Node stdio and documented local Python/FFmpeg dependencies."
+  },
+  {
+    "repo": "philipbankier/awesome-agent-skills",
+    "project": "ViralForge",
+    "url": "https://github.com/philipbankier/awesome-agent-skills/pull/186",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Domain-Specific; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "chaosreactor/awesome-generative-ai",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/chaosreactor/awesome-generative-ai/pull/36",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🖼 Visual; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "dair-ai/AI-Product-Index",
+    "project": "ViralForge",
+    "url": "https://github.com/dair-ai/AI-Product-Index/pull/38",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Developer; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "MetythornPenn/awesome-ai",
+    "project": "ViralForge",
+    "url": "https://github.com/MetythornPenn/awesome-ai/pull/6",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Global AI Projects; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "qw3r1y/awesome-ai-collection",
+    "project": "ViralForge",
+    "url": "https://github.com/qw3r1y/awesome-ai-collection/pull/16",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Video Editing & Enhancement; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "jiji262/awesome-AIGC-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/jiji262/awesome-AIGC-tools/pull/46",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 更多工具; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "TonyChen56/Awesome-AI-Tools",
+    "project": "ViralForge",
+    "url": "https://github.com/TonyChen56/Awesome-AI-Tools/pull/60",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🎬 AI 视频制作; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "WangRongsheng/awesome-LLM-resources",
+    "project": "ViralForge",
+    "url": "https://github.com/WangRongsheng/awesome-LLM-resources/pull/346",
+    "status": "submitted",
+    "categoryEvidence": "Adds the implemented local video/MCP workflow under 视频 Video → 实用工具, not under video models or training."
+  },
+  {
+    "repo": "aishwaryanr/awesome-generative-ai-guide",
+    "project": "ViralForge",
+    "url": "https://github.com/aishwaryanr/awesome-generative-ai-guide/pull/238",
+    "status": "submitted",
+    "categoryEvidence": "Adds to the actual AI tools resource file linked by the main README; does not advertise an unimplemented model backend."
+  },
+  {
+    "repo": "AlexKuchkov/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/AlexKuchkov/awesome-ai-tools/pull/68",
+    "status": "submitted",
+    "categoryEvidence": "Fits video creation/editing tooling as a local analysis and editable-project layer. No hosted generation or free model credits are claimed."
+  },
+  {
+    "repo": "AlexKuchkov/awesome-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/AlexKuchkov/awesome-ai-tools/pull/69",
+    "status": "submitted",
+    "categoryEvidence": "Adds an educational visual LLM application in Other Useful Tools, with the playback/generation cost distinction stated."
+  },
+  {
+    "repo": "submitaitools/awesome-other-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/submitaitools/awesome-other-ai-tools/pull/16",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🔎 6. [Other](https://submitaitools.org/category/best-other-ai-tools); source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "Jordan-type/awesome-open-source-ai",
+    "project": "ViralForge",
+    "url": "https://github.com/Jordan-type/awesome-open-source-ai/pull/1",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🛠️ AI Tooling & Utilities; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "AhmedOsamaMath/Awesome-AI-Tools",
+    "project": "ViralForge",
+    "url": "https://github.com/AhmedOsamaMath/Awesome-AI-Tools/pull/32",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Other AI Tools; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "submitaitools/awesome-other-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/submitaitools/awesome-other-ai-tools/pull/17",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🔎 6. [Other](https://submitaitools.org/category/best-other-ai-tools); source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "Jordan-type/awesome-open-source-ai",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/Jordan-type/awesome-open-source-ai/pull/2",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🛠️ AI Tooling & Utilities; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "AhmedOsamaMath/Awesome-AI-Tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/AhmedOsamaMath/Awesome-AI-Tools/pull/33",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Other AI Tools; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "submitaitools/awesome-ai-tools-education",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/submitaitools/awesome-ai-tools-education/pull/8",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 🧑‍🎓 [AI Education Assistant](https://submitaitools.org/category/best-ai-education-assistant-tools); source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "7Ese/Awesome-Agent-Skills",
+    "project": "ViralForge",
+    "url": "https://github.com/7Ese/Awesome-Agent-Skills/pull/17",
+    "status": "submitted",
+    "categoryEvidence": "Adds one community creative skill to the canonical TypeScript data source. The linked SKILL.md uses documented local CLI/MCP implementation; no hosted model service is claimed."
+  },
+  {
+    "repo": "devanasolver/awesome-agent-skills",
+    "project": "ViralForge",
+    "url": "https://github.com/devanasolver/awesome-agent-skills/pull/25",
+    "status": "submitted",
+    "categoryEvidence": "Adds one canonical data entry and changelog line, regenerates README with scripts/build_readme.py, preserves the maintainer footer, and passes git diff --check. Recent source commit and license verified. Limits and any external API requirements are stated in the entry."
+  },
+  {
+    "repo": "devanasolver/awesome-ai-assistants",
+    "project": "ViralForge",
+    "url": "https://github.com/devanasolver/awesome-ai-assistants/pull/8",
+    "status": "submitted",
+    "categoryEvidence": "Adds one canonical data entry and changelog line, regenerates README with scripts/build_readme.py, preserves the maintainer footer, and passes git diff --check. Recent source commit and license verified. Limits and any external API requirements are stated in the entry."
+  },
+  {
+    "repo": "devanasolver/awesome-content-creation",
+    "project": "ViralForge",
+    "url": "https://github.com/devanasolver/awesome-content-creation/pull/6",
+    "status": "submitted",
+    "categoryEvidence": "Adds one canonical data entry and changelog line, regenerates README with scripts/build_readme.py, preserves the maintainer footer, and passes git diff --check. Recent source commit and license verified. Limits and any external API requirements are stated in the entry."
+  },
+  {
+    "repo": "devanasolver/awesome-content-creation",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/devanasolver/awesome-content-creation/pull/7",
+    "status": "submitted",
+    "categoryEvidence": "Adds one canonical data entry and changelog line, regenerates README with scripts/build_readme.py, preserves the maintainer footer, and passes git diff --check. Recent source commit and license verified. Limits and any external API requirements are stated in the entry."
+  },
+  {
+    "repo": "re50urces/Awesome-AI",
+    "project": "ViralForge",
+    "url": "https://github.com/re50urces/Awesome-AI/pull/168",
+    "status": "submitted",
+    "categoryEvidence": "Adds a factual two-column table entry to the matching existing category."
+  },
+  {
+    "repo": "re50urces/Awesome-AI",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/re50urces/Awesome-AI/pull/169",
+    "status": "submitted",
+    "categoryEvidence": "Adds a factual two-column table entry to the matching existing category."
+  },
+  {
+    "repo": "yaolifeng0629/Awesome-independent-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/yaolifeng0629/Awesome-independent-tools/pull/252",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 图片视频处理工具; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "yaolifeng0629/Awesome-independent-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/yaolifeng0629/Awesome-independent-tools/pull/253",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under AI 资源; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "YSGStudyHards/Awesome-Tools",
+    "project": "ViralForge",
+    "url": "https://github.com/YSGStudyHards/Awesome-Tools/pull/312",
+    "status": "submitted",
+    "categoryEvidence": "Adds a concise row to the existing three-column tools table; implementation scope and API requirements are explicit."
+  },
+  {
+    "repo": "YSGStudyHards/Awesome-Tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/YSGStudyHards/Awesome-Tools/pull/313",
+    "status": "submitted",
+    "categoryEvidence": "Adds a concise row to the existing three-column tools table; implementation scope and API requirements are explicit."
+  },
+  {
+    "repo": "caramaschiHG/awesome-ai-agents-2026",
+    "project": "ViralForge",
+    "url": "https://github.com/caramaschiHG/awesome-ai-agents-2026/pull/805",
+    "status": "submitted",
+    "categoryEvidence": "Adds one entry, alphabetized in the existing two-column category table. A local stdio MCP implementation for video analysis/project export."
+  },
+  {
+    "repo": "ishanvyas22/awesome-open-source-systems",
+    "project": "ViralForge",
+    "url": "https://github.com/ishanvyas22/awesome-open-source-systems/pull/45",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Uncategorised; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "ishanvyas22/awesome-open-source-systems",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/ishanvyas22/awesome-open-source-systems/pull/46",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Uncategorised; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "benchflow-ai/awesome-evals",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/benchflow-ai/awesome-evals/pull/177",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under 4 · Observability & the output / eval space (the surfaces you can grade); source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "alvinreal/awesome-opensource-ai",
+    "project": "ViralForge",
+    "url": "https://github.com/alvinreal/awesome-opensource-ai/pull/1009",
+    "status": "submitted",
+    "categoryEvidence": "Adds the documented CLI/MCP tool under CLI Tools & API Clients."
+  },
+  {
+    "repo": "hanishrao/collective-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/hanishrao/collective-ai-tools/pull/688",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Video; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "tornikebolokadze1-cyber/awesome-ai-pulse-georgia",
+    "project": "ViralForge",
+    "url": "https://github.com/tornikebolokadze1-cyber/awesome-ai-pulse-georgia/pull/99",
+    "status": "submitted",
+    "categoryEvidence": "Adds one source-backed entry in the existing MCP / Research & Education table. Local implementation or recorded lesson playback is available; model-generation claims are limited to documented behavior."
+  },
+  {
+    "repo": "XiaomingX/indie-hacker-tools-plus",
+    "project": "ViralForge",
+    "url": "https://github.com/XiaomingX/indie-hacker-tools-plus/pull/198",
+    "status": "submitted",
+    "categoryEvidence": "Adds the local video workflow / structured-output evaluation project to the matching indie-developer tool category, without generation-backend or independent-efficacy claims."
+  },
+  {
+    "repo": "balavenkatesh3322/awesome-AI-toolkit",
+    "project": "ViralForge",
+    "url": "https://github.com/balavenkatesh3322/awesome-AI-toolkit/pull/23",
+    "status": "submitted",
+    "categoryEvidence": "Adds one open-source project to the existing four-column table, with a freshly checked GitHub star count and a factual description of implemented behavior."
+  },
+  {
+    "repo": "alvinreal/awesome-opensource-ai",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/alvinreal/awesome-opensource-ai/pull/1010",
+    "status": "submitted",
+    "categoryEvidence": "Adds the structured whiteboard-output model benchmark under Benchmark Suites. MIT source, replayable artifacts, protocol and evaluation limits are documented. Local validator: python3 tools/validate_awesome.py --skip-remote passed with zero errors/warnings; remote validation was explicitly skipped."
+  },
+  {
+    "repo": "hanishrao/collective-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/hanishrao/collective-ai-tools/pull/689",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Education; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "tornikebolokadze1-cyber/awesome-ai-pulse-georgia",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/tornikebolokadze1-cyber/awesome-ai-pulse-georgia/pull/100",
+    "status": "submitted",
+    "categoryEvidence": "Adds one source-backed entry in the existing MCP / Research & Education table. Local implementation or recorded lesson playback is available; model-generation claims are limited to documented behavior."
+  },
+  {
+    "repo": "XiaomingX/indie-hacker-tools-plus",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/XiaomingX/indie-hacker-tools-plus/pull/199",
+    "status": "submitted",
+    "categoryEvidence": "Adds the local video workflow / structured-output evaluation project to the matching indie-developer tool category, without generation-backend or independent-efficacy claims."
+  },
+  {
+    "repo": "balavenkatesh3322/awesome-AI-toolkit",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/balavenkatesh3322/awesome-AI-toolkit/pull/24",
+    "status": "submitted",
+    "categoryEvidence": "Adds one open-source project to the existing four-column table, with a freshly checked GitHub star count and a factual description of implemented behavior."
+  },
+  {
+    "repo": "best-of-ai/best-of-ai",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/best-of-ai/best-of-ai/pull/570",
+    "status": "submitted",
+    "categoryEvidence": "Third-party recommendation in the existing Learning Tools category (verified from data/categories.yaml). Adds only the English canonical tool file; the maintainers translate and CI generates READMEs. Free refers to MIT source and public playback, not external model API usage."
+  },
+  {
+    "repo": "ai-boost/awesome-harness-engineering",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/ai-boost/awesome-harness-engineering/pull/551",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Demo Harnesses; source, license, usage documentation and repository links reviewed."
+  },
+  {
+    "repo": "walkinglabs/awesome-harness-engineering",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/walkinglabs/awesome-harness-engineering/pull/200",
+    "status": "submitted",
+    "categoryEvidence": "Adds one resource under Multi-Agent, General & Interactive; source, license, usage documentation and repository links reviewed."
+  }
+]

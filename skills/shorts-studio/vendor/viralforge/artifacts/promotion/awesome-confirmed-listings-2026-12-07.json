@@ -1,0 +1,719 @@
+[
+  {
+    "repo": "0voice/awesome-2026-AI-Machine-Learning-1000Projects",
+    "listings": []
+  },
+  {
+    "repo": "0voice/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "0xAgentDev/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "0xSojalSec/Awesome-AI-resources",
+    "listings": []
+  },
+  {
+    "repo": "7Ese/Awesome-Agent-Skills",
+    "listings": []
+  },
+  {
+    "repo": "AI-Tools-Inc/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "AIAnytime/Awesome-MCP-Servers",
+    "listings": [
+      {
+        "project": "ViralForge",
+        "repo": "AIAnytime/Awesome-MCP-Servers",
+        "url": "https://github.com/AIAnytime/Awesome-MCP-Servers/blob/main/README.md",
+        "hits": [
+          [
+            420,
+            "- **[ViralForge](https://github.com/fendouai/ViralForge)** `stdio` — Local short-video structure analysis and editable project export via MCP; clone the repository, install documented dependencies, and run node /absolute/path/ViralForge/mcp/server.mjs."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "AhmedOsamaMath/Awesome-AI-Tools",
+    "listings": []
+  },
+  {
+    "repo": "Albertchamberlain/Awesome-MCP",
+    "listings": []
+  },
+  {
+    "repo": "AlexKuchkov/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "BehiSecc/awesome-claude-skills",
+    "listings": []
+  },
+  {
+    "repo": "DhanushNehru/awesome-mcp-servers",
+    "listings": []
+  },
+  {
+    "repo": "ExMapo/awesome-productivity-mcp-servers",
+    "listings": []
+  },
+  {
+    "repo": "Ezeafk/awesome-agent-skills",
+    "listings": []
+  },
+  {
+    "repo": "Geralt-Targaryen/Awesome-Education-LLM",
+    "listings": []
+  },
+  {
+    "repo": "Hannibal046/Awesome-LLM",
+    "listings": []
+  },
+  {
+    "repo": "JackyST0/awesome-agent-skills",
+    "listings": []
+  },
+  {
+    "repo": "Jordan-type/awesome-open-source-ai",
+    "listings": []
+  },
+  {
+    "repo": "KaynXu/awesome-ai-education",
+    "listings": []
+  },
+  {
+    "repo": "LinuxSuRen/awesome-ai",
+    "listings": [
+      {
+        "project": "ViralForge",
+        "repo": "LinuxSuRen/awesome-ai",
+        "url": "https://github.com/LinuxSuRen/awesome-ai/blob/master/README.md",
+        "hits": [
+          [
+            99,
+            "| [ViralForge](https://github.com/fendouai/ViralForge) |  |"
+          ]
+        ]
+      },
+      {
+        "project": "Whiteboard AI Tutor",
+        "repo": "LinuxSuRen/awesome-ai",
+        "url": "https://github.com/LinuxSuRen/awesome-ai/blob/master/README.md",
+        "hits": [
+          [
+            191,
+            "| [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) |  |"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "MetythornPenn/awesome-ai",
+    "listings": []
+  },
+  {
+    "repo": "Mrkomiljon/awesome-generative-ai",
+    "listings": []
+  },
+  {
+    "repo": "NipunaRanasinghe/awesome-ai-agents",
+    "listings": []
+  },
+  {
+    "repo": "Norrisont/awesome-ai-education",
+    "listings": []
+  },
+  {
+    "repo": "OuterSpacee/awesome-ai-tools",
+    "listings": [
+      {
+        "project": "ViralForge",
+        "repo": "OuterSpacee/awesome-ai-tools",
+        "url": "https://github.com/OuterSpacee/awesome-ai-tools/blob/main/README.md",
+        "hits": [
+          [
+            423,
+            "| [ViralForge](https://github.com/fendouai/ViralForge) | Local video structure analysis and editable project exports via MCP | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) ![CLI](assets/access/cli.svg) |"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "QuicqDev/awesome-open-source-ai-discoveries",
+    "listings": []
+  },
+  {
+    "repo": "Rohianon/awesome-mcp-servers",
+    "listings": []
+  },
+  {
+    "repo": "Sagargupta16/awesome-mcp-servers",
+    "listings": []
+  },
+  {
+    "repo": "StudentSuite/awesome-student-resources",
+    "listings": []
+  },
+  {
+    "repo": "StudentSuite/awesome-study-resources",
+    "listings": []
+  },
+  {
+    "repo": "TensorBlock/awesome-mcp-servers",
+    "listings": [
+      {
+        "project": "ViralForge",
+        "repo": "TensorBlock/awesome-mcp-servers",
+        "url": "https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/multimedia-processing.md",
+        "hits": [
+          [
+            422,
+            "ViralForge entry verified in Multimedia Processing category."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "TonyChen56/Awesome-AI-Tools",
+    "listings": []
+  },
+  {
+    "repo": "WangRongsheng/awesome-LLM-resources",
+    "listings": []
+  },
+  {
+    "repo": "XiaomingX/indie-hacker-tools-plus",
+    "listings": []
+  },
+  {
+    "repo": "YSGStudyHards/Awesome-Tools",
+    "listings": []
+  },
+  {
+    "repo": "YuzeHao2023/Awesome-MCP-Servers",
+    "listings": []
+  },
+  {
+    "repo": "a-vip/awesome-ai-resources",
+    "listings": []
+  },
+  {
+    "repo": "aashishbharti04/awesome-ai-content-creation",
+    "listings": []
+  },
+  {
+    "repo": "ai-agents-simplified/Awesome-AI-Tools",
+    "listings": []
+  },
+  {
+    "repo": "ai-boost/awesome-harness-engineering",
+    "listings": []
+  },
+  {
+    "repo": "aishwaryanr/awesome-generative-ai-guide",
+    "listings": []
+  },
+  {
+    "repo": "aliammari1/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "aloth/awesome-ai-agents",
+    "listings": [
+      {
+        "project": "ViralForge",
+        "repo": "aloth/awesome-ai-agents",
+        "url": "https://github.com/aloth/awesome-ai-agents/blob/main/README.md",
+        "hits": [
+          [
+            220,
+            "- [ViralForge](https://github.com/fendouai/ViralForge) — Open-source CLI and MCP tools for local short-video structure analysis, editable VFML projects, and costed variant scripts."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "alternbits/awesome-ai-agents",
+    "listings": []
+  },
+  {
+    "repo": "appnzee/Awesome-AI",
+    "listings": []
+  },
+  {
+    "repo": "aribairfan-indoverseai/awesome-ai-resources",
+    "listings": []
+  },
+  {
+    "repo": "awelist/awesome-educational-content-creation",
+    "listings": []
+  },
+  {
+    "repo": "balavenkatesh3322/awesome-AI-toolkit",
+    "listings": []
+  },
+  {
+    "repo": "benchflow-ai/awesome-evals",
+    "listings": []
+  },
+  {
+    "repo": "best-of-ai/best-of-ai",
+    "listings": []
+  },
+  {
+    "repo": "buildonlabs-org/awesome-ai-learning",
+    "listings": []
+  },
+  {
+    "repo": "caramaschiHG/awesome-ai-agents-2026",
+    "listings": []
+  },
+  {
+    "repo": "chaosreactor/awesome-generative-ai",
+    "listings": []
+  },
+  {
+    "repo": "coderonion/awesome-llm-and-aigc",
+    "listings": []
+  },
+  {
+    "repo": "dair-ai/AI-Product-Index",
+    "listings": []
+  },
+  {
+    "repo": "danielrosehill/Awesome-AI-Evaluations-Tools",
+    "listings": []
+  },
+  {
+    "repo": "danishi/awesome-generative-ai-use-case",
+    "listings": []
+  },
+  {
+    "repo": "devanasolver/awesome-agent-skills",
+    "listings": []
+  },
+  {
+    "repo": "devanasolver/awesome-ai-assistants",
+    "listings": []
+  },
+  {
+    "repo": "devanasolver/awesome-content-creation",
+    "listings": []
+  },
+  {
+    "repo": "devanasolver/awesome-video-editing",
+    "listings": []
+  },
+  {
+    "repo": "donvito/awesome-generative-ai",
+    "listings": []
+  },
+  {
+    "repo": "dr-mushtaq/Awesome-AI-Tools-Resources",
+    "listings": [
+      {
+        "project": "Whiteboard AI Tutor",
+        "repo": "dr-mushtaq/Awesome-AI-Tools-Resources",
+        "url": "https://github.com/dr-mushtaq/Awesome-AI-Tools-Resources/blob/main/README.md",
+        "hits": [
+          [
+            600,
+            "| [✅Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor⭐) | Replay structured drawing instructions as whiteboard explanations and inspect model comparisons; new lessons require API keys. |"
+          ]
+        ]
+      }
+    ],
+    "outbound_link_issue": "The Whiteboard AI Tutor repository URL contains a trailing star emoji.",
+    "correction_pr": "https://github.com/dr-mushtaq/Awesome-AI-Tools-Resources/pull/145"
+  },
+  {
+    "repo": "eduhack/awesome-education",
+    "listings": []
+  },
+  {
+    "repo": "eudk/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "feraco/Awesome-AI-Tools-for-teachers",
+    "listings": []
+  },
+  {
+    "repo": "filipecalegario/awesome-generative-ai",
+    "listings": []
+  },
+  {
+    "repo": "foss42/awesome-generative-ai-apis",
+    "listings": []
+  },
+  {
+    "repo": "h9-tec/Awesome_ai_learning",
+    "listings": []
+  },
+  {
+    "repo": "habitoai/Awesome-MCP-Servers-directory",
+    "listings": []
+  },
+  {
+    "repo": "habitoai/awesome-mcp-servers",
+    "listings": [
+      {
+        "project": "ViralForge",
+        "repo": "habitoai/awesome-mcp-servers",
+        "url": "https://github.com/habitoai/awesome-mcp-servers/blob/main/README.md",
+        "hits": [
+          [
+            944,
+            "- [ViralForge](https://github.com/fendouai/ViralForge) — Analyze local video structure and export editable VFML projects through stdio MCP."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "hanishrao/collective-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "heilcheng/awesome-agent-skills",
+    "listings": []
+  },
+  {
+    "repo": "hello8693/awesome-whiteboard",
+    "listings": []
+  },
+  {
+    "repo": "helloianneo/awesome-claude-code-skills",
+    "listings": []
+  },
+  {
+    "repo": "hihelloluigi/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "hkalant/awesome-edtech-tools",
+    "listings": []
+  },
+  {
+    "repo": "houwq728/awesome-ai-learning-projects",
+    "listings": []
+  },
+  {
+    "repo": "hparreao/Awesome-AI-Evaluation-Guide",
+    "listings": []
+  },
+  {
+    "repo": "ishandutta2007/Awesome-Edtech-Interactive-AI-Learning-Studio",
+    "listings": []
+  },
+  {
+    "repo": "ishandutta2007/Awesome-Edtech-Personalized-AI-Tutoring",
+    "listings": []
+  },
+  {
+    "repo": "ishandutta2007/Awesome-Whiteboard-Animation-AI-Agents",
+    "listings": []
+  },
+  {
+    "repo": "ishandutta2007/Awesome-Whiteboarding",
+    "listings": []
+  },
+  {
+    "repo": "ishanvyas22/awesome-open-source-systems",
+    "listings": []
+  },
+  {
+    "repo": "iskandaryv/awesome-claude-skills",
+    "listings": []
+  },
+  {
+    "repo": "itgoyo/awesome-agent-skills",
+    "listings": []
+  },
+  {
+    "repo": "jakemeany523/awesome-llm-evaluation",
+    "listings": []
+  },
+  {
+    "repo": "jiji262/awesome-AIGC-tools",
+    "listings": []
+  },
+  {
+    "repo": "jim-schwoebel/awesome_ai_agents",
+    "listings": []
+  },
+  {
+    "repo": "jonathandinu/ai4artists",
+    "listings": []
+  },
+  {
+    "repo": "ka-pi-ba-la/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "kenryu42/awesome-claude-skills",
+    "listings": []
+  },
+  {
+    "repo": "kodustech/awesome-agent-skills",
+    "listings": []
+  },
+  {
+    "repo": "krzemienski/awesome-video",
+    "listings": []
+  },
+  {
+    "repo": "last-vector-ai/awesome-ai-resources",
+    "listings": []
+  },
+  {
+    "repo": "libukai/awesome-agent-skills",
+    "listings": []
+  },
+  {
+    "repo": "luban-agi/Awesome-AIGC-Tutorials",
+    "listings": []
+  },
+  {
+    "repo": "maggie00214/awesome-claude-skills-zh-tw",
+    "listings": []
+  },
+  {
+    "repo": "mahseema/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "maverickg59/awesome_ai_resources",
+    "listings": []
+  },
+  {
+    "repo": "mcp-finder/awesome-mcp-servers",
+    "listings": []
+  },
+  {
+    "repo": "mcpHQ/awesome-mcp-servers",
+    "listings": [
+      {
+        "project": "ViralForge",
+        "repo": "mcpHQ/awesome-mcp-servers",
+        "url": "https://github.com/mcpHQ/awesome-mcp-servers/blob/main/README.md",
+        "hits": [
+          [
+            1422,
+            "- **[ViralForge](https://github.com/fendouai/ViralForge)** `Official` `JavaScript` — Stdio MCP tools for local video structure analysis, demo inspection, and editable VFML project exports.  "
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "mctrinh/awesome-mcp-servers",
+    "listings": []
+  },
+  {
+    "repo": "mehmetkahya0/AI-Catalog",
+    "listings": [
+      {
+        "project": "Whiteboard AI Tutor",
+        "repo": "mehmetkahya0/AI-Catalog",
+        "url": "https://github.com/mehmetkahya0/AI-Catalog/blob/main/README.md",
+        "hits": [
+          [
+            806,
+            "- **[Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor)** 🆓 - Open-source animated whiteboard lesson replay and model benchmarks; bring your own API keys"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "mlnjsh/awesome-ai-tools-and-resources",
+    "listings": []
+  },
+  {
+    "repo": "mohabdelkarim/awesome-ai-resources",
+    "listings": []
+  },
+  {
+    "repo": "murataslan1/awesome-ai-tools-2025",
+    "listings": []
+  },
+  {
+    "repo": "namewyf/awesome-ai-learning-tools",
+    "listings": []
+  },
+  {
+    "repo": "nanogiants/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "neosharyv/awesome-ai-resources",
+    "listings": []
+  },
+  {
+    "repo": "nmndwivedi/awesome-whiteboard",
+    "listings": []
+  },
+  {
+    "repo": "opensource-joe/awesome-open-source-AI",
+    "listings": []
+  },
+  {
+    "repo": "openteams-ai/awesome-open-source-ai",
+    "listings": []
+  },
+  {
+    "repo": "philipbankier/awesome-agent-skills",
+    "listings": []
+  },
+  {
+    "repo": "pingan8787/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "priyathamkat/Awesome-LLM-Evaluation",
+    "listings": []
+  },
+  {
+    "repo": "qw3r1y/awesome-ai-collection",
+    "listings": []
+  },
+  {
+    "repo": "re50urces/Awesome-AI",
+    "listings": []
+  },
+  {
+    "repo": "sajadh76/awesome-AI-tools",
+    "listings": []
+  },
+  {
+    "repo": "sandipan1/awesome-claude-skills",
+    "listings": []
+  },
+  {
+    "repo": "sitkevij/awesome-video",
+    "listings": []
+  },
+  {
+    "repo": "sohailakhtar01/awesome-ai-tools-for-students",
+    "listings": []
+  },
+  {
+    "repo": "studyarena-com/awesome-study-tools",
+    "listings": []
+  },
+  {
+    "repo": "submitaitools/awesome-ai-tools-education",
+    "listings": []
+  },
+  {
+    "repo": "submitaitools/awesome-other-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "suncloudsmoon/awesome-open-source-ai",
+    "listings": []
+  },
+  {
+    "repo": "swiftsimplify/awesome-open-source-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "sytelus/awesome-ai-applications",
+    "listings": []
+  },
+  {
+    "repo": "tankvn/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "tatn/awesome-ai-benchmarks",
+    "listings": []
+  },
+  {
+    "repo": "tejasrsuthar/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "tonyzedginidze/awesome-opensource-ai",
+    "listings": [
+      {
+        "project": "Whiteboard AI Tutor",
+        "repo": "tonyzedginidze/awesome-opensource-ai",
+        "url": "https://github.com/tonyzedginidze/awesome-opensource-ai/blob/main/README.md",
+        "hits": [
+          [
+            1062,
+            "- [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) - Structured whiteboard drawing instructions, recorded lesson playback, and model-comparison benchmarks; new lessons require API keys. ![GitHub stars](https://img.shields.io/github/stars/molly554/whiteboard-ai-tutor?style=social)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "tornikebolokadze1-cyber/awesome-ai-pulse-georgia",
+    "listings": []
+  },
+  {
+    "repo": "walkinglabs/awesome-harness-engineering",
+    "listings": []
+  },
+  {
+    "repo": "weibifan/ai-tutor-awesome",
+    "listings": []
+  },
+  {
+    "repo": "wuchulan47/awesome-ai-tools",
+    "listings": []
+  },
+  {
+    "repo": "xufei547/awesome-ai-assistants",
+    "listings": []
+  },
+  {
+    "repo": "yaolifeng0629/Awesome-independent-tools",
+    "listings": []
+  },
+  {
+    "repo": "yhq927/awesome-ai-tools-cn",
+    "listings": []
+  },
+  {
+    "repo": "zefanja/awesome-opensource-school",
+    "listings": []
+  },
+  {
+    "repo": "zelalemgetahun9374/Awesome-AI-resources",
+    "listings": []
+  },
+  {
+    "repo": "zhaotoday/awesome-ai-video",
+    "listings": [
+      {
+        "project": "ViralForge",
+        "repo": "zhaotoday/awesome-ai-video",
+        "url": "https://github.com/zhaotoday/awesome-ai-video/blob/master/README.md",
+        "hits": [
+          [
+            189,
+            "- [ViralForge](https://github.com/fendouai/ViralForge) `572` — 开源短视频复刻工作室（Apache-2.0）：拆参考片的钩子和镜头结构，导出可编辑项目和带成本的变体脚本。"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "zwq2018/awesome-ai-benchmarks",
+    "listings": []
+  }
+]

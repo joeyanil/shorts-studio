@@ -1,0 +1,764 @@
+[
+  {
+    "repo": "filipecalegario/awesome-generative-ai",
+    "project": "ViralForge and Whiteboard AI Tutor",
+    "url": "https://github.com/filipecalegario/awesome-generative-ai/pull/868",
+    "status": "submitted",
+    "title": "Add ViralForge and Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-23T09:35:02Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "sitkevij/awesome-video",
+    "project": "ViralForge",
+    "url": "https://github.com/sitkevij/awesome-video/pull/100",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-23T09:35:13Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "awelist/awesome-educational-content-creation",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/awelist/awesome-educational-content-creation/pull/3",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "CLOSED",
+    "merged_at": null,
+    "created_at": "2026-11-23T09:35:24Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "Norrisont/awesome-ai-education",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/Norrisont/awesome-ai-education/pull/5",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-23T09:35:35Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "eudk/awesome-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/eudk/awesome-ai-tools/pull/1004",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-23T09:35:48Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "krzemienski/awesome-video",
+    "project": "ViralForge",
+    "url": "https://github.com/krzemienski/awesome-video/pull/198",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-23T09:36:01Z",
+    "checks_failed": [],
+    "files": [
+      "contents.json"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "mahseema/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/mahseema/awesome-ai-tools/pull/2938",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:54:44Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "mahseema/awesome-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/mahseema/awesome-ai-tools/pull/2939",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:54:55Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "0voice/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/0voice/awesome-ai-tools/pull/283",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:55:11Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "0voice/awesome-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/0voice/awesome-ai-tools/pull/284",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:55:22Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "pingan8787/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/pingan8787/awesome-ai-tools/pull/463",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:55:43Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "pingan8787/awesome-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/pingan8787/awesome-ai-tools/pull/464",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:56:02Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "tankvn/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/tankvn/awesome-ai-tools/pull/349",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:56:39Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "tankvn/awesome-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/tankvn/awesome-ai-tools/pull/350",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:57:13Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "wuchulan47/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/wuchulan47/awesome-ai-tools/pull/40",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:57:24Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "wuchulan47/awesome-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/wuchulan47/awesome-ai-tools/pull/41",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:57:35Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "ka-pi-ba-la/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/ka-pi-ba-la/awesome-ai-tools/pull/56",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:57:56Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "ka-pi-ba-la/awesome-ai-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/ka-pi-ba-la/awesome-ai-tools/pull/57",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:58:16Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "eudk/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/eudk/awesome-ai-tools/pull/1029",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T14:58:33Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "donvito/awesome-generative-ai",
+    "project": "ViralForge",
+    "url": "https://github.com/donvito/awesome-generative-ai/pull/11",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:01:30Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "hkalant/awesome-edtech-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/hkalant/awesome-edtech-tools/pull/94",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:01:42Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "eduhack/awesome-education",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/eduhack/awesome-education/pull/2",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:01:53Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "jim-schwoebel/awesome_ai_agents",
+    "project": "ViralForge",
+    "url": "https://github.com/jim-schwoebel/awesome_ai_agents/pull/600",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:02:13Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "aloth/awesome-ai-agents",
+    "project": "ViralForge",
+    "url": "https://github.com/aloth/awesome-ai-agents/pull/165",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:02:27Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "NipunaRanasinghe/awesome-ai-agents",
+    "project": "ViralForge",
+    "url": "https://github.com/NipunaRanasinghe/awesome-ai-agents/pull/292",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:02:39Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "YuzeHao2023/Awesome-MCP-Servers",
+    "project": "ViralForge",
+    "url": "https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/1061",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:03:03Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "Sagargupta16/awesome-mcp-servers",
+    "project": "ViralForge",
+    "url": "https://github.com/Sagargupta16/awesome-mcp-servers/pull/597",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:03:18Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "mctrinh/awesome-mcp-servers",
+    "project": "ViralForge",
+    "url": "https://github.com/mctrinh/awesome-mcp-servers/pull/234",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:03:32Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "aashishbharti04/awesome-ai-content-creation",
+    "project": "ViralForge",
+    "url": "https://github.com/aashishbharti04/awesome-ai-content-creation/pull/43",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:03:42Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "AI-Tools-Inc/awesome-ai-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/AI-Tools-Inc/awesome-ai-tools/pull/79",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:03:52Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "libukai/awesome-agent-skills",
+    "project": "ViralForge",
+    "url": "https://github.com/libukai/awesome-agent-skills/pull/283",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:07:11Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "kodustech/awesome-agent-skills",
+    "project": "ViralForge",
+    "url": "https://github.com/kodustech/awesome-agent-skills/pull/219",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:07:26Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "itgoyo/awesome-agent-skills",
+    "project": "ViralForge",
+    "url": "https://github.com/itgoyo/awesome-agent-skills/pull/41",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:07:39Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "Ezeafk/awesome-agent-skills",
+    "project": "ViralForge",
+    "url": "https://github.com/Ezeafk/awesome-agent-skills/pull/98",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:07:52Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "heilcheng/awesome-agent-skills",
+    "project": "ViralForge",
+    "url": "https://github.com/heilcheng/awesome-agent-skills/pull/738",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:08:05Z",
+    "checks_failed": [
+      "Vercel"
+    ],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "JackyST0/awesome-agent-skills",
+    "project": "ViralForge",
+    "url": "https://github.com/JackyST0/awesome-agent-skills/pull/167",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:16:56Z",
+    "checks_failed": [],
+    "files": [
+      "README.md",
+      "README_ZH.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "namewyf/awesome-ai-learning-tools",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/namewyf/awesome-ai-learning-tools/pull/8",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:17:08Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "weibifan/ai-tutor-awesome",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/weibifan/ai-tutor-awesome/pull/1",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:17:18Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "KaynXu/awesome-ai-education",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/KaynXu/awesome-ai-education/pull/27",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:17:32Z",
+    "checks_failed": [],
+    "files": [
+      "README.md",
+      "docs/evidence.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "AIAnytime/Awesome-MCP-Servers",
+    "project": "ViralForge",
+    "url": "https://github.com/AIAnytime/Awesome-MCP-Servers/pull/731",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:17:44Z",
+    "checks_failed": [
+      "review"
+    ],
+    "files": [
+      "servers/viralforge.json"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "alternbits/awesome-ai-agents",
+    "project": "ViralForge",
+    "url": "https://github.com/alternbits/awesome-ai-agents/pull/106",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:17:56Z",
+    "checks_failed": [],
+    "files": [
+      "data/viralforge.yml"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "Mrkomiljon/awesome-generative-ai",
+    "project": "ViralForge",
+    "url": "https://github.com/Mrkomiljon/awesome-generative-ai/pull/63",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:18:07Z",
+    "checks_failed": [],
+    "files": [
+      "docs/mcp.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "neosharyv/awesome-ai-resources",
+    "project": "ViralForge",
+    "url": "https://github.com/neosharyv/awesome-ai-resources/pull/2",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:18:41Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "hkalant/awesome-edtech-tools",
+    "project": "ViralForge",
+    "url": "https://github.com/hkalant/awesome-edtech-tools/pull/95",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:18:52Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "mcpHQ/awesome-mcp-servers",
+    "project": "ViralForge",
+    "url": "https://github.com/mcpHQ/awesome-mcp-servers/pull/1107",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:27:57Z",
+    "checks_failed": [],
+    "files": [
+      "README.md",
+      "data/servers.json",
+      "llms-full.txt",
+      "llms.txt"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "devanasolver/awesome-video-editing",
+    "project": "ViralForge",
+    "url": "https://github.com/devanasolver/awesome-video-editing/pull/8",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:28:24Z",
+    "checks_failed": [],
+    "files": [
+      "CHANGELOG.md",
+      "README.md",
+      "data/entries.json"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "Albertchamberlain/Awesome-MCP",
+    "project": "ViralForge",
+    "url": "https://github.com/Albertchamberlain/Awesome-MCP/pull/200",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:28:47Z",
+    "checks_failed": [],
+    "files": [
+      "README.md",
+      "data/catalog.yaml"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "last-vector-ai/awesome-ai-resources",
+    "project": "ViralForge",
+    "url": "https://github.com/last-vector-ai/awesome-ai-resources/pull/13",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:29:01Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "foss42/awesome-generative-ai-apis",
+    "project": "ViralForge",
+    "url": "https://github.com/foss42/awesome-generative-ai-apis/pull/548",
+    "status": "submitted",
+    "title": "Add ViralForge",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:29:07Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  },
+  {
+    "repo": "mohabdelkarim/awesome-ai-resources",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/mohabdelkarim/awesome-ai-resources/pull/16",
+    "status": "submitted",
+    "title": "Add Whiteboard AI Tutor",
+    "state": "OPEN",
+    "merged_at": null,
+    "created_at": "2026-11-28T15:29:21Z",
+    "checks_failed": [],
+    "files": [
+      "README.md"
+    ],
+    "verified": true
+  }
+]

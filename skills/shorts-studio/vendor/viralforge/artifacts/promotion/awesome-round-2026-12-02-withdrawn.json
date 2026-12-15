@@ -1,0 +1,18 @@
+[
+  {
+    "repo": "filipecalegario/awesome-generative-ai",
+    "project": "ViralForge",
+    "url": "https://github.com/filipecalegario/awesome-generative-ai/pull/898",
+    "status": "submitted",
+    "categoryEvidence": "Uses link-colon-description formatting and places the new entry at the top of the matching section, following contributing.md.",
+    "reason": "Withdrawn duplicate of existing mixed-project PR #868; excluded from all totals."
+  },
+  {
+    "repo": "filipecalegario/awesome-generative-ai",
+    "project": "Whiteboard AI Tutor",
+    "url": "https://github.com/filipecalegario/awesome-generative-ai/pull/899",
+    "status": "submitted",
+    "categoryEvidence": "Uses link-colon-description formatting and places the new entry at the top of the matching section, following contributing.md.",
+    "reason": "Withdrawn duplicate of existing mixed-project PR #868; excluded from all totals."
+  }
+]
