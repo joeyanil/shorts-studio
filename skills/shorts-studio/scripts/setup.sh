@@ -8,6 +8,9 @@ set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 echo "[1/4] python packages"
 pip install --break-system-packages -q numpy scipy soundfile soxr pillow 2>&1 | tail -1 || true
+echo "[1b] music tools (notes -> instruments, no fluidsynth needed)"
+pip install --break-system-packages -q mido pretty_midi pydub audioop-lts music21 2>&1 | tail -1 || true
+pip install --break-system-packages -q --no-deps tinysoundfont 2>&1 | tail -1 || true   # --no-deps: its pyaudio dependency does not build here and is not needed
 echo "[2/4] Kokoro voice (offline TTS)"
 pip install --break-system-packages -q kokoro-onnx 2>&1 | tail -1 || true
 K="${KOKORO_DIR:-$HOME/.cache/shorts-studio/kokoro}"; mkdir -p "$K"
