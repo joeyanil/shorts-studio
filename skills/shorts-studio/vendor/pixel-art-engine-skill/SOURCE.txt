@@ -1,0 +1,2 @@
+source: pasted by Joey in chat (SKILL text only; engine code not provided; originates from a "video-clone" project, painted-animation sibling)
+vendored: 2026-12-14
