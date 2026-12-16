@@ -2,6 +2,9 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-16
+- New video project `projects/*-tibeb-kss-intro/` (15 s, 4K widescreen school platform intro; first render through the Colab GPU bridge). Skill itself unchanged.
+
 ## 2026-12-14
 - Merged 14 repos Joey sent plus the awesome-claude-video-skills list (2 were already in: ClaudeAnimationBase, LottieFiles motion-design-skill): anidoodle, huashu-art-motion, claude-drawing-skill, motion-skill, HandDraw-Skill, manim_skill, 3b1b/manim, ManimCommunity/manim, javascript-animation-skills, codixel, pixel-art-studio, Aseprite-Plugin, plus the pasted pixel-art skill text.
 - Music research round: music-gen-skill, claude-skills-base (music skills only), Vocaler music-skills, claude-ai-music-skills. New `scripts/midi_render.py` replaces fluidsynth.

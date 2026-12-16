@@ -1,0 +1,4 @@
+frames/
+tmp/
+*.part
+node_modules/

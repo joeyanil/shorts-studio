@@ -1,0 +1,6 @@
+This is Tibeb KSS, Kilinto Secondary School’s practice platform.
+Teachers upload a lesson.
+AI turns it into checked questions.
+Students practice until they master it.
+Teachers see where the class is stuck.
+Tibeb. Learn it all!

@@ -4,4 +4,4 @@ Add one line per finished video (newest first). Claude reads this to avoid repea
 
 | Date | Title | Length | Look/engine | Hook | Notes / what Joey liked or wanted changed |
 |---|---|---|---|---|---|
-| (none yet) | | | | | |
+| 2026-12-16 | Tibeb KSS introduction | 15 s, 16:9 4K | HTML motion graphics | This is Tibeb KSS | Joey rejected a generic version and asked for a real introduction with camera and flow; final not yet reviewed |

@@ -1,0 +1,9 @@
+frames/
+node_modules/
+*.wav
+audio.m4a
+video.html
+tibeb_render.py
+caps.json
+m.log
+x.log
