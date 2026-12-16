@@ -1,0 +1,53 @@
+"""Shared helpers for the gpu/ scripts (stdlib only)."""
+import hashlib, json, os, subprocess, sys
+def repo_root():
+    d = os.path.abspath(os.getcwd())
+    while d != '/':
+        if os.path.isdir(os.path.join(d, 'skills', 'shorts-studio')): return d
+        d = os.path.dirname(d)
+    sys.exit('run inside the shorts-studio repo')
+def load_recipe(path):
+    r = json.load(open(path))
+    need = ['name', 'kind', 'w', 'h', 'duration']
+    miss = [k for k in need if k not in r]
+    if miss: sys.exit(f'recipe {path}: missing {miss}')
+    if int(r['w']) % 2 or int(r['h']) % 2: sys.exit('w and h must be even numbers (h264)')
+    if r['kind'] == 'html' and 'entry' not in r: sys.exit('recipe kind html needs "entry"')
+    if r['kind'] == 'three3d' and 'film' not in r: sys.exit('recipe kind three3d needs "film"')
+    if r['kind'] not in ('html', 'three3d'): sys.exit('kind must be html or three3d')
+    return r
+def payload_files(project_dir, r):
+    """Files (absolute path -> path inside payload) that travel to Colab."""
+    out = {}
+    base = os.path.join(project_dir, 'visuals')
+    if r['kind'] == 'html':
+        for rel in [r['entry']] + r.get('files', []):
+            p = os.path.join(base, rel)
+            if os.path.isdir(p):
+                for dp, dn, fn in os.walk(p):
+                    for f in fn: out[os.path.join(dp, f)] = os.path.relpath(os.path.join(dp, f), base)
+            else: out[p] = rel
+    else:
+        eng = os.path.join(repo_root(), 'skills', 'shorts-studio', 'engines', 'three3d', 'engine')
+        skip = {'node_modules', 'frames', 'work', '.git'}
+        for dp, dn, fn in os.walk(eng):
+            dn[:] = [d for d in dn if d not in skip]
+            for f in fn: out[os.path.join(dp, f)] = os.path.join('engine', os.path.relpath(os.path.join(dp, f), eng))
+        film = os.path.join(base, r['film'] + '.js')           # project's own film overrides/extends the engine's films
+        if os.path.exists(film): out[film] = os.path.join('engine', 'films', r['film'] + '.js')
+        for rel in r.get('files', []):
+            p = os.path.join(base, rel); out[p] = os.path.join('engine', rel) if not os.path.isabs(rel) else rel
+    if r.get('audio'):
+        a = os.path.join(project_dir, r['audio']) if os.path.exists(os.path.join(project_dir, r['audio'])) else os.path.join(base, r['audio'])
+        out[a] = r['audio']
+    if r.get('captions'):
+        c = os.path.join(project_dir, r['captions']) if os.path.exists(os.path.join(project_dir, r['captions'])) else os.path.join(base, r['captions'])
+        out[c] = r['captions']
+    return out
+def fingerprint(project_dir, r):
+    h = hashlib.sha1(json.dumps(r, sort_keys=True).encode())
+    for p in sorted(payload_files(project_dir, r)):
+        try: h.update(open(p, 'rb').read())
+        except OSError: h.update(b'MISSING' + p.encode())
+    return h.hexdigest()
+def run(*c, **k): return subprocess.run(c, capture_output=True, text=True, **k)

@@ -1,0 +1,9 @@
+{
+  "name": "my_video",
+  "kind": "html",
+  "entry": "video.html",
+  "files": ["assets"],
+  "audio": "audio/mix/final.m4a",
+  "w": 1080, "h": 1920, "fps": 30, "duration": 15.0,
+  "quality": "standard"
+}

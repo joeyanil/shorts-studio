@@ -1,0 +1,9 @@
+{
+  "name": "my_skit",
+  "kind": "three3d",
+  "film": "my_skit",
+  "files": ["film/words.json", "film/lines.json"],
+  "audio": "audio/mix/final.m4a",
+  "w": 1080, "h": 1920, "fps": 30, "duration": 15.0,
+  "quality": "standard", "workers": 2
+}
