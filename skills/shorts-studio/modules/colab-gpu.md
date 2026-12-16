@@ -1,0 +1,31 @@
+# MODULE: colab-gpu (the render farm: Joey's free Colab T4 reached through the GitHub mailbox repo joeyanil/Colab-GPU)
+
+## PURPOSE
+Everything that needs real compute: drawing all frames with motion blur and supersampling, NVENC encoding, upscaling, frame interpolation, AI models (singing, Whisper, song generation: unverified). The sandbox stays light.
+
+## WHEN TO USE
+Every finished video (rule from Joey, 2026-12-16). Not for ideas, code, stills, sound mixing, checks.
+
+## SETUP
+1. Joey starts the Colab notebook "Claude integration" (steps in Colab-GPU `docs/COLAB_SETUP.md`) only when Claude says the job is ready.
+2. `export GITHUB_TOKEN=<token with Contents read+write on joeyanil/Colab-GPU>` (env var only).
+3. `sh skills/shorts-studio/scripts/gpu/gpu_connect.sh` (exit 0 = alive, 3 = ask Joey to run the cell, 2 = no token).
+
+## RECIPES
+- Full flow: `docs/GPU.md` section 2 (preflight gate, look, confirm, gpu_run, fetch). Recipes: `library/gpu-recipes/`. Craft: `docs/QUALITY-AND-CAMERA.md`.
+- First thing in a new Colab session, once: submit `scripts/gpu/gpu_bench_job.py` through `python3 tools/bridge.py run` in the Colab-GPU clone and write its answers into `docs/GPU.md` section 7 (GPU WebGL in headless Chrome, NVENC, Hugging Face / npm / PyPI reach, node).
+- Tibeb intro (kind html) is the reference run: `projects/2026-12-16-tibeb-kss-intro/visuals/mkjob.py` is the one-off ancestor of `pack_job.py`.
+
+## GOTCHAS
+- Worker timeout 30 min per job: the template stops at 23 min (`budget_seconds`) and prints `RESULT: PARTIAL`; resubmit continues (frames kept while the session lives, gone when Colab resets).
+- Files over 25 MB never reach git: videos over 24 MB are split into 22 MB parts with a sha256 and re-joined by `gpu_fetch.py`.
+- `w` and `h` must be even (h264). `duration` must equal the page/film length. The html page must be deterministic (`seek(t)` only).
+- `GPU=1` for three3d on Colab is untested: if the render fails with a WebGL error, set env `GPU=0` (software WebGL, slower, same picture) in the recipe-run and note it in GPU.md.
+- The bridge repo is public. No private material. Results accumulate in git history.
+- Token: env var only, rotate often.
+
+## SKIPPED
+Starting Colab automatically (research in Colab-GPU `docs/AUTOMATION.md`, not built). Google Drive for outputs over 25 MB (untested; we split instead).
+
+## CREDIT
+Bridge repo `joeyanil/Colab-GPU` (Joey + Claude sessions). Pipeline scripts in `skills/shorts-studio/scripts/gpu/` written 2026-12-16.

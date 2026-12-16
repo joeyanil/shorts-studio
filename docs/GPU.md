@@ -1,0 +1,65 @@
+# GPU.md: the Colab GPU is our render farm (read this before building any video)
+
+Joey's rule (2026-12-16): **the chat sandbox only does the light work. Everything that turns the work into a video runs on his Colab GPU.**
+The Tibeb intro was made this way (project `2026-12-16-tibeb-kss-intro`, Colab job 007: 450 frames at 3840x2160 drawn in 200 s, encoded with the T4's NVENC, 15 s file of 20 MB came back through git).
+
+## 1. Who does what
+
+| Sandbox (light, seconds) | Colab T4 (heavy) |
+|---|---|
+| ideas, scripts, story, voice lines | drawing every frame (many sub-frames for motion blur, supersampling) |
+| writing and fixing the code of the video (html page, three3d film, recipe) | h264 encoding with NVENC, upscaling, frame interpolation, any AI model |
+| tiny stills (3 moments, quarter size) to check framing | final-quality renders in 1080x1920 (or 4K if asked) |
+| sound: voice, music, mix, loudness check (CPU is fine) | GPU-only audio models once verified (singing, Whisper captions, song generation) |
+| gates, checks, reading results, saving to GitHub | long jobs split into resumable chunks |
+
+**Never render a full-length or full-quality video in the sandbox.** Stills and 1-second tests are fine.
+
+## 2. The pipeline (five commands, the gate is built in)
+
+```
+projects/<p>/visuals/gpu_recipe.json     <- what to render (copy a template from library/gpu-recipes/)
+projects/<p>/visuals/video.html (kind html)  or  <film>.js (kind three3d)
+```
+1. **Build + test lightly** in the sandbox (stills with `render_farm.cjs --stills` or the html page via Playwright, `analyze.py` for sound).
+2. `python3 skills/shorts-studio/scripts/gpu/preflight_gpu.py projects/<p>` : THE GATE. Checks files, syntax, the render contract, three small stills at 3 moments (must differ: not frozen), audio length/loudness/peak. Writes `notes/preflight/contact.jpg`.
+3. **Look at that contact sheet with Read**, then `preflight_gpu.py projects/<p> --confirm-looked "<one real sentence: what you saw>"`. Without this the job cannot be built.
+4. Ask Joey to start the Colab cell (only now, not before). `export GITHUB_TOKEN=...` (env only), then `python3 skills/shorts-studio/scripts/gpu/gpu_run.py projects/<p>`. It packs the job, checks the worker, submits, waits, re-submits while the job says PARTIAL, fetches and verifies.
+5. `gpu_fetch.py` (called by gpu_run) re-joins parts, checks size/fps/length/audio/loudness/black frames/frozen picture, writes `renders/<name>-<job>.mp4`, `-contact.jpg`, `-qa.txt` and `notes/render-<job>.json`. **Read the contact sheet**, report the numbers, tell Joey what to judge by eye and ear. Then `save_project.sh`.
+
+If something fails: read the traceback in the output, fix in the sandbox, run preflight again (the gate re-opens on any change), submit again as a new job. Never delete results to re-run.
+
+## 3. Recipe (kinds and fields)
+`library/gpu-recipes/html.recipe.json` and `three3d.recipe.json`. Fields: `name`, `kind` (`html` or `three3d`), `w`,`h` (even numbers), `fps`, `duration` (must equal the film/page length), `audio` (final mix .m4a/.wav, -14 LUFS), optional `captions` (an .ass file made by `scripts/captions.py`, burned in at the end; or draw captions inside the page/film), `quality`, optional `sub`, `ss`, `shutter`, `bitrate`, `workers`, `files` (extra files, paths relative to `visuals/`; for three3d they land inside `engine/`, e.g. `film/words.json`), `fast` (three3d draft), `budget_seconds`.
+- **html** (the Tibeb way): one page that defines `seek(t)` and draws exactly the picture for second `t`. Template with rules: `library/gpu-recipes/html-seek-template.html`.
+- **three3d**: our 3D character engine. The project's film file goes in `visuals/<film>.js`; the engine is packed from `engines/three3d/engine` (6 MB). Colab installs node deps itself.
+
+## 4. Quality tiers (what they mean, see `docs/QUALITY-AND-CAMERA.md` for camera and motion craft)
+| tier | sub-frames (motion blur) | supersampling | bitrate | use |
+|---|---|---|---|---|
+| draft | 1 | 1x | 8M | checking timing on Colab, not for posting |
+| **standard** (default) | 4, 180-degree shutter | 1x | 14M | what we post |
+| premium | 8 | 2x (drawn at double size, downscaled) | 20M | hero shots, 15 s pieces, when Joey wants the best |
+Cost rule of thumb from the one measured run: html page at 3840x2160 = about 0.44 s per drawn frame on Colab's 2 CPUs. A 1080x1920 frame is a quarter of those pixels, so about 0.1 s per drawn frame for a similar page; draws = frames x sub-frames x (ss x ss). A 30 s standard video is about 3600 draws: roughly 6 minutes. These are estimates: measure with the first real job and write the number into section 7. A job stops itself before the worker's 30 minute limit and says `RESULT: PARTIAL`; `gpu_run.py` re-submits and finished frames are kept (while the Colab session lives).
+
+## 5. Rules for Claude
+1. Heavy = Colab. Light = sandbox. If unsure, it is heavy.
+2. Never claim the video looks or sounds good: we cannot watch or hear. Report measurements, show the contact sheet, say what Joey must judge.
+3. Ask for the Colab cell only at step 4. If the worker is not alive, nothing is lost: wait for Joey, then run `gpu_run.py` again.
+4. Colab keeps nothing: the repo (project folder) is the memory. Everything needed to re-render lives in `projects/<p>/` (recipe, page/film, audio). Commit after the gate passes and after the final render.
+5. Token only in an environment variable. Never in a file, remote URL, commit or job (the worker removes it from jobs anyway). Remind Joey to rotate it.
+6. The bridge repo `joeyanil/Colab-GPU` is public: every job script and result in it can be read by anyone. Do not send private material (unreleased client work, personal photos). Ask Joey to make it private (Settings > Danger zone > Change visibility); the worker keeps working with a token that has access.
+7. The bridge repo grows with every video (results are committed). After downloading a result, tell Joey when `results/*/files` get large (> 200 MB total) so he can reset the repo.
+
+## 6. Ideas that need a GPU but are NOT verified yet (test each with one tiny job first, then record it in section 7)
+- `gpu_bench_job.py` (one job, 2-4 min): does headless Chrome use the T4 for WebGL, does NVENC work, can Colab reach Hugging Face. Run it first in the next Colab session.
+- Whisper captions (word timing from a real recording), singing voice, ACE-Step songs, a listening model that describes audio, RIFE frame interpolation (30 to 60 fps), Real-ESRGAN upscaling, AnimateDiff / Wan video clips (480p, 5 s, see Colab-GPU `docs/VIDEO_NOTES.md`). All need Hugging Face or similar from Colab.
+- Free Colab can disconnect (idle, 12 h cap, quota). Jobs must be resumable; do not promise a time.
+
+## 7. Verified on Colab (add dated lines; this is the real record)
+- 2026-12-16 (job 007, Tibeb intro, kind html): Playwright + Chromium installed inside the job (Colab has internet), 450 frames 3840x2160 drawn on 2 CPU workers in 200 s, `h264_nvenc` encode worked, whole job 285.7 s, 15.000 s / 20.3 MB mp4 returned via git.
+- 2026-12-16 (Colab-GPU `docs/VERIFIED.md`): T4 15 GB, driver 580, torch 2.14 CUDA works, ffmpeg 6.1.1, 2 CPUs, 13 GB RAM, 120 GB disk, push-to-result 6-14 s, files over 25 MB stay on Colab (that is why our jobs split big videos into 22 MB parts).
+- NOT yet run on Colab: this repo's `colab_render_template.py` (tested here with `LOCAL=1`: html kind with motion blur, split + re-join + checksum, partial/resume, three3d kind, ffmpeg fallback), the `three3d` kind with `GPU=1`, `gpu_bench_job.py`.
+
+## 8. Files
+`scripts/gpu/`: `gpu_lib.py` (shared), `preflight_gpu.py` (gate), `pack_job.py`, `colab_render_template.py` (runs on Colab), `gpu_connect.sh`, `gpu_run.py`, `gpu_fetch.py`, `gpu_bench_job.py`. `library/gpu-recipes/`: templates. Bridge docs (Joey's repo): `CLAUDE.md`, `docs/PROTOCOL.md`, `docs/VERIFIED.md`.
