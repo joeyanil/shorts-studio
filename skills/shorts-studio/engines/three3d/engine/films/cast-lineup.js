@@ -8,7 +8,7 @@ export default async function film(ctx) {
   return { dur: 3, frame(t) {
     ctx.begin('bright');
     const per = 9; O.visible = false;   // hide the office furniture: this is a character sheet
-    people.forEach((c, i) => { const r = Math.floor(i / per), k = i % per; place(c, 0.4 + k * 0.95, ZD - 0.4 - r * 1.7, 0, FY); idle(c, t + i * 0.13); face(c, 'calm'); });
-    look(V(4.4, 2.3, ZD + 8.5), V(4.4, 1.6, ZD - 1.2), 42);
+    people.forEach((c, i) => { const r = Math.floor(i / per), k = i % per; place(c, 0.4 + k * 0.95, ZD - 0.4 - r * 2.3, 0, FY); idle(c, t + i * 0.13); face(c, 'calm'); });
+    look(V(4.4, 5.6, ZD + 7.5), V(4.4, 1.2, ZD - 1.6), 42);
     ctx.end(t, { dof: [9, 0.001], sunAt: V(4.4, 1, ZD) }); } };
 }

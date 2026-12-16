@@ -22,3 +22,6 @@ Edge-TTS narration route (blocked), agent install scripts.
 
 ## CREDIT
 https://github.com/ToBeWin/HandDraw-Skill (MIT)
+
+## TESTED 2026-12-16
+`cp -r vendor/handdraw-skill /tmp/hd && cd /tmp/hd && npm ci --ignore-scripts && npm run build` works (plain tsc build), `node packages/cli/dist/index.js validate examples/photosynthesis/project.json` prints `Project is valid.` ffmpeg is present. NOT tested: a full render, and narration (needs Python edge-tts, an online Microsoft voice service that is probably blocked: use sound-studio voice and mix it in with ffmpeg instead).
