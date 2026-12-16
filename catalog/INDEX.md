@@ -136,3 +136,5 @@ iart-ai/motion-skills, heygen-com/hyperframes, LottieFiles/motion-design-skill, 
 | scripts/setup_manim.sh | TOOL | READY (tested) | Installs Manim in a private conda-forge environment | modules/manim-community.md |
 | catalog/CREATIVITY.md | METHOD | READY | How to generate ideas, hooks and content plans with the new creativity skills | catalog/CREATIVITY.md |
 | catalog/CANDIDATES.md | LIST | READY | 60 more repos from the awesome list that we have not taken yet | catalog/CANDIDATES.md |
+
+| colab-bridge + gpu test queue | engines/colab-bridge, scripts/gpu, library/gpu-tests | built, tested with local stand-ins only; real Colab run pending | see docs/GPU.md section 0 and docs/GPU-CANDIDATES.md |

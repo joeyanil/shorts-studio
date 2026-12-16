@@ -22,10 +22,14 @@ Every finished video (rule from Joey, 2026-12-16). Not for ideas, code, stills, 
 - `w` and `h` must be even (h264). `duration` must equal the page/film length. The html page must be deterministic (`seek(t)` only).
 - `GPU=1` for three3d on Colab is untested: if the render fails with a WebGL error, set env `GPU=0` (software WebGL, slower, same picture) in the recipe-run and note it in GPU.md.
 - The bridge repo is public. No private material. Results accumulate in git history.
-- Token: env var only, rotate often.
+- Token: env var only, never in a file, URL, commit or job.
 
 ## SKIPPED
 Starting Colab automatically (research in Colab-GPU `docs/AUTOMATION.md`, not built). Google Drive for outputs over 25 MB (untested; we split instead).
 
 ## CREDIT
 Bridge repo `joeyanil/Colab-GPU` (Joey + Claude sessions). Pipeline scripts in `skills/shorts-studio/scripts/gpu/` written 2026-12-16.
+
+
+## Three phases + self-contained bridge (2026-12-17)
+Queue GPU checks while working in the chat (`scripts/gpu/gpu_queue.py`), ask Joey ONCE for the Colab cell, run all tests in one session (`gpu_session.py`), render only when all are PROVEN. Worker/bridge/docs are vendored in `engines/colab-bridge/`; ready tests in `library/gpu-tests/`; candidates in `docs/GPU-CANDIDATES.md`. See docs/GPU.md section 0.

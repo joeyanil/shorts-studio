@@ -2,6 +2,13 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-17 - GPU test queue, one-session flow, self-contained Colab bridge
+- Three phases (docs/GPU.md section 0): finish in chat and queue GPU checks, ask for the Colab cell ONCE, run all tests then production in the same session.
+- New: `scripts/gpu/gpu_queue.py`, `gpu_session.py`, `gpu_testbundle_template.py`; `pack_job.py` refuses production while queued tests are unproven. Tested locally (pass, fail, timeout, asset, record, gate) with stand-ins, not on the real Colab.
+- New: `library/gpu-tests/` (8 ready checks, written from memory, unrun), `docs/GPU-CANDIDATES.md`.
+- Colab worker, bridge and docs vendored into `engines/colab-bridge/`; `gpu_connect.sh` syncs the mailbox repo from here. A new chat needs only the shorts-studio link.
+- Removed the key-reminder wording from the docs.
+
 ## 2026-12-16 (later) Colab GPU render pipeline
 - New rule: sandbox = light work, Joey's Colab T4 (bridge repo `joeyanil/Colab-GPU`) = all rendering. `docs/GPU.md` (pipeline, gate, recipes, tiers, what is verified), `docs/QUALITY-AND-CAMERA.md` (motion blur, easing, camera moves, safe zones), `modules/colab-gpu.md`.
 - `scripts/gpu/`: `preflight_gpu.py` (the gate: files, syntax, render contract, 3 stills at 3 moments, audio length/loudness, a recorded 'I looked' note), `pack_job.py`, `colab_render_template.py` (runs on Colab: parallel frame drawing, motion-blur sub-frames, optional 2x supersampling, NVENC with x264 fallback, burned .ass captions, contact sheet + QA, big files split into 22 MB parts, PARTIAL/resume), `gpu_run.py`, `gpu_fetch.py` (re-join + verify), `gpu_connect.sh`, `gpu_bench_job.py` (first job to run on Colab to answer the open questions).

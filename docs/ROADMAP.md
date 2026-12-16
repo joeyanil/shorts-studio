@@ -30,3 +30,5 @@ Procedure for each: `docs/MODULE-TEMPLATE.md`. Test with `probe.sh`-style tiny c
 - A `library/music/` starter pack of 5-10 original tracks made with soundlab.
 - A second 3D set (street, classroom) and more props mapped in `library/props/`.
 - A thumbnail maker step.
+
+- First real Colab session: queue t01-t04, t10-t12, t20 via gpu_queue, run gpu_session.py, fix what fails, record PASS lines in docs/GPU.md section 7 and update docs/GPU-CANDIDATES.md.
