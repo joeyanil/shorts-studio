@@ -24,8 +24,14 @@ He asked for NO narration while working: stay quiet during tool work and report 
 - Work lives in `projects/YYYY-MM-DD-slug/` (made by `new_project.sh`): source, audio, music, renders, notes, so any session can resume. Reusable pieces go to `library/` (music in `library/music/`).
 - Free plan: no browser control, computer control or scheduled tasks.
 
-## Ideas and creativity
-When Joey asks what to make, follow `catalog/CREATIVITY.md` (idea loop with the viral-content, social-media and screenwriting skills), check `catalog/IDEAS.md` and `projects/LOG.md`, and propose 3 ideas. Music: notes -> sound with `scripts/midi_render.py`; singing is not possible here yet (`docs/ROADMAP.md`).
+## Ideas and creativity (MANDATORY procedure, do not skip steps)
+When Joey asks "what should we create / post today", "give me ideas" or anything similar:
+1. **Run the creativity skills FIRST, silently** (clone profile `creative` if missing): `vendor/viral-content-skills` (hooks, short-form ideas), `vendor/social-media-skills` (niche, content matrix, hook generator), `vendor/screenwriting-skills` (story shape), `vendor/viral-video-decomposer` / `viralforge` if he gave a reference, and one WebSearch for what is trending now in his niche. Follow `catalog/CREATIVITY.md`. Never offer ideas from memory alone.
+2. Check `projects/LOG.md` (do not repeat), `catalog/IDEAS.md` and `catalog/INDEX.md` (engines he has not used yet).
+3. **Show pictures with the ideas.** Send Joey `gallery/sheets/looks-*.jpg` (the pick-a-look sheets) with SendUserFile, plus the thumbs of the 3-4 looks that fit the ideas (`gallery/thumbs/<id>.jpg`, ids are in `MY-SKILLS.md`). He mostly likes the animation looks: always include stickman, anime/manga, 3D deadpan and one hand-drawn or pixel option among the candidates.
+4. Propose 3 ideas, each with: title, length, hook line, which look (picture shown), what he must provide, status of the engine (T/R/P from `MY-SKILLS.md`). Recommend one and say why. He picks; then build.
+5. `MY-SKILLS.md` is Joey's own menu (pictures + ideas + mixes). Read its "Your own mixes" table first: his combinations beat yours. Keep it updated when a skill is added (`python3 gallery/build_my_skills.py`).
+Music: notes -> `scripts/midi_render.py`; singing voice is unsolved here (Suno / his PC), we mix and measure.
 
 ## Detailed guides
 `docs/GUIDE.md` (session playbook, music/songs, engine choice) · `docs/REPO-MANAGEMENT.md` (sparse clone, folders, saving, what to commit) · `docs/TEST-FIRST.md` · `docs/MODULE-TEMPLATE.md` (add a new repo) · `docs/ROADMAP.md` · `catalog/PATHS.md`.
@@ -34,4 +40,4 @@ When Joey asks what to make, follow `catalog/CREATIVITY.md` (idea loop with the 
 `skills/shorts-studio/SKILL.md` router · `modules/` notes · `engines/` our engines · `vendor/` upstream code · `scripts/` tools · `assets/sfx/` sounds. Catalogue and history are at the repo root.
 
 ## After finishing any work in this repo
-Update `CHANGELOG.md` (one dated entry), `catalog/INDEX.md` (status), add finished videos to `projects/LOG.md`, then `save_project.sh`.
+Update `CHANGELOG.md` (one dated entry), `catalog/INDEX.md` (status), `gallery/skills_data.py` + `python3 gallery/build_my_skills.py` (MY-SKILLS.md), add finished videos to `projects/LOG.md`, then `save_project.sh`.

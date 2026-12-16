@@ -21,10 +21,12 @@ If this skill sits in a GitHub repo, `CLAUDE.md`, `README.md`, `CHANGELOG.md` an
 
 ## When asked "what should we create today?"
 
-Do this before building anything:
-1. Read the repo's `catalog/INDEX.md` (what exists + status), `CHANGELOG.md` (what was built/changed), `projects/LOG.md` (videos already made, if any) and `catalog/IDEAS.md` (format and hook bank).
-2. Offer 3 concrete options with a one-line pitch, length (15/30/60 s), look/engine, and what Joey provides (nothing / a script / a clip). Recommend one and say why. Avoid repeating what is in `projects/LOG.md`.
-3. Ask only what truly changes the build (topic, length). Then go.
+Do this before building anything (full procedure in `CLAUDE.md` "Ideas and creativity"):
+1. Read `catalog/INDEX.md`, `CHANGELOG.md`, `projects/LOG.md`, `catalog/IDEAS.md` and Joey's `MY-SKILLS.md` ("Your own mixes").
+2. **Run the creativity skills first** (`vendor/viral-content-skills`, `social-media-skills`, `screenwriting-skills`, decomposer if he gave a reference, one WebSearch for trends), per `catalog/CREATIVITY.md`. No ideas from memory alone.
+3. **Send pictures with SendUserFile**: `gallery/sheets/looks-*.jpg` plus thumbs of the candidate looks (stickman, anime/manga, 3D deadpan and one drawn or pixel option at least) so Joey can choose a look alongside the idea.
+4. Offer 3 concrete options: one-line pitch, length (15/30/60 s), look (picture shown), engine status (T/R/P), what Joey provides. Recommend one and say why. Avoid repeating `projects/LOG.md`.
+5. Ask only what truly changes the build. Then go.
 
 ## 1. Pick the look (router)
 

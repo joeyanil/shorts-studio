@@ -1,6 +1,6 @@
 #!/bin/sh
 # get_repo.sh: fetch ONLY what you need from the shorts-studio repo (the full repo is ~120 MB, the core is ~1 MB).
-#   sh get_repo.sh                      core only (router, modules, scripts, library, catalog, docs, projects)
+#   sh get_repo.sh                      core only (router, modules, scripts, library, catalog, docs, projects, gallery pictures; MY-SKILLS.md is a root file)
 #   sh get_repo.sh three3d sound        core + the 3D engine + sound lab and sound effects
 #   sh get_repo.sh all                  everything (only when you really need every vendor repo)
 # Run it again with more profiles to ADD parts to an existing copy (it also pulls the latest commit).
@@ -27,7 +27,7 @@ set -e
 URL=https://github.com/joeyanil/shorts-studio.git
 DEST="${SHORTS_DIR:-$HOME/shorts-studio}"
 S=skills/shorts-studio
-CORE="catalog docs projects $S/modules $S/scripts $S/library"
+CORE="catalog docs projects gallery $S/modules $S/scripts $S/library"
 DIRS="$CORE"
 for p in "$@"; do
   case "$p" in
