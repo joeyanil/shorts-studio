@@ -1,0 +1,87 @@
+cartoon-shorts-anime	src/cartoon-shorts-skill/references/styles/anime.jpg	cartoon-shorts anime
+cartoon-shorts-comic	src/cartoon-shorts-skill/references/styles/comic.jpg	cartoon-shorts comic
+cartoon-shorts-manga	src/cartoon-shorts-skill/references/styles/manga.jpg	cartoon-shorts manga
+cartoon-shorts-painted	src/cartoon-shorts-skill/references/styles/painted.jpg	cartoon-shorts painted
+cartoon-shorts-paper	src/cartoon-shorts-skill/references/styles/paper.jpg	cartoon-shorts paper
+anidoodle-styles	new/anidoodle/skills/anidoodle/assets/styles.jpg	anidoodle 32 styles
+anidoodle-film	new/anidoodle/assets/act1.gif	anidoodle film
+claude-drawing-oil	new/claude-drawing-skill/examples/drawing_oil_wheatfield.gif	claude-drawing oil
+claude-drawing-storybook	new/claude-drawing-skill/examples/drawing_storybook_acorn.gif	claude-drawing storybook
+claude-drawing-rainy	new/claude-drawing-skill/examples/spotillo_rainy_saturday_wide.jpg	claude-drawing rainy
+claude-drawing-crayon	new/claude-drawing-skill/examples/crayon_picnic.jpg	claude-drawing crayon
+claude-drawing-chalk	new/claude-drawing-skill/examples/chalk_lesson.jpg	claude-drawing chalk
+claude-drawing-clay	new/claude-drawing-skill/examples/clay_lighthouse.jpg	claude-drawing clay
+claude-drawing-anime	new/claude-drawing-skill/examples/anime_summer.jpg	claude-drawing anime
+claude-drawing-comic	new/claude-drawing-skill/examples/comic_rocket.jpg	claude-drawing comic
+claude-drawing-cartoon	new/claude-drawing-skill/examples/cartoon_toaster.jpg	claude-drawing cartoon
+pixel-studio-capy	new/pixel-art-studio/pixel-art/capybara-4dir/capy_walk_right.gif	pixel-art-studio capybara
+pixel-studio-knight	new/pixel-art-studio/docs/assets/knight_sheet.png	pixel-art-studio knight
+codixel	new/codixel/images/astral_prison.png	codixel
+aseprite	new/Aseprite-Plugin/plugins/aseprite/examples/farm.gif	aseprite farm
+huashu-3b1b	new/huashu-art-motion/assets/动画语法/t1_3b1b_总览.jpg	huashu 3b1b grammar
+huashu-whiteboard	new/huashu-art-motion/assets/动画语法/y3_whiteboard_总览.jpg	huashu whiteboard grammar
+huashu-kurzgesagt	new/huashu-art-motion/assets/动画语法/y1_kurzgesagt_总览.jpg	huashu kurzgesagt grammar
+huashu-keynote	new/huashu-art-motion/assets/动画语法/t2_keynote_ui_总览.jpg	huashu keynote grammar
+animation-base-emotions	new/ClaudeAnimationBase/docs/emotions.jpg	ClaudeAnimationBase emotions
+animation-base-views	new/ClaudeAnimationBase/docs/views.jpg	ClaudeAnimationBase views
+motion-skill	new/motion-skill/assets/demo-motion-poster.jpg	motion-skill
+motion-skill-papercraft	new/motion-skill/showcase/chongqing-papercraft.gif	motion-skill papercraft
+js-animation	new/javascript-animation-skills/examples/gallery/gallery.gif	javascript-animation-skills
+stick-three-doors	new2/deenukhan_stick-figure-shorts/assets/preview/three_doors_sheet.jpg	stick-figure-shorts
+stickman-director	new2/kaomei_stickman-video-director/skills/directing-stickman-videos/assets/b1/approved-2026-10-23-contact-sheet.png	stickman-video-director
+line-art-village	new2/JDhruv14_line-art-animation/media/village.gif	line-art-animation
+line-art-day	new2/JDhruv14_line-art-animation/media/day.png	line-art-animation day
+mattypark-hero	new2/mattypark_Motion-graphics-skill/assets/hero.gif	motion-graphics-skill
+mattypark-reel	new2/mattypark_Motion-graphics-skill/assets/reel-ai-creates-motion-graphic.jpg	motion-graphics-skill reel
+mort1d-banner	new2/Mort1d_motion-graphics-skills/media/banner.png	mort1d motion graphics
+faceless-kids	new2/hassancs91_claude-faceless-shorts-creator/media/projects/short-7-kids/b1-hook.jpg	faceless shorts kids story
+faceless-kids2	new2/hassancs91_claude-faceless-shorts-creator/media/projects/short-7-kids/b5-scared.jpg	faceless shorts kids story
+papercut	new2/0xS4N4TG_papercut-explainer/docs/img/hello-hook.jpg	papercut-explainer
+paper-reel	new2/haiderfarooq3_paper-reel/docs/strip.jpg	paper-reel
+khan-board	new2/haiderfarooq3_khan-explainer/docs/board.jpg	khan-explainer
+five-styles	new2/artemnovitckii_claude-animation-skills/docs/five-styles.jpg	artemnovitckii five styles
+paint-mv-cover	new2/lintsinghua_paint-mv-skills/demo/cover.jpg	paint-mv-skills
+paint-mv-stills	new2/lintsinghua_paint-mv-skills/demo/stills.jpg	paint-mv-skills stills
+paint-mv-cast	new2/lintsinghua_paint-mv-skills/demo/cast.jpg	paint-mv-skills cast
+explainroo	new2/vincentsch_explainroo/docs/media/contact-sheet.jpg	explainroo
+make-the-film	new2/JamesDimachkie_make-the-film/.github/media/banner.jpg	make-the-film
+animation-skill-game	new2/buildwithhanif_claude-animation-skill/docs/game-contact.jpg	buildwithhanif game
+animation-skill-colony	new2/buildwithhanif_claude-animation-skill/docs/colony-contact.jpg	buildwithhanif colony
+animation-skill-balloon	new2/buildwithhanif_claude-animation-skill/docs/balloon.jpg	buildwithhanif balloon
+mv-xiaozhen	new2/Joker-chichi_claude-mv-skill/skills/painted-animation/docs/xiaozhen-sheet.jpg	claude-mv-skill painted character
+mv-koi	new2/Joker-chichi_claude-mv-skill/skills/painted-animation/docs/koi-gag.gif	claude-mv-skill koi gag
+bang-hero	new3/bangtutorial_bang-motion/docs/gallery/hero.jpg	bang-motion
+bang-cartoon-stage	new3/bangtutorial_bang-motion/docs/gallery/06-cartoon-stage.jpg	bang-motion cartoon stage
+bang-vintage	new3/bangtutorial_bang-motion/docs/gallery/10-vintage-sketch.jpg	bang-motion vintage sketch
+bang-flatvector	new3/bangtutorial_bang-motion/docs/gallery/04-flat-vector.jpg	bang-motion flat vector
+bang-kinetic	new3/bangtutorial_bang-motion/docs/gallery/02-kinetic-colorblock.jpg	bang-motion kinetic type
+bang-collage	new3/bangtutorial_bang-motion/docs/gallery/11-cartoon-collage.jpg	bang-motion cartoon collage
+lemo-cel-anime-80s	src/lemo-opuscar/styles/cel-anime-80s/poster.jpg	lemo-opuscar cel-anime-80s
+lemo-chalkboard	src/lemo-opuscar/styles/chalkboard/poster.jpg	lemo-opuscar chalkboard
+lemo-crayon-book	src/lemo-opuscar/styles/crayon-book/poster.jpg	lemo-opuscar crayon-book
+lemo-brick-toy	src/lemo-opuscar/styles/brick-toy/poster.jpg	lemo-opuscar brick-toy
+lemo-comic-history	src/lemo-opuscar/styles/comic-history/poster.jpg	lemo-opuscar comic-history
+lemo-colored-pencil	src/lemo-opuscar/styles/colored-pencil/poster.jpg	lemo-opuscar colored-pencil
+lemo-backrooms	src/lemo-opuscar/styles/backrooms/poster.jpg	lemo-opuscar backrooms
+lemo-bauhaus-shapes	src/lemo-opuscar/styles/bauhaus-shapes/poster.jpg	lemo-opuscar bauhaus-shapes
+lemo-blueprint	src/lemo-opuscar/styles/blueprint/poster.jpg	lemo-opuscar blueprint
+lemo-ascii-crt	src/lemo-opuscar/styles/ascii-crt/poster.jpg	lemo-opuscar ascii-crt
+ghost-vector	src/ghost-editor/docs/img/vector-explainer.jpg	ghost-editor vector explainer
+ghost-styles	src/ghost-editor/docs/media/styles-grid.gif	ghost-editor styles
+pixelfx	src/pixelfx/docs/readme/montage.gif	pixelfx
+sakuga	src/sakuga-vfx/toggle/frames.webp	sakuga-vfx
+motionmaxxing	src/motionmaxxing/docs/media/cluely-poster.jpg	motionmaxxing
+ff-tracking	src/ff-tracking/docs/media/shots.jpg	ff-tracking
+animated-shorts-1	src/claude-animated-shorts/references/frames/short11_0180.jpg	claude-animated-shorts
+animated-shorts-2	src/claude-animated-shorts/references/frames/short05_0060.jpg	claude-animated-shorts
+vibe-wechat	new2/vibe-motion_skills/wechat-2d-render/assets/wechat-2d-demo.gif	vibe-motion-skills
+wish-circle	new2/wish-motion_skills/claude-promo/assets/circle-demo.gif	wish-motion-skills
+lottie-demo	new3/diffusionstudio_lottie/assets/demo-1.gif	diffusionstudio-lottie
+code-showcase	new2/Moessif_code-video-showcase/assets/card-tiles.jpg	code-video-showcase
+decomposer	new2/sharon-laicc_viral-video-decomposer/examples/xhs-smelly-cat/xhs-smelly-cat-visual/S004.png	viral-video-decomposer
+stickman-pose-sheet	new2/kaomei_stickman-video-director/skills/directing-stickman-videos/assets/b1/character-pose-sheet-v6.png	stickman-video-director poses
+stickman-portrait	new2/kaomei_stickman-video-director/skills/directing-stickman-videos/assets/b1/portrait-approved-2026-11-13.jpg	stickman-video-director portrait
+stickman-style-board	new2/kaomei_stickman-video-director/skills/directing-stickman-videos/assets/b2/approved-style-board.jpg	stickman-video-director style board
+stickman-landscape	new2/kaomei_stickman-video-director/skills/directing-stickman-videos/assets/b10/landscape-warm-v1/poster.jpg	stickman-video-director landscape
+stickman-rain	new2/kaomei_stickman-video-director/skills/directing-stickman-videos/assets/b10/performance-rain-v3/poster.jpg	stickman-video-director rain
+stickman-acting	new2/kaomei_stickman-video-director/skills/directing-stickman-videos/assets/b1/character-acting-reference.png	stickman-video-director acting
