@@ -13,7 +13,7 @@ Read order for a new session: `CLAUDE.md` -> this guide (skim) -> `catalog/INDEX
 1. `sh skills/shorts-studio/scripts/new_project.sh <slug> <look>` -> `projects/YYYY-MM-DD-slug/`.
 2. Follow the router in `skills/shorts-studio/SKILL.md` (voice first, then picture, then sound, then captions, then QA). Keep source in `visuals/`, voice in `audio/voice/`, music in `audio/music/`, effects in `audio/sfx/`, the mix and cue sheet in `audio/mix/`, captions in `captions/`, raw frames in `frames/` (not committed), the final in `renders/`.
 3. Write decisions and exact rebuild commands into `PROJECT.md` as you go. A later session must be able to re-render from it without asking Joey anything.
-4. Look at stills before full renders. Measure sound (`analyze.py`), never claim you heard it.
+4. Look at stills (small, 3 moments). Measure sound (`analyze.py`), never claim you heard it. **Full renders go to the Colab GPU after the gate** (`docs/GPU.md`): `preflight_gpu.py`, look at the contact sheet, `--confirm-looked`, `gpu_run.py`.
 5. Finish: put QA numbers and "what Joey should judge by ear/eye" in `notes/`, set Status in `PROJECT.md`, add a row to `projects/LOG.md`.
 6. **Save:** `sh skills/shorts-studio/scripts/save_project.sh "add <slug> video"`. Save also at good midpoints (script done, picture done) so nothing is lost if the session ends.
 7. Anything reusable that came out of it (a new character preset, set, cue sheet, track, story pattern) -> move or copy to `library/` and add a row to `library/INDEX.md`.

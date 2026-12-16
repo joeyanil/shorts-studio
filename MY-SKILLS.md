@@ -35,7 +35,7 @@ No full video has ever been rendered in this repo on purpose. The first real vid
 - **Motion graphics, text and explainer engines**: [Reliable HTML video engine](#hyperframes), [Browser motion graphics (5 explainer styles)](#bang-motion), [Director's brain for motion films](#motionmaxxing), [Motion-graphics film director](#mort1d-motion-graphics-skills), [Director-style motion workflow](#motion-graphics-skill), [Motion b-roll + 3 explainer styles](#motion-graphics-barty), [Your PDF's prompt-driven motion workflow](#motion-graphics-pdf), [One-take motion films (10-60 s)](#onetake), [Retention craft, chat stories, explainers](#iart-motion-skills), [Chat animation, spotlight, earth, charts, vinyl](#vibe-motion-skills), [Geometric match-cut promo + music-first MV](#wish-motion-skills), [Showcase film of 11 styles](#code-video-showcase), ['AI is thinking' micro-video](#ff-tracking), [Software-shot-like-a-film look](#motionvideo), [Explainer videos with local voice](#explainroo), [Method for open briefs (film end to end)](#make-the-film), [Remotion (video in React)](#remotion-skills), [Bouncing ball on a music score](#dancing-notes), [Smooth effect flipbooks from motion](#motionframe), [Text to 9:16 video, many named styles](#lumreels), [Anthropic's creative skills](#anthropic-creative-skills)
 - **Sound and music**: [Our sound lab (voice, music, effects, mixing)](#sound-studio), [Write notes, hear real instruments](#music-gen-skill), [Music theory + code-to-music](#claude-skills-base), [Plain-instruction music skills](#music-skills-vocaler), [Suno music workflow](#claude-ai-music-skills), [Song to lyric video](#lyric-mv-kit)
 - **Ideas, scripts and creativity**: [7 viral content skills (hooks, shorts, captions)](#viral-content-skills), [17 social skills (niche, content matrix, hooks)](#social-media-skills), [Screenwriting (story, character, scene)](#screenwriting-skills), [Voiceover script method with self-checks](#laoxu-video-script), [YouTube titles, thumbnails, SEO](#youtube-marketing-skills), [Take a viral video apart, then rebuild](#viral-video-decomposer), [Clone a viral structure, 10 A/B variants](#viralforge), [Measure any video with numbers](#reverse-video), [Video inspection (sync, scrub, shots)](#reelbench-skills), [Shot-by-shot analysis](#video-shot-analysis-feishu), [Catalogue of video skills](#awesome-claude-video-skills), [Creator toolkit (broll, editing, outliers)](#video-agent-skills)
-- **Editing and delivery**: [The editor: cut, join, reframe, speed, captions](#ffmpeg-skill), [Talking-head editor](#ghost-editor), [Captions in 39 styles](#subtle), [Cut Shorts from long videos](#claude-shorts-clipper)
+- **Editing and delivery**: [Colab GPU render farm (all rendering happens here)](#colab-gpu), [The editor: cut, join, reframe, speed, captions](#ffmpeg-skill), [Talking-head editor](#ghost-editor), [Captions in 39 styles](#subtle), [Cut Shorts from long videos](#claude-shorts-clipper)
 - **Special, heavy or paid (read-only here)**: [Webcam motion capture](#freemocap), [Copy motion from a reference video](#motionclone), [Friction desktop animation app](#friction), [Hypit video runtime](#hypit), [185 skills for the paid Scenario cloud](#scenario-skills)
 
 
@@ -1131,6 +1131,20 @@ B-roll index, short editing, clips, YouTube editing, outlier finder and structur
 ## E. Editing and delivery
 
 _Cut, caption, reframe and export. Turns long videos or raw clips into finished Shorts._
+
+<a id="colab-gpu"></a>
+### Colab GPU render farm (all rendering happens here)
+
+`modules/colab-gpu.md` | status: **R** (wired up and read, not run yet)
+
+Joey's free Colab T4 reached through a GitHub mailbox. The chat only writes code, tests and mixes sound; every frame, the motion blur, the encoding and later AI models run on the GPU after a safety gate. Motion, camera and quality craft are written down in docs/QUALITY-AND-CAMERA.md.
+
+**Video ideas**
+- Any video in this menu, rendered with motion blur and 2x sharpness
+- Premium 15 s hero piece (8 sub-frames, supersampled)
+- Tibeb-style 4K intro
+
+**Mix idea:** Every look in section A can be sent here; try premium tier on your favourite look
 
 <a id="ffmpeg-skill"></a>
 ### The editor: cut, join, reframe, speed, captions

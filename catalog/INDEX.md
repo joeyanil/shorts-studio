@@ -11,6 +11,7 @@ Paths are inside `skills/shorts-studio/`. "Type" tells you what the thing is: EN
 | scripts/assemble.py, captions.py | TOOL | READY | Frames + audio + word-pop captions -> checked mp4 | SKILL.md |
 | scripts/mocap_to_film.py | TOOL | READY (synthetic-tested) | FreeMoCap body data -> character hand/hip targets | modules/freemocap.md |
 | scripts/setup.sh, doctor.py | TOOL | READY | Session setup and health check | SKILL.md |
+| scripts/gpu/ + docs/GPU.md + docs/QUALITY-AND-CAMERA.md + modules/colab-gpu.md | RENDER | READY (tested with LOCAL=1 stand-in; not yet on the real Colab) | the render rule: sandbox light, Colab T4 heavy; gate -> pack -> submit -> fetch+verify; motion blur, supersampling, NVENC, split big files, resume | modules/colab-gpu.md |
 | MY-SKILLS.md + gallery/ | CATALOGUE | READY | Joey's picture menu of all 86 skills (thumbs, look sheets, ideas, mixes); rebuild: `python3 gallery/build_my_skills.py` | gallery/README.md |
 | scripts/check_repo.py | TOOL | READY (tested) | repo health check: coverage, paths, secrets, junk, sizes. Run before every push | docs/REPO-MANAGEMENT.md |
 | scripts/polish_audio.py | TOOL | READY (tested on synthetic tone) | fade clicks, trim trailing silence, brighten dull highs on instrumentals | modules/sound-studio.md |

@@ -67,3 +67,6 @@ Follow `docs/MODULE-TEMPLATE.md`: read it fully, vendor the code into `skills/sh
 
 ## Before every push
 `python3 skills/shorts-studio/scripts/check_repo.py` (must print `problems 0`). After adding a skill: module note + tuple in `gallery/skills_data.py` + thumb in `gallery/thumbs/` + `python3 gallery/build_my_skills.py` + a line in `catalog/INDEX.md` + a profile in `get_repo.sh`. The `gallery` folder (about 3 MB with sheets) is part of the core clone so Claude can always show pictures; `MY-SKILLS.md` sits in the repo root.
+
+## The GPU bridge repo
+`joeyanil/Colab-GPU` (Joey's, public) is the mailbox to his Colab T4. Clone it with `sh skills/shorts-studio/scripts/gpu/gpu_connect.sh` (needs `GITHUB_TOKEN`, Contents read+write on that repo). Our scripts only add job files and read results; do not edit its `worker.py`. Results grow the repo: tell Joey when `results/*/files` is large. Never put private files in jobs.

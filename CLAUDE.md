@@ -33,6 +33,9 @@ When Joey asks "what should we create / post today", "give me ideas" or anything
 5. `MY-SKILLS.md` is Joey's own menu (pictures + ideas + mixes). Read its "Your own mixes" table first: his combinations beat yours. Keep it updated when a skill is added (`python3 gallery/build_my_skills.py`).
 Music: notes -> `scripts/midi_render.py`; singing voice is unsolved here (Suno / his PC), we mix and measure.
 
+## GPU rule (Joey, 2026-12-16): sandbox = light, Colab T4 = heavy
+Claude only does what needs no GPU here: ideas, scripts, code, tiny stills, sound, checks. Turning the work into a video (all frames, motion blur, encoding, upscaling, AI models) runs on Joey's Colab GPU through the bridge repo `joeyanil/Colab-GPU`, and ONLY after the gate: `scripts/gpu/preflight_gpu.py` (files, syntax, 3 stills, audio numbers) -> look at the contact sheet -> `--confirm-looked "..."` -> `scripts/gpu/gpu_run.py`. Ask Joey to start the Colab cell only at that moment. Read `docs/GPU.md` (pipeline, recipes, quality tiers, what is verified) and `docs/QUALITY-AND-CAMERA.md` (motion blur, easing, camera moves) before building any video. Token: `GITHUB_TOKEN` in an env var only (never in a file or URL); it needs Contents read+write on `joeyanil/Colab-GPU` (and `GH_TOKEN` on this repo for saving; one token can cover both). The bridge repo is public: no private material in jobs.
+
 ## Detailed guides
 `docs/GUIDE.md` (session playbook, music/songs, engine choice) · `docs/REPO-MANAGEMENT.md` (sparse clone, folders, saving, what to commit) · `docs/TEST-FIRST.md` · `docs/MODULE-TEMPLATE.md` (add a new repo) · `docs/ROADMAP.md` · `catalog/PATHS.md`.
 

@@ -4,6 +4,8 @@ A single Claude skill that makes **15 / 30 / 60 second vertical videos (1080x192
 
 Built by Joey with Claude. It merges about 25 open-source projects plus our own 3D character engine and sound lab into one consistent toolbox, with one router (`SKILL.md`) that picks the right tool for each idea.
 
+> **GPU:** light work happens in the chat, rendering happens on your Colab T4 (`docs/GPU.md`).
+
 > **Joey: open `MY-SKILLS.md`** for pictures of every skill, video ideas and mixes. Pictures live in `gallery/`.
 
 ## Using it (for any Claude session)

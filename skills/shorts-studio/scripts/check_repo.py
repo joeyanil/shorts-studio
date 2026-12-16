@@ -44,7 +44,7 @@ for f in ['looks-characters.jpg','looks-drawn.jpg','looks-pixel-paper-motion.jpg
     if not os.path.exists(os.path.join(R,'gallery','sheets',f)): bad.append(f'gallery/sheets/{f} missing')
 pat=re.compile(rb'(github_pat_[A-Za-z0-9_]{30,}|ghp_[A-Za-z0-9]{30,}|sk-ant-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16})')
 for dp,dn,fn in os.walk(R):
-    dn[:]=[x for x in dn if x!='.git']
+    dn[:]=[x for x in dn if x not in ('.git','node_modules','__pycache__')]   # local installs are gitignored; tracked junk is checked via git ls-files
     for f in fn:
         p=os.path.join(dp,f); rel=os.path.relpath(p,R)
         if '__pycache__' in rel or '/node_modules/' in '/'+rel: bad.append(f'junk committed: {rel}'); continue
@@ -54,6 +54,11 @@ for dp,dn,fn in os.walk(R):
         if sz<2_000_000 and f.rsplit('.',1)[-1].lower() not in ('png','jpg','jpeg','gif','webp','wav','mp3','mp4','ttf','otf','woff','woff2','glb','sf2','zip','gz','pdf','ico'):
             m=pat.search(open(p,'rb').read())
             if m and b'EXAMPLE' not in m.group(0) and b'xxxx' not in m.group(0) and b'test' not in m.group(0).lower() and b'fake' not in m.group(0).lower() and b'good' not in m.group(0).lower() and not re.search(rb'(.)\1{7,}',m.group(0)): warn.append(f'possible secret in {rel}: {m.group(0)[:12].decode()}... (check it is a fake example)')
+try:
+    tracked=subprocess.run(['git','-C',R,'ls-files'],capture_output=True,text=True).stdout.splitlines()
+    for t in tracked:
+        if '__pycache__' in t or '/node_modules/' in '/'+t: bad.append(f'junk committed: {t}')
+except Exception: pass
 try:
     if subprocess.run(['git','-C',R,'ls-files','--error-unmatch','gallery/thumbs'],capture_output=True).returncode and os.path.isdir(os.path.join(R,'.git')): warn.append('gallery/thumbs not tracked by git yet')
 except Exception: pass
