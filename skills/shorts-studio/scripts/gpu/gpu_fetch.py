@@ -10,7 +10,7 @@ a = sys.argv[1:]
 if len(a) < 2: sys.exit(__doc__)
 proj, job = os.path.abspath(a[0]), a[1]; rec = os.path.join(proj, 'visuals', 'gpu_recipe.json')
 if '--recipe' in a: rec = os.path.abspath(a[a.index('--recipe') + 1])
-r = load_recipe(rec); BR = os.environ.get('COLAB_BRIDGE_DIR', '/tmp/Colab-GPU'); src = f'{BR}/results/{job}/files'
+r = load_recipe(rec); BR = os.environ.get('COLAB_BRIDGE_DIR', '/tmp/gpu-mailbox'); src = f'{BR}/results/{job}/files'
 if not os.path.isdir(src): sys.exit(f'{src} missing: git pull in {BR} (gpu_connect.sh) or check the job id')
 rd = os.path.join(proj, 'renders'); os.makedirs(rd, exist_ok=True); nm = f'{r["name"]}-{job}'
 parts = sorted(glob.glob(src + f'/{r["name"]}.mp4.part*')); dst = f'{rd}/{nm}.mp4'

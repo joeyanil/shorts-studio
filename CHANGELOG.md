@@ -6,7 +6,7 @@ All notable work on shorts-studio. Newest first. Format: date, what, why it matt
 - Three phases (docs/GPU.md section 0): finish in chat and queue GPU checks, ask for the Colab cell ONCE, run all tests then production in the same session.
 - New: `scripts/gpu/gpu_queue.py`, `gpu_session.py`, `gpu_testbundle_template.py`; `pack_job.py` refuses production while queued tests are unproven. Tested locally (pass, fail, timeout, asset, record, gate) with stand-ins, not on the real Colab.
 - New: `library/gpu-tests/` (8 ready checks, written from memory, unrun), `docs/GPU-CANDIDATES.md`.
-- Colab worker, bridge and docs vendored into `engines/colab-bridge/`; `gpu_connect.sh` syncs the mailbox repo from here. A new chat needs only the shorts-studio link.
+- ONE repo: the Colab mailbox is now the `gpu-mailbox` branch of shorts-studio. Worker, bridge, docs, notebook and 21 past jobs are in `engines/colab-bridge/`; `gpu_connect.sh` creates the branch and syncs the worker. Colab-GPU is retired. Joey must paste the new worker cell once (docs/COLAB_SETUP.md). Loop tested locally against a bare repo only.
 - Removed the key-reminder wording from the docs.
 
 ## 2026-12-16 (later) Colab GPU render pipeline

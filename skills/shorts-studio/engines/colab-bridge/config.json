@@ -1,2 +1,2 @@
-{"mailbox_repo": "joeyanil/Colab-GPU", "branch": "main",
- "note": "The Colab worker cell polls THIS GitHub repo for jobs/*.py and writes results/. It is only a mailbox: all logic lives in shorts-studio (this folder). To use another mailbox, change this name AND the url in notebooks/claude_integration.ipynb worker cell."}
+{"mailbox_repo": "joeyanil/shorts-studio", "branch": "gpu-mailbox",
+ "note": "ONE repo: the Colab worker polls the gpu-mailbox BRANCH of shorts-studio itself (an orphan branch holding only worker.py, tools/bridge.py, jobs/, results/, status/). main stays clean; the mailbox branch is disposable and can be reset. The old joeyanil/Colab-GPU repo is no longer used."}

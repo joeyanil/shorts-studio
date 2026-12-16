@@ -11,7 +11,7 @@ The Tibeb intro was made this way (project `2026-12-16-tibeb-kss-intro`, Colab j
 
 Never: use the GPU for production before the tests pass; ask Joey to start the cell while Phase 1 is unfinished; run tests one at a time across many sessions; assume a GPU-model idea works before a PASS is recorded in `notes/gpu_tests/status.json`. What can be tried on the GPU and has not been proven yet is in `docs/GPU-CANDIDATES.md`.
 
-**Self-contained:** everything the bridge needs lives in this repo (`engines/colab-bridge/`: `worker.py`, `bridge.py`, the Colab cell in `docs/COLAB_SETUP.md`, the notebook). A new chat only needs the shorts-studio link. The Colab mailbox repo named in `engines/colab-bridge/config.json` is just a post box; `gpu_connect.sh` clones it and keeps its worker and bridge in sync with this repo. Test checks and the whole flow were run locally with `LOCAL=1` stand-ins only; first real Colab run is still pending.
+**Self-contained, ONE repo:** the Colab worker polls the `gpu-mailbox` branch of shorts-studio itself (orphan branch: only worker.py, tools/bridge.py, jobs/, results/, status/). Everything else (worker/bridge source, setup cell in `engines/colab-bridge/docs/COLAB_SETUP.md`, notebook, past jobs as examples in `engines/colab-bridge/examples/past-jobs/`) is on main. The old Colab-GPU repo is retired. `gpu_connect.sh` creates the branch on first use and syncs worker/bridge onto it. The whole loop (create branch, worker, job, result) was run locally against a bare git repo; the real Colab run is pending, and Joey must paste the NEW worker cell once (its GITHUB_TOKEN secret must be able to write to shorts-studio).
 
 ## 1. Who does what
 
@@ -68,7 +68,7 @@ Cost rule of thumb from the one measured run: html page at 3840x2160 = about 0.4
 
 ## 7. Verified on Colab (add dated lines; this is the real record)
 - 2026-12-16 (job 007, Tibeb intro, kind html): Playwright + Chromium installed inside the job (Colab has internet), 450 frames 3840x2160 drawn on 2 CPU workers in 200 s, `h264_nvenc` encode worked, whole job 285.7 s, 15.000 s / 20.3 MB mp4 returned via git.
-- 2026-12-16 (Colab-GPU `docs/VERIFIED.md`): T4 15 GB, driver 580, torch 2.14 CUDA works, ffmpeg 6.1.1, 2 CPUs, 13 GB RAM, 120 GB disk, push-to-result 6-14 s, files over 25 MB stay on Colab (that is why our jobs split big videos into 22 MB parts).
+- 2026-12-16 (`engines/colab-bridge/docs/VERIFIED.md`): T4 15 GB, driver 580, torch 2.14 CUDA works, ffmpeg 6.1.1, 2 CPUs, 13 GB RAM, 120 GB disk, push-to-result 6-14 s, files over 25 MB stay on Colab (that is why our jobs split big videos into 22 MB parts).
 - NOT yet run on Colab: this repo's `colab_render_template.py` (tested here with `LOCAL=1`: html kind with motion blur, split + re-join + checksum, partial/resume, three3d kind, ffmpeg fallback), the `three3d` kind with `GPU=1`, `gpu_bench_job.py`.
 
 ## 8. Files

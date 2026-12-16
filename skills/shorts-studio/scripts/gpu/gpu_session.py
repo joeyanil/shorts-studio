@@ -8,7 +8,7 @@ Needs GITHUB_TOKEN in the environment."""
 import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); a = sys.argv[1:]
 if not a: sys.exit(__doc__)
-proj = os.path.abspath(a[0]); BR = os.environ.get('COLAB_BRIDGE_DIR', '/tmp/Colab-GPU'); py = sys.executable
+proj = os.path.abspath(a[0]); BR = os.environ.get('COLAB_BRIDGE_DIR', '/tmp/gpu-mailbox'); py = sys.executable
 def Q(*c): return subprocess.run([py, os.path.join(HERE, 'gpu_queue.py'), c[0], proj, *c[1:]])
 if Q('status').returncode:
     if Q('bundle').returncode: sys.exit(1)

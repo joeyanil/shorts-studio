@@ -1,4 +1,4 @@
-# MODULE: colab-gpu (the render farm: Joey's free Colab T4 reached through the GitHub mailbox repo joeyanil/Colab-GPU)
+# MODULE: colab-gpu (the render farm: Joey's free Colab T4 reached through the gpu-mailbox branch of shorts-studio itself: ONE repo)
 
 ## PURPOSE
 Everything that needs real compute: drawing all frames with motion blur and supersampling, NVENC encoding, upscaling, frame interpolation, AI models (singing, Whisper, song generation: unverified). The sandbox stays light.
@@ -7,13 +7,13 @@ Everything that needs real compute: drawing all frames with motion blur and supe
 Every finished video (rule from Joey, 2026-12-16). Not for ideas, code, stills, sound mixing, checks.
 
 ## SETUP
-1. Joey starts the Colab notebook "Claude integration" (steps in Colab-GPU `docs/COLAB_SETUP.md`) only when Claude says the job is ready.
-2. `export GITHUB_TOKEN=<token with Contents read+write on joeyanil/Colab-GPU>` (env var only).
+1. Joey starts the Colab notebook "Claude integration" (steps in `engines/colab-bridge/docs/COLAB_SETUP.md`) only when Claude says the job is ready.
+2. `export GITHUB_TOKEN=<token with Contents read+write on joeyanil/shorts-studio>` (env var only).
 3. `sh skills/shorts-studio/scripts/gpu/gpu_connect.sh` (exit 0 = alive, 3 = ask Joey to run the cell, 2 = no token).
 
 ## RECIPES
 - Full flow: `docs/GPU.md` section 2 (preflight gate, look, confirm, gpu_run, fetch). Recipes: `library/gpu-recipes/`. Craft: `docs/QUALITY-AND-CAMERA.md`.
-- First thing in a new Colab session, once: submit `scripts/gpu/gpu_bench_job.py` through `python3 tools/bridge.py run` in the Colab-GPU clone and write its answers into `docs/GPU.md` section 7 (GPU WebGL in headless Chrome, NVENC, Hugging Face / npm / PyPI reach, node).
+- First thing in a new Colab session, once: submit `scripts/gpu/gpu_bench_job.py` through `python3 tools/bridge.py run` in the mailbox clone and write its answers into `docs/GPU.md` section 7 (GPU WebGL in headless Chrome, NVENC, Hugging Face / npm / PyPI reach, node).
 - Tibeb intro (kind html) is the reference run: `projects/2026-12-16-tibeb-kss-intro/visuals/mkjob.py` is the one-off ancestor of `pack_job.py`.
 
 ## GOTCHAS
@@ -25,10 +25,10 @@ Every finished video (rule from Joey, 2026-12-16). Not for ideas, code, stills, 
 - Token: env var only, never in a file, URL, commit or job.
 
 ## SKIPPED
-Starting Colab automatically (research in Colab-GPU `docs/AUTOMATION.md`, not built). Google Drive for outputs over 25 MB (untested; we split instead).
+Starting Colab automatically (research in `engines/colab-bridge/docs/AUTOMATION.md`, not built). Google Drive for outputs over 25 MB (untested; we split instead).
 
 ## CREDIT
-Bridge repo `joeyanil/Colab-GPU` (Joey + Claude sessions). Pipeline scripts in `skills/shorts-studio/scripts/gpu/` written 2026-12-16.
+Mailbox = branch `gpu-mailbox` of shorts-studio (the old Colab-GPU repo is retired; its docs and past jobs are vendored in `engines/colab-bridge/`). Pipeline scripts in `skills/shorts-studio/scripts/gpu/` written 2026-12-16.
 
 
 ## Three phases + self-contained bridge (2026-12-17)
