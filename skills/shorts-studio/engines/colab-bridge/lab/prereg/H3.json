@@ -1,0 +1,26 @@
+{
+ "id": "H3",
+ "claim": "An SAE with 20 latents trained on the 5-dim hidden activations recovers the true feature directions at high sparsity (p=0.05) but recovers fewer of them at p=0.5, where features sit in antipodal pairs whose contributions cancel on a shared axis.",
+ "setup": {
+  "models": "H1 weights, p in [0.05, 0.2, 0.5], model seeds 0-2",
+  "sae": "ReLU encoder, unit-norm decoder, L1",
+  "l1_values": [
+   0.001,
+   0.003,
+   0.01,
+   0.03
+  ],
+  "n_latent": 20,
+  "score": "mean over stored true features of best signed cosine to any SAE decoder column (baselines may use either sign: generous to them)",
+  "baselines": [
+   "neuron axes (5)",
+   "PCA directions (5)",
+   "20 random directions"
+  ],
+  "l1_selection": "oracle (best score over L1 values), reported with all L1 values",
+  "positive_control": "same SAE on 5 orthogonal features (no superposition, p=0.05) must score >= 0.95, otherwise the SAE is not working and H3 is INVALID"
+ },
+ "prediction": "H3a: at p=0.05 the SAE score is >= 0.9 and at least 0.1 above the best baseline. H3b: the SAE score at p=0.5 is at least 0.15 lower than at p=0.05.",
+ "falsifier": "H3a FALSIFIED if SAE score at p=0.05 <= best baseline + 0.05 (INCONCLUSIVE in between). H3b FALSIFIED if score(p=0.5) >= score(p=0.05) - 0.05 (INCONCLUSIVE in between).",
+ "hash": "c0c793d6"
+}
