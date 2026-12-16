@@ -3,6 +3,16 @@
 Joey's rule (2026-12-16): **the chat sandbox only does the light work. Everything that turns the work into a video runs on his Colab GPU.**
 The Tibeb intro was made this way (project `2026-12-16-tibeb-kss-intro`, Colab job 007: 450 frames at 3840x2160 drawn in 200 s, encoded with the T4's NVENC, 15 s file of 20 MB came back through git).
 
+## 0. THE THREE PHASES (Joey's rule, 2026-12-17: the GPU is used once, in a clean order)
+
+1. **Phase 1, in the chat, no GPU.** Claude finishes EVERYTHING that does not need the GPU: idea, script, voice, music, code, small test stills, sound checks. Whenever something would need the GPU to be sure (a model, Whisper, WebGL, NVENC, a long render), Claude does NOT touch the GPU. It writes the check into the queue: `python3 scripts/gpu/gpu_queue.py add PROJECT NAME --why "what this proves" (--file x.py | --lib t10_whisper_words) [--asset file]`. Ready-made checks are in `library/gpu-tests/`.
+2. **Phase 2, ONE Colab session for all tests.** Only when Phase 1 is complete and the queue is written, Claude asks Joey ONCE: "Please run the Colab cell." Then `python3 scripts/gpu/gpu_session.py PROJECT` sends all queued tests in one job, reads the PASS/FAIL report, and Claude fixes any failure here in the chat and re-runs only the failed ones. The Colab cell stays on the whole time; Claude does not ask again.
+3. **Phase 3, production, same session.** Only when every queued test is PROVEN, `gpu_session.py` continues into the real render (`gpu_run.py`). `pack_job.py` refuses to build the production job while any queued test is unproven (GATE: queued GPU tests are not all proven yet).
+
+Never: use the GPU for production before the tests pass; ask Joey to start the cell while Phase 1 is unfinished; run tests one at a time across many sessions; assume a GPU-model idea works before a PASS is recorded in `notes/gpu_tests/status.json`. What can be tried on the GPU and has not been proven yet is in `docs/GPU-CANDIDATES.md`.
+
+**Self-contained:** everything the bridge needs lives in this repo (`engines/colab-bridge/`: `worker.py`, `bridge.py`, the Colab cell in `docs/COLAB_SETUP.md`, the notebook). A new chat only needs the shorts-studio link. The Colab mailbox repo named in `engines/colab-bridge/config.json` is just a post box; `gpu_connect.sh` clones it and keeps its worker and bridge in sync with this repo. Test checks and the whole flow were run locally with `LOCAL=1` stand-ins only; first real Colab run is still pending.
+
 ## 1. Who does what
 
 | Sandbox (light, seconds) | Colab T4 (heavy) |
@@ -47,8 +57,8 @@ Cost rule of thumb from the one measured run: html page at 3840x2160 = about 0.4
 2. Never claim the video looks or sounds good: we cannot watch or hear. Report measurements, show the contact sheet, say what Joey must judge.
 3. Ask for the Colab cell only at step 4. If the worker is not alive, nothing is lost: wait for Joey, then run `gpu_run.py` again.
 4. Colab keeps nothing: the repo (project folder) is the memory. Everything needed to re-render lives in `projects/<p>/` (recipe, page/film, audio). Commit after the gate passes and after the final render.
-5. Token only in an environment variable. Never in a file, remote URL, commit or job (the worker removes it from jobs anyway). Remind Joey to rotate it.
-6. The bridge repo `joeyanil/Colab-GPU` is public: every job script and result in it can be read by anyone. Do not send private material (unreleased client work, personal photos). Ask Joey to make it private (Settings > Danger zone > Change visibility); the worker keeps working with a token that has access.
+5. Token only in an environment variable. Never in a file, remote URL, commit or job (the worker removes it from jobs anyway).
+6. The mailbox repo (see `engines/colab-bridge/config.json`) may be public: do not put private material in jobs.
 7. The bridge repo grows with every video (results are committed). After downloading a result, tell Joey when `results/*/files` get large (> 200 MB total) so he can reset the repo.
 
 ## 6. Ideas that need a GPU but are NOT verified yet (test each with one tiny job first, then record it in section 7)
@@ -62,4 +72,6 @@ Cost rule of thumb from the one measured run: html page at 3840x2160 = about 0.4
 - NOT yet run on Colab: this repo's `colab_render_template.py` (tested here with `LOCAL=1`: html kind with motion blur, split + re-join + checksum, partial/resume, three3d kind, ffmpeg fallback), the `three3d` kind with `GPU=1`, `gpu_bench_job.py`.
 
 ## 8. Files
+`scripts/gpu/gpu_queue.py` (queue/bundle/record/status) · `gpu_session.py` (the one-session flow) · `gpu_testbundle_template.py` (runs the tests on Colab) · `library/gpu-tests/` (ready checks) · `engines/colab-bridge/` (worker, bridge, setup docs).
+
 `scripts/gpu/`: `gpu_lib.py` (shared), `preflight_gpu.py` (gate), `pack_job.py`, `colab_render_template.py` (runs on Colab), `gpu_connect.sh`, `gpu_run.py`, `gpu_fetch.py`, `gpu_bench_job.py`. `library/gpu-recipes/`: templates. Bridge docs (Joey's repo): `CLAUDE.md`, `docs/PROTOCOL.md`, `docs/VERIFIED.md`.
