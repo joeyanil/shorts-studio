@@ -24,3 +24,5 @@ Sizes measured 2026-12-12. Paths are inside `skills/shorts-studio/`. Core (alway
 | all | everything | ~270 MB | Only when a job needs many parts, or when adding/auditing modules | |
 
 Add one folder by hand: `git sparse-checkout add skills/shorts-studio/vendor/<name>`.
+
+`core` now also contains `gallery/` (thumbs + look sheets, about 3 MB) so ideas can always come with pictures.

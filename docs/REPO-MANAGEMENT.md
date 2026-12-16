@@ -64,3 +64,6 @@ Commit small and often, each commit one topic ("add boss-quits project", "fix ca
 
 ## 5. Adding a new source repo (Joey will keep sending more)
 Follow `docs/MODULE-TEMPLATE.md`: read it fully, vendor the code into `skills/shorts-studio/vendor/<name>/` (rename its SKILL.md to `UPSTREAM-SKILL.md`, drop big media, keep code and docs), write `modules/<name>.md`, add a router row in `SKILL.md`, rows in `catalog/INDEX.md`, `catalog/WHAT-EACH-REPO-DOES.md`, `catalog/PATHS.md`, a profile line in `scripts/get_repo.sh`, run `npm audit --package-lock-only` where there is a lockfile, then CHANGELOG + save.
+
+## Before every push
+`python3 skills/shorts-studio/scripts/check_repo.py` (must print `problems 0`). After adding a skill: module note + tuple in `gallery/skills_data.py` + thumb in `gallery/thumbs/` + `python3 gallery/build_my_skills.py` + a line in `catalog/INDEX.md` + a profile in `get_repo.sh`. The `gallery` folder (about 3 MB with sheets) is part of the core clone so Claude can always show pictures; `MY-SKILLS.md` sits in the repo root.

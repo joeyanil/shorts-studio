@@ -11,6 +11,9 @@ Paths are inside `skills/shorts-studio/`. "Type" tells you what the thing is: EN
 | scripts/assemble.py, captions.py | TOOL | READY | Frames + audio + word-pop captions -> checked mp4 | SKILL.md |
 | scripts/mocap_to_film.py | TOOL | READY (synthetic-tested) | FreeMoCap body data -> character hand/hip targets | modules/freemocap.md |
 | scripts/setup.sh, doctor.py | TOOL | READY | Session setup and health check | SKILL.md |
+| MY-SKILLS.md + gallery/ | CATALOGUE | READY | Joey's picture menu of all 86 skills (thumbs, look sheets, ideas, mixes); rebuild: `python3 gallery/build_my_skills.py` | gallery/README.md |
+| scripts/check_repo.py | TOOL | READY (tested) | repo health check: coverage, paths, secrets, junk, sizes. Run before every push | docs/REPO-MANAGEMENT.md |
+| scripts/polish_audio.py | TOOL | READY (tested on synthetic tone) | fade clicks, trim trailing silence, brighten dull highs on instrumentals | modules/sound-studio.md |
 | scripts/probe.sh | TOOL | READY (tested) | TEST FIRST: tiny checks that tools work in the sandbox | docs/TEST-FIRST.md |
 | scripts/get_repo.sh | TOOL | READY | Sparse clone: core + only the profiles a job needs | docs/REPO-MANAGEMENT.md |
 | scripts/new_project.sh, save_project.sh | TOOL | READY | Project folder per video/song; commit + push finished work | docs/GUIDE.md |

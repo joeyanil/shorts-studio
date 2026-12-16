@@ -5,6 +5,14 @@ All notable work on shorts-studio. Newest first. Format: date, what, why it matt
 ## 2026-12-16
 - New video project `projects/*-tibeb-kss-intro/` (15 s, 4K widescreen school platform intro; first render through the Colab GPU bridge). Skill itself unchanged.
 
+## 2026-12-16 Gallery, MY-SKILLS.md, mandatory idea protocol, repo health check
+- `MY-SKILLS.md` (repo root, for Joey): every one of the 86 skills with a sample picture, plain explanation, video ideas, a mix idea and status (T/R/P); pick-a-look sheets on top; a table for his own mixes.
+- `gallery/`: 91 small thumbnails (about 2 MB, credits in `gallery/CREDITS.md`), 4 labelled `sheets/looks-*.jpg`, `skills_data.py` + `build_my_skills.py` + `build_sheets.py`. `get_repo.sh` core profile now includes `gallery`.
+- Idea protocol is now MANDATORY in `CLAUDE.md`, `SKILL.md` and `catalog/CREATIVITY.md`: run the creativity skills first (+ a trend search), then send look pictures (stickman, anime/manga, 3D deadpan, drawn/pixel) with the ideas so Joey picks.
+- New tools: `scripts/check_repo.py` (repo health check: vendor/module/INDEX/profile/MY-SKILLS coverage, paths, secrets, junk, size), `scripts/polish_audio.py` (fade clicks, trim trailing silence, brighten dull highs; tested on a synthetic tone), `scripts/make_gallery.py`.
+- `cast-lineup` film now shows all 18 presets in two visible rows (checked by eye: the last five presets look right); new `library/characters/lineup.jpg`.
+- HandDraw: plain build works and the example project validates (module note updated). Full render not run.
+
 ## 2026-12-14
 - Merged 14 repos Joey sent plus the awesome-claude-video-skills list (2 were already in: ClaudeAnimationBase, LottieFiles motion-design-skill): anidoodle, huashu-art-motion, claude-drawing-skill, motion-skill, HandDraw-Skill, manim_skill, 3b1b/manim, ManimCommunity/manim, javascript-animation-skills, codixel, pixel-art-studio, Aseprite-Plugin, plus the pasted pixel-art skill text.
 - Music research round: music-gen-skill, claude-skills-base (music skills only), Vocaler music-skills, claude-ai-music-skills. New `scripts/midi_render.py` replaces fluidsynth.

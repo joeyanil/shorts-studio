@@ -19,6 +19,12 @@ Procedure for each: `docs/MODULE-TEMPLATE.md`. Test with `probe.sh`-style tiny c
 - Remotion-based engines slow in this sandbox (stills fine, full renders long).
 - Earshot not installed; Scenario cloud skills skipped (paid service).
 
+## Done 2026-12-16
+- MY-SKILLS.md + gallery (pictures of every skill), mandatory idea protocol with pictures, check_repo.py, polish_audio.py, HandDraw build verified.
+
+## Still open
+- Singing voice (try mortiflix-singer on Joey's PC or a GPU session), real-ear check of polish_audio on a real track, full test render of each look (waiting for Joey's go).
+
 ## Ideas
 - A `library/music/` starter pack of 5-10 original tracks made with soundlab.
 - A second 3D set (street, classroom) and more props mapped in `library/props/`.
