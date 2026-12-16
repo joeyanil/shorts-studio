@@ -23,6 +23,7 @@ Procedure for each: `docs/MODULE-TEMPLATE.md`. Test with `probe.sh`-style tiny c
 - MY-SKILLS.md + gallery (pictures of every skill), mandatory idea protocol with pictures, check_repo.py, polish_audio.py, HandDraw build verified.
 
 ## Still open
+- A GPU route exists: another session rendered the Tibeb intro through a Colab GPU bridge (Joey's repo joeyanil/Colab-GPU, see `projects/2026-12-16-tibeb-kss-intro/PROJECT.md`). Next sound round: try singing voice (mortiflix-singer) and MotionClone there, then mark them T in `MY-SKILLS.md`.
 - Singing voice (try mortiflix-singer on Joey's PC or a GPU session), real-ear check of polish_audio on a real track, full test render of each look (waiting for Joey's go).
 
 ## Ideas
