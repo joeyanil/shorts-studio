@@ -16,7 +16,8 @@ def rd(p):
     except OSError: return ''
 vp=os.path.join(S,'vendor'); SPARSE=not os.path.isdir(vp)
 vend=sorted(os.listdir(vp)) if not SPARSE else []
-if SPARSE: print('note: sparse clone (no vendor/): vendor checks skipped'); mods=sorted(f[:-3] for f in os.listdir(os.path.join(S,'modules')) if f.endswith('.md'))
+if SPARSE: print('note: sparse clone (no vendor/): vendor checks skipped')
+mods=sorted(f[:-3] for f in os.listdir(os.path.join(S,'modules')) if f.endswith('.md'))
 idx=rd('catalog/INDEX.md'); mine=rd('MY-SKILLS.md'); getrepo=rd('skills/shorts-studio/scripts/get_repo.sh')
 allmod=''.join(rd(f'skills/shorts-studio/modules/{m}.md') for m in mods)
 for v in vend:
@@ -36,7 +37,7 @@ else:
 for pth in sorted(set(re.findall(r'`((?:modules|vendor|engines|scripts|library|assets)/[A-Za-z0-9_./-]+)`',sk))):
     q=pth.rstrip('/.,')
     if '*' in q or '<' in q: continue
-    if not SPARSE and not os.path.exists(os.path.join(S,q)) or (SPARSE and not q.startswith(('vendor/','engines/')) and not os.path.exists(os.path.join(S,q))): bad.append(f'SKILL.md names missing path: {q}')
+    if not SPARSE and not os.path.exists(os.path.join(S,q)) or (SPARSE and not q.startswith(('vendor/','engines/','assets/')) and not os.path.exists(os.path.join(S,q))): bad.append(f'SKILL.md names missing path: {q}')
 for t in sorted(set(re.findall(r'gallery/thumbs/([A-Za-z0-9_-]+)\.jpg',mine))):
     if not os.path.exists(os.path.join(R,'gallery','thumbs',t+'.jpg')): bad.append(f'MY-SKILLS.md: missing thumb {t}')
 for f in ['looks-characters.jpg','looks-drawn.jpg','looks-pixel-paper-motion.jpg','looks-film-styles.jpg']:
