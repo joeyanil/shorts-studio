@@ -9,6 +9,9 @@ All notable work on shorts-studio. Newest first. Format: date, what, why it matt
 - ONE repo: the Colab mailbox is now the `gpu-mailbox` branch of shorts-studio. Worker, bridge, docs, notebook and 21 past jobs are in `engines/colab-bridge/`; `gpu_connect.sh` creates the branch and syncs the worker. Colab-GPU is retired. Joey must paste the new worker cell once (docs/COLAB_SETUP.md). Loop tested locally against a bare repo only.
 - Removed the key-reminder wording from the docs.
 
+## 2026-12-17
+- New project `projects/*-tibeb-app-tour/` (Remotion, real app screens, 39 s). Skill unchanged.
+
 ## 2026-12-16 (later) Colab GPU render pipeline
 - New rule: sandbox = light work, Joey's Colab T4 (bridge repo `joeyanil/Colab-GPU`) = all rendering. `docs/GPU.md` (pipeline, gate, recipes, tiers, what is verified), `docs/QUALITY-AND-CAMERA.md` (motion blur, easing, camera moves, safe zones), `modules/colab-gpu.md`.
 - `scripts/gpu/`: `preflight_gpu.py` (the gate: files, syntax, render contract, 3 stills at 3 moments, audio length/loudness, a recorded 'I looked' note), `pack_job.py`, `colab_render_template.py` (runs on Colab: parallel frame drawing, motion-blur sub-frames, optional 2x supersampling, NVENC with x264 fallback, burned .ass captions, contact sheet + QA, big files split into 22 MB parts, PARTIAL/resume), `gpu_run.py`, `gpu_fetch.py` (re-join + verify), `gpu_connect.sh`, `gpu_bench_job.py` (first job to run on Colab to answer the open questions).
