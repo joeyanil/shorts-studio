@@ -2,6 +2,8 @@
 
 # Colab setup (for the user)
 
+Ready-made notebook for shorts-studio only: `notebooks/shorts_studio_worker.ipynb`. Open it in Colab: https://colab.research.google.com/github/joeyanil/shorts-studio/blob/main/skills/shorts-studio/engines/colab-bridge/notebooks/shorts_studio_worker.ipynb (private repo: use File > Upload notebook, or Open notebook > GitHub tab with the repo connected).
+
 ## One-time setup
 1. Open https://colab.research.google.com and open your notebook **Claude integration**. (A copy lives here: `engines/colab-bridge/notebooks/claude_integration.ipynb`.)
 2. **Runtime -> Change runtime type -> T4 GPU -> Save.**
