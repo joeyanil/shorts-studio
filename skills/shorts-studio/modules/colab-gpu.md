@@ -1,4 +1,4 @@
-# MODULE: colab-gpu (the render farm: Joey's free Colab T4 reached through the gpu-mailbox branch of shorts-studio itself: ONE repo)
+# MODULE: colab-gpu (the render farm: Joey's free Colab T4 reached through Joey's existing Colab-GPU repo and "Claude integration" notebook, unchanged)
 
 ## PURPOSE
 Everything that needs real compute: drawing all frames with motion blur and supersampling, NVENC encoding, upscaling, frame interpolation, AI models (singing, Whisper, song generation: unverified). The sandbox stays light.
@@ -7,8 +7,8 @@ Everything that needs real compute: drawing all frames with motion blur and supe
 Every finished video (rule from Joey, 2026-12-16). Not for ideas, code, stills, sound mixing, checks.
 
 ## SETUP
-1. Joey starts the Colab notebook "Claude integration" (steps in `engines/colab-bridge/docs/COLAB_SETUP.md`) only when Claude says the job is ready.
-2. `export GITHUB_TOKEN=<token with Contents read+write on joeyanil/shorts-studio>` (env var only).
+1. Joey starts the Colab notebook "Claude integration" (steps in `engines/colab-bridge/docs/COLAB_SETUP.md`; he already has it working) only when Claude says the job is ready.
+2. `export GITHUB_TOKEN=<token with Contents read+write on joeyanil/Colab-GPU>` (env var only).
 3. `sh skills/shorts-studio/scripts/gpu/gpu_connect.sh` (exit 0 = alive, 3 = ask Joey to run the cell, 2 = no token).
 
 ## RECIPES
@@ -28,7 +28,7 @@ Every finished video (rule from Joey, 2026-12-16). Not for ideas, code, stills, 
 Starting Colab automatically (research in `engines/colab-bridge/docs/AUTOMATION.md`, not built). Google Drive for outputs over 25 MB (untested; we split instead).
 
 ## CREDIT
-Mailbox = branch `gpu-mailbox` of shorts-studio (the old Colab-GPU repo is retired; its docs and past jobs are vendored in `engines/colab-bridge/`). Pipeline scripts in `skills/shorts-studio/scripts/gpu/` written 2026-12-16.
+Mailbox = Joey's existing repo `joeyanil/Colab-GPU` (unchanged); worker = his "Claude integration" notebook. `engines/colab-bridge/` is a read-only reference copy.
 
 
 ## Three phases + self-contained bridge (2026-12-17)

@@ -26,7 +26,6 @@ import subprocess
 import sys
 import time
 
-BRANCH = os.environ.get("MAILBOX_BRANCH", "gpu-mailbox")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JOBS = os.path.join(ROOT, "jobs")
 RESULTS = os.path.join(ROOT, "results")
@@ -57,7 +56,7 @@ def git(*args, check=True):
 
 
 def pull():
-    git("pull", "-q", "--rebase", "--autostash", "origin", BRANCH, check=False)
+    git("pull", "-q", "--rebase", "--autostash", "origin", "main", check=False)
 
 
 def commit_push(message, paths=None):
@@ -75,7 +74,7 @@ def commit_push(message, paths=None):
     git("commit", "-q", "-m", message + "\n\nCo-Authored-By: Claude <noreply@anthropic.com>")
     p = None
     for _ in range(4):
-        p = git("push", "origin", "HEAD:" + BRANCH, check=False)
+        p = git("push", "origin", "HEAD:main", check=False)
         if p.returncode == 0:
             return True
         pull()

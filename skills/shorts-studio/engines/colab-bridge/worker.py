@@ -19,7 +19,6 @@ import time
 import traceback
 
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
-BRANCH = os.environ.get("MAILBOX_BRANCH", "gpu-mailbox")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 POLL_SECONDS = int(os.environ.get("POLL_SECONDS", "10"))
 HEARTBEAT_SECONDS = int(os.environ.get("HEARTBEAT_SECONDS", "600"))
@@ -62,7 +61,7 @@ def git(*args, check=True):
 
 
 def pull():
-    git("pull", "--rebase", "--autostash", "origin", BRANCH, check=False)
+    git("pull", "--rebase", "--autostash", "origin", "main", check=False)
 
 
 def commit_and_push(message):
@@ -71,7 +70,7 @@ def commit_and_push(message):
         return
     git("commit", "-m", message)
     for _ in range(4):
-        p = git("push", "origin", "HEAD:" + BRANCH, check=False)
+        p = git("push", "origin", "HEAD:main", check=False)
         if p.returncode == 0:
             return
         pull()

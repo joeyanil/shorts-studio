@@ -46,7 +46,7 @@ elif cmd == 'bundle':
     if len(b) > 60 * 1048576: sys.exit('assets too big for one job (60 MB limit): shrink them')
     open(out, 'w').write(tpl.replace('@@TESTS@@', b)); print(f'bundle: {out} ({len(tests)} tests, {os.path.getsize(out)/1048576:.1f} MB)')
 elif cmd == 'record':
-    job = a[2]; rp = f"{os.environ.get('COLAB_BRIDGE_DIR', '/tmp/gpu-mailbox')}/results/{job}/files/report.json"
+    job = a[2]; rp = f"{os.environ.get('COLAB_BRIDGE_DIR', '/tmp/Colab-GPU')}/results/{job}/files/report.json"
     if not os.path.exists(rp): sys.exit(f'no report at {rp} (git pull the bridge clone; check the job output)')
     rep = json.load(open(rp)); S['results'].update(rep['results']); S['last_job'] = job; json.dump(S, open(sf, 'w'), indent=1)
     shutil.copy(rp, f'{nd}/report-{job}.json'); md = rp[:-4] + 'md'

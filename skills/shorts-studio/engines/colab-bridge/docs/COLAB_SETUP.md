@@ -1,13 +1,9 @@
-> UPDATED 2026-12-17: the mailbox is now the `gpu-mailbox` branch of shorts-studio (one repo). If your old notebook cell still points at Colab-GPU, replace it with the cell below and make sure the `GITHUB_TOKEN` secret can write to shorts-studio.
-
 # Colab setup (for the user)
 
-Ready-made notebook for shorts-studio only: `notebooks/shorts_studio_worker.ipynb`. Open it in Colab: https://colab.research.google.com/github/joeyanil/shorts-studio/blob/main/skills/shorts-studio/engines/colab-bridge/notebooks/shorts_studio_worker.ipynb (private repo: use File > Upload notebook, or Open notebook > GitHub tab with the repo connected).
-
 ## One-time setup
-1. Open https://colab.research.google.com and open your notebook **Claude integration**. (A copy lives here: `engines/colab-bridge/notebooks/claude_integration.ipynb`.)
+1. Open https://colab.research.google.com and open your notebook **Claude integration**. (A copy lives in this repo: `notebooks/claude_integration.ipynb`.)
 2. **Runtime -> Change runtime type -> T4 GPU -> Save.**
-3. Left sidebar, key icon (**Secrets**) -> add a new secret named `GITHUB_TOKEN`, value = your fine-grained GitHub token (Contents: Read and write on the shorts-studio repo; this is the ONLY repo now). Turn **Notebook access** on.
+3. Left sidebar, key icon (**Secrets**) -> add a new secret named `GITHUB_TOKEN`, value = your fine-grained GitHub token (this repo only, Contents: Read and write). Turn **Notebook access** on.
 4. Make sure the notebook's worker cell contains the code below (the repo's notebook already has it).
 
 ## Every new session
@@ -21,19 +17,16 @@ Ready-made notebook for shorts-studio only: `notebooks/shorts_studio_worker.ipyn
 import os, base64, subprocess
 from google.colab import userdata
 
-tok = userdata.get("GITHUB_TOKEN")   # fine-grained token: Contents read+write on joeyanil/shorts-studio
+tok = userdata.get("GITHUB_TOKEN")
 hdr = "AUTHORIZATION: basic " + base64.b64encode(f"x-access-token:{tok}".encode()).decode()
-repo = "/content/gpu-mailbox"
-url = "https://github.com/joeyanil/shorts-studio.git"
-branch = "gpu-mailbox"
+repo = "/content/Colab-GPU"
+url = "https://github.com/joeyanil/Colab-GPU.git"
 if os.path.exists(repo):
-    subprocess.run(["git", "-C", repo, "-c", f"http.extraheader={hdr}", "pull", "--rebase", "--autostash", "origin", branch], check=False)
+    subprocess.run(["git", "-C", repo, "-c", f"http.extraheader={hdr}", "pull", "--rebase", "--autostash", "origin", "main"], check=False)
 else:
-    subprocess.run(["git", "-c", f"http.extraheader={hdr}", "clone", "--depth", "1", "--single-branch", "--branch", branch, url, repo], check=True)
-subprocess.run(["git", "-C", repo, "config", "user.name", "colab-worker"]); subprocess.run(["git", "-C", repo, "config", "user.email", "colab@example.com"])
+    subprocess.run(["git", "-c", f"http.extraheader={hdr}", "clone", url, repo], check=True)
 os.environ["GITHUB_TOKEN"] = tok
-os.environ["MAILBOX_BRANCH"] = branch
-%run /content/gpu-mailbox/worker.py
+%run /content/Colab-GPU/worker.py
 ```
 Because the cell keeps running, Colab will not run other cells below it at the same time. Put anything you need (like mounting Drive) in cells **above** it.
 
@@ -50,5 +43,5 @@ Stop the cell (square button), or ask Claude to run `python3 tools/bridge.py sto
 | Claude says worker not confirmed | The cell is not running, or it ended (idle limit, or 12 hours max on free). Re-run it. |
 
 ## Optional: open the notebook straight from GitHub
-`https://colab.research.google.com/github/joeyanil/shorts-studio/blob/main/skills/shorts-studio/engines/colab-bridge/notebooks/claude_integration.ipynb`
+`https://colab.research.google.com/github/joeyanil/Colab-GPU/blob/main/notebooks/claude_integration.ipynb`
 (Standard Colab feature; for a private repo Colab must be allowed to read your private GitHub repos. Not yet tested here.)

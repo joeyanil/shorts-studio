@@ -1,2 +1,2 @@
-{"mailbox_repo": "joeyanil/shorts-studio", "branch": "gpu-mailbox",
- "note": "ONE repo: the Colab worker polls the gpu-mailbox BRANCH of shorts-studio itself (an orphan branch holding only worker.py, tools/bridge.py, jobs/, results/, status/). main stays clean; the mailbox branch is disposable and can be reset. The old joeyanil/Colab-GPU repo is no longer used."}
+{"mailbox_repo": "joeyanil/Colab-GPU", "branch": "main",
+ "note": "Joey's existing Colab setup, kept exactly as it is. Claude clones this repo with the token and pushes jobs/*.py with tools/bridge.py; Joey runs his existing 'Claude integration' notebook in Colab when Claude asks. Never delete or restructure that repo. The worker/bridge/docs copied in this folder are a READ-ONLY reference copy."}
