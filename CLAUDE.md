@@ -12,6 +12,7 @@ He asked for NO narration while working: stay quiet during tool work and report 
 3. After he picks, load `skills/shorts-studio/SKILL.md` and follow its workflow.
 
 ## Hard rules
+- **Read `docs/LESSONS.md` before building a video.** In short: 1080p unless Joey asks for more; long renders go in small pieces; do not assume the GPU draws HTML/Remotion frames.
 - Top priority look: the deadpan 3D character skit (white round heads, ink outlines). Sound is second priority and Claude is weak at it, so always run the sound pass and measure it.
 - Voice first, then picture, then sound, then captions, then QA. Look at stills before full renders.
 - Safe zone: text x 120..888, y 288..1248. Loudness -14 LUFS, true peak <= -1.5 dBTP.

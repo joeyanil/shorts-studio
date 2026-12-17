@@ -2,6 +2,9 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-17 (lessons)
+- New `docs/LESSONS.md` (rendering and video lessons from the Tibeb sessions), linked from CLAUDE.md.
+
 ## 2026-12-17 - GPU test queue, one-session flow, self-contained Colab bridge
 - Three phases (docs/GPU.md section 0): finish in chat and queue GPU checks, ask for the Colab cell ONCE, run all tests then production in the same session.
 - New: `scripts/gpu/gpu_queue.py`, `gpu_session.py`, `gpu_testbundle_template.py`; `pack_job.py` refuses production while queued tests are unproven. Tested locally (pass, fail, timeout, asset, record, gate) with stand-ins, not on the real Colab.
