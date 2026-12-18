@@ -51,3 +51,18 @@ def fingerprint(project_dir, r):
         except OSError: h.update(b'MISSING' + p.encode())
     return h.hexdigest()
 def run(*c, **k): return subprocess.run(c, capture_output=True, text=True, **k)
+
+
+def run_bridge(args, mailbox=None):
+    """Run engines/colab-bridge/bridge.py (the mailbox is the gpu-mailbox branch of shorts-studio), STREAMING its output
+    line by line (live progress) and returning (returncode, whole_output)."""
+    import subprocess, sys, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    bridge = os.path.normpath(os.path.join(here, '..', '..', 'engines', 'colab-bridge', 'bridge.py'))
+    env = dict(os.environ, MAILBOX_DIR=mailbox or os.environ.get('COLAB_BRIDGE_DIR', '/tmp/gpu-mailbox'), PYTHONUNBUFFERED='1')
+    p = subprocess.Popen([sys.executable, bridge, *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
+    out = []
+    for line in p.stdout:
+        print(line, end='', flush=True); out.append(line)
+    p.wait()
+    return p.returncode, ''.join(out)

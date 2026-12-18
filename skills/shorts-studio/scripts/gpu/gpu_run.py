@@ -14,15 +14,15 @@ if '--timeout' in a: tmo = int(a[a.index('--timeout') + 1])
 r = load_recipe(rec); job = os.path.join(proj, 'visuals', 'colab_job.py')
 x = subprocess.run([sys.executable, os.path.join(HERE, 'pack_job.py'), proj, '--recipe', rec, '--out', job])
 if x.returncode: sys.exit(x.returncode)
-BR = os.environ.get('COLAB_BRIDGE_DIR', '/tmp/Colab-GPU')
+BR = os.environ.get('COLAB_BRIDGE_DIR', '/tmp/gpu-mailbox')
 x = subprocess.run(['sh', os.path.join(HERE, 'gpu_connect.sh')])
-if x.returncode == 3: sys.exit('Colab worker not confirmed. Ask Joey: "Please run your Colab \"Claude integration\" notebook now" (engines/colab-bridge/README.md), then run this again. Nothing was lost.')
+if x.returncode == 3: sys.exit('Colab worker not confirmed. Ask Joey: "Please run the Colab notebook now" (engines/colab-bridge/docs/COLAB_SETUP.md), then run this again. Nothing was lost.')
 if x.returncode: sys.exit(x.returncode)
 for attempt in range(1, maxre + 2):
-    p = subprocess.run([sys.executable, 'tools/bridge.py', 'run', job, '--name', r['name'], '--timeout', str(tmo)], cwd=BR, capture_output=True, text=True)
-    out = p.stdout + p.stderr; print(out[-2500:])
+    rc, out = run_bridge(['run', job, '--name', r['name'], '--project', os.path.basename(proj), '--timeout', str(tmo)], BR)
+    class p: returncode = rc
     m = re.search(r'== (\d{3}_[A-Za-z0-9_]+): state=(\w+)', out); jobid = m.group(1) if m else None
-    if p.returncode == 2: sys.exit('timed out waiting; the job may still be running. Check: python3 tools/bridge.py status, then gpu_fetch.py <jobid>')
+    if p.returncode == 2: sys.exit('timed out waiting; the job may still be running. Check: python3 engines/colab-bridge/bridge.py status, then watch/gpu_fetch.py <jobid>')
     if p.returncode == 1 or (m and m.group(2) != 'ok'): sys.exit(f'job failed (see traceback above). Fix the cause, run preflight again, resubmit. Job: {jobid}')
     if 'RESULT: DONE' in out: break
     if 'RESULT: PARTIAL' in out: print(f'partial render, resubmitting (attempt {attempt}/{maxre})'); continue

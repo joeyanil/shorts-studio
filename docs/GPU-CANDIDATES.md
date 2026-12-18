@@ -3,7 +3,7 @@ T4 limits: 15 GB VRAM, ~13 GB RAM, ~120 GB disk, 2 CPUs, 30 min per job, files o
 Sizes are rough (from model cards and memory); the queued test measures the real number. "Ready test" = a file already exists in `library/gpu-tests/`. Nothing below is PROVEN until a PASS is recorded in a project's `notes/gpu_tests/status.json` (then add a dated line to docs/GPU.md section 7).
 
 ## Already verified on the real Colab (by other sessions' jobs, see docs/GPU.md section 7)
-GPU torch, NVENC 4K (Tibeb job 007), pip install in a job, Playwright+Chromium in a job, internet fetch (NASA images), Hugging Face downloads (Depth-Anything-V2-Small, Swin2SR x4), 450 frames of 1080x1920 effects in ~39 s.
+GPU torch, Blender renders (Tibi), apt-get, NVENC 4K (Tibeb job 007), pip install in a job, Playwright+Chromium in a job, internet fetch (NASA images), Hugging Face downloads (Depth-Anything-V2-Small, Swin2SR x4), 450 frames of 1080x1920 effects in ~39 s.
 
 ## Audio
 | Candidate | For | Download / VRAM | Ready test |
@@ -39,7 +39,7 @@ GPU torch, NVENC 4K (Tibeb job 007), pip install in a job, Playwright+Chromium i
 |---|---|---|---|
 | MediaPipe / RTMPose / WHAM pose from one phone video | drive our 3D characters without a webcam rig | small, fits | not yet |
 | MotionClone | copy camera/object motion from a reference video | 12 GB+ VRAM: borderline | not yet |
-| Blender bpy + Cycles on GPU | real 3D renders | needs pip bpy (~400 MB) | not yet |
+| Blender (binary) | real 3D renders | VERIFIED on the T4 by jobs 022-030 (Tibi); Cycles-on-GPU speed not measured | see past-jobs |
 | Headless Chrome with GPU WebGL | faster three3d renders | decides GPU=1 | t02_chrome_webgl |
 
 ## Does NOT fit the T4 (skip): HunyuanVideo original (~45 GB), Wan 2.2, LTX-2.x, 14B-class video models, anything needing 24 GB+ VRAM.

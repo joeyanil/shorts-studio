@@ -11,7 +11,7 @@ The Tibeb intro was made this way (project `2026-12-16-tibeb-kss-intro`, Colab j
 
 Never: use the GPU for production before the tests pass; ask Joey to start the cell while Phase 1 is unfinished; run tests one at a time across many sessions; assume a GPU-model idea works before a PASS is recorded in `notes/gpu_tests/status.json`. What can be tried on the GPU and has not been proven yet is in `docs/GPU-CANDIDATES.md`.
 
-**Self-contained, ONE repo:** the Colab worker polls the `gpu-mailbox` branch of shorts-studio itself (orphan branch: only worker.py, tools/bridge.py, jobs/, results/, status/). Everything else (worker/bridge source, setup cell in `engines/colab-bridge/docs/COLAB_SETUP.md`, notebook, past jobs as examples in `engines/colab-bridge/examples/past-jobs/`) is on main. The old Colab-GPU repo is retired. `gpu_connect.sh` creates the branch on first use and syncs worker/bridge onto it. The whole loop (create branch, worker, job, result) was run locally against a bare git repo; the real Colab run is pending, and Joey must paste the NEW worker cell once (its GITHUB_TOKEN secret must be able to write to shorts-studio).
+**How the GPU is reached: shorts-studio is its own mailbox (one repo).** The Colab notebook runs `engines/colab-bridge/worker.py`, which it fetches fresh from `main` every session, and watches the `gpu-mailbox` branch of THIS repo (orphan branch: only jobs, results, status, control; disposable). Claude talks to it with `python3 engines/colab-bridge/bridge.py` (`status`, `run`, `watch`, `fetch`, `cancel`, `gc`); the scripts in `scripts/gpu/` call it for you. When a GPU step is ready Claude says: "Please run the Colab notebook now." Joey does nothing else. **Live:** the worker checks the remote every 2-5 s, marks a job `running` at once, and pushes progress + the last log lines every ~8 s (`PROGRESS 42% text` lines or `gpu_progress.progress()`), so `bridge.py watch` shows real-time progress and only new log lines. Per-job timeout up to 3 h (`--timeout`), `cancel`, heartbeat with GPU load/VRAM/disk. Details: `engines/colab-bridge/README.md`. Joey's old experiment repo Colab-GPU is not used any more (he keeps it untouched; useful content was copied here). The whole loop (branch creation, worker started through the real Colab cell, live progress, error, timeout, cancel, gc, and the test-queue session) was run against a local stand-in git server only; the first run on the real Colab is pending, and Joey must paste the new cell once (`engines/colab-bridge/docs/COLAB_SETUP.md`) with a token that can write to shorts-studio.
 
 ## 1. Who does what
 
@@ -58,8 +58,8 @@ Cost rule of thumb from the one measured run: html page at 3840x2160 = about 0.4
 3. Ask for the Colab cell only at step 4. If the worker is not alive, nothing is lost: wait for Joey, then run `gpu_run.py` again.
 4. Colab keeps nothing: the repo (project folder) is the memory. Everything needed to re-render lives in `projects/<p>/` (recipe, page/film, audio). Commit after the gate passes and after the final render.
 5. Token only in an environment variable. Never in a file, remote URL, commit or job (the worker removes it from jobs anyway).
-6. The mailbox repo (see `engines/colab-bridge/config.json`) may be public: do not put private material in jobs.
-7. The bridge repo grows with every video (results are committed). After downloading a result, tell Joey when `results/*/files` get large (> 200 MB total) so he can reset the repo.
+6. The mailbox is a branch of shorts-studio (private repo): jobs and results are readable by anyone who can read it.
+7. The mailbox branch grows with every result. After fetching what you need into the project, run `python3 engines/colab-bridge/bridge.py gc --yes` (squashes the branch to one commit; main is never touched).
 
 ## 6. Ideas that need a GPU but are NOT verified yet (test each with one tiny job first, then record it in section 7)
 - `gpu_bench_job.py` (one job, 2-4 min): does headless Chrome use the T4 for WebGL, does NVENC work, can Colab reach Hugging Face. Run it first in the next Colab session.
@@ -70,6 +70,8 @@ Cost rule of thumb from the one measured run: html page at 3840x2160 = about 0.4
 - 2026-12-16 (job 007, Tibeb intro, kind html): Playwright + Chromium installed inside the job (Colab has internet), 450 frames 3840x2160 drawn on 2 CPU workers in 200 s, `h264_nvenc` encode worked, whole job 285.7 s, 15.000 s / 20.3 MB mp4 returned via git.
 - 2026-12-16 (`engines/colab-bridge/docs/VERIFIED.md`): T4 15 GB, driver 580, torch 2.14 CUDA works, ffmpeg 6.1.1, 2 CPUs, 13 GB RAM, 120 GB disk, push-to-result 6-14 s, files over 25 MB stay on Colab (that is why our jobs split big videos into 22 MB parts).
 - NOT yet run on Colab: this repo's `colab_render_template.py` (tested here with `LOCAL=1`: html kind with motion blur, split + re-join + checksum, partial/resume, three3d kind, ffmpeg fallback), the `three3d` kind with `GPU=1`, `gpu_bench_job.py`.
+
+- 2026-12-17 (earlier sessions' jobs, see `engines/colab-bridge/examples/past-jobs/INDEX.md`): **Blender runs on the T4** (jobs 022-030: apt-get installs libs inside a job, Blender renders the Tibi mascot, 90-frame loop in 784 s); apt-get works (Ubuntu 24.04, Python 3.13); a 1080p video was rendered in 6 jobs of ~4-6 min and joined in a final job; jobs up to ~14 min ran fine within the 30 min limit; Hugging Face downloads (Depth-Anything-V2-Small, Swin2SR) work.
 
 ## 8. Files
 `scripts/gpu/gpu_queue.py` (queue/bundle/record/status) · `gpu_session.py` (the one-session flow) · `gpu_testbundle_template.py` (runs the tests on Colab) · `library/gpu-tests/` (ready checks) · `engines/colab-bridge/` (worker, bridge, setup docs).

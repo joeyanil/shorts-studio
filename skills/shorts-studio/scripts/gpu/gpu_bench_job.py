@@ -1,4 +1,4 @@
-# One-time CHECK JOB for the Colab worker (submit with: python3 tools/bridge.py run gpu_bench_job.py --name bench in the mailbox clone).
+# One-time CHECK JOB for the Colab worker (submit with: python3 engines/colab-bridge/bridge.py run scripts/gpu/gpu_bench_job.py --name bench).
 # Answers the open questions in docs/GPU.md "Not verified yet": does headless Chrome use the T4 for WebGL, does NVENC work,
 # can Colab reach Hugging Face / npm / PyPI, is node present, how fast is a tiny render. Light: about 2-4 minutes. Prints one JSON.
 import json, os, shutil, subprocess, sys, time, urllib.request

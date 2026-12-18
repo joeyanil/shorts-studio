@@ -8,16 +8,17 @@ Needs GITHUB_TOKEN in the environment."""
 import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); a = sys.argv[1:]
 if not a: sys.exit(__doc__)
-proj = os.path.abspath(a[0]); BR = os.environ.get('COLAB_BRIDGE_DIR', '/tmp/Colab-GPU'); py = sys.executable
+proj = os.path.abspath(a[0]); BR = os.environ.get('COLAB_BRIDGE_DIR', '/tmp/gpu-mailbox'); py = sys.executable
 def Q(*c): return subprocess.run([py, os.path.join(HERE, 'gpu_queue.py'), c[0], proj, *c[1:]])
 if Q('status').returncode:
     if Q('bundle').returncode: sys.exit(1)
     if '--dry' in a: sys.exit('dry run: bundle built, nothing sent')
     r = subprocess.run(['sh', os.path.join(HERE, 'gpu_connect.sh')])
-    if r.returncode == 3: sys.exit('Colab worker not alive. Ask Joey to run the Colab cell, then run this again.')
+    if r.returncode == 3: sys.exit('Colab worker not alive. Ask Joey: "Please run the Colab notebook now", then run this again.')
     if r.returncode: sys.exit(r.returncode)
-    p = subprocess.run([py, 'tools/bridge.py', 'run', os.path.join(proj, 'visuals', 'gpu_testbundle.py'), '--name', os.path.basename(proj)[-24:].replace('-', '_') + '_tests', '--timeout', '1750'], cwd=BR, capture_output=True, text=True)
-    out = p.stdout + p.stderr; print(out[-2500:]); m = re.search(r'== (\d{3}_[A-Za-z0-9_]+): state=(\w+)', out)
+    sys.path.insert(0, HERE); from gpu_lib import run_bridge
+    rc, out = run_bridge(['run', os.path.join(proj, 'visuals', 'gpu_testbundle.py'), '--name', os.path.basename(proj)[-24:].replace('-', '_') + '_tests', '--project', os.path.basename(proj), '--timeout', '1750'], BR)
+    m = re.search(r'== (\d{3}_[A-Za-z0-9_]+): state=(\w+)', out)
     if not m or m.group(2) != 'ok': sys.exit('test job did not finish ok (see output): fix and re-run')
     if Q('record', m.group(1)).returncode: sys.exit(4)
     print('GPU TESTS CLEAN')

@@ -9,7 +9,7 @@ All notable work on shorts-studio. Newest first. Format: date, what, why it matt
 - Three phases (docs/GPU.md section 0): finish in chat and queue GPU checks, ask for the Colab cell ONCE, run all tests then production in the same session.
 - New: `scripts/gpu/gpu_queue.py`, `gpu_session.py`, `gpu_testbundle_template.py`; `pack_job.py` refuses production while queued tests are unproven. Tested locally (pass, fail, timeout, asset, record, gate) with stand-ins, not on the real Colab.
 - New: `library/gpu-tests/` (8 ready checks, written from memory, unrun), `docs/GPU-CANDIDATES.md`.
-- Colab GPU = Joey's EXISTING setup, unchanged (repo Colab-GPU + notebook "Claude integration"); `engines/colab-bridge/` is a read-only reference copy; Claude only asks him to run the notebook. (An earlier same-day attempt to move the mailbox into shorts-studio was reverted.)
+- ONE repo (Joey's decision, 2026-12-18): shorts-studio is its own GPU mailbox (`gpu-mailbox` branch; worker v2 is fetched from `main` by the Colab cell, so it is always current). New live bridge: running state at once, progress + log lines every ~8 s, cancel, per-job timeout up to 3 h, rich heartbeat, `gc`. Migrated from Colab-GPU: past jobs, docs, 4 Home Earth segments + 9 images, the We Went Back final, Tibi mascot sheets (library/characters/tibi). Old repo untouched. Tested with a local stand-in server only.
 - Removed the key-reminder wording from the docs.
 
 ## 2026-12-17
