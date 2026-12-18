@@ -1,3 +1,20 @@
+# Colab setup (for Joey): shorts-studio is its own GPU mailbox
+
+## One-time
+1. Colab: **Runtime > Change runtime type > T4 GPU**.
+2. Left sidebar, key icon (**Secrets**): `GITHUB_TOKEN` = a fine-grained token with **Contents: Read and write on `joeyanil/shorts-studio`**, **Notebook access ON**. (The old token for the Colab-GPU repo will not work here unless it was also granted shorts-studio.)
+3. New notebook (or replace the cell in your old one) with ONE cell = the content of `colab_cell.py` (also inside `notebooks/shorts_studio_worker.ipynb`, which you can upload with File > Upload notebook).
+4. Claude creates the mailbox branch the first time it connects, so ask Claude to connect once before you run the cell (otherwise the cell says "Mailbox branch not found").
+
+## Every session
+Run the cell, wait for `worker v2.0 online. GPU: Tesla T4 ...`, keep the tab open, tell Claude "the notebook is running". Nothing else.
+
+## What the cell does
+Clones only `engines/colab-bridge/` from `main` (always the newest worker) and the `gpu-mailbox` branch, sets `MAILBOX_DIR`, and runs `worker.py`. See `../README.md` for the live-progress protocol.
+
+---
+(Old setup, for reference only: the separate Colab-GPU repo.)
+
 # Colab setup (for the user)
 
 ## One-time setup

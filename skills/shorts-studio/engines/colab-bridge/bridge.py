@@ -1,110 +1,202 @@
 #!/usr/bin/env python3
-"""Claude <-> Colab bridge helper (standard library only).
+"""bridge.py : Claude's side of the GPU mailbox (the `gpu-mailbox` branch of shorts-studio itself).
 
-  python3 tools/bridge.py status
-  python3 tools/bridge.py run my_script.py [--name short_name] [--timeout 600]
-  python3 tools/bridge.py submit my_script.py [--name short_name]
-  python3 tools/bridge.py wait 007_short_name [--timeout 600]
-  python3 tools/bridge.py show 007_short_name
-  python3 tools/bridge.py stop
+  python3 bridge.py init                       clone the mailbox branch (creates it the first time)
+  python3 bridge.py status                     is the worker alive? what is running? (exit 0 alive, 3 not confirmed)
+  python3 bridge.py submit FILE [--name N] [--project P] [--timeout S]
+  python3 bridge.py run FILE ...               submit, then watch live until it finishes
+  python3 bridge.py watch JOB [--timeout S]    live view: progress line + only the NEW log lines
+  python3 bridge.py show JOB                   final status + log tail + files
+  python3 bridge.py fetch JOB DEST             copy the job's returned files into DEST
+  python3 bridge.py cancel JOB                 stop a running job
+  python3 bridge.py stop                       ask the worker to exit
+  python3 bridge.py gc --yes                   forget old results (mailbox is disposable; fetch what you need first)
 
-Needs GITHUB_TOKEN in the environment (fine-grained token, Contents read+write
-on this repo). The token is passed per command through http.extraheader and is
-never written to disk, to the git config, or to the remote URL.
-
-Exit codes: 0 ok | 1 job failed | 2 wait timed out | 3 worker not confirmed
+Env: GITHUB_TOKEN (never written anywhere), MAILBOX_DIR (default /tmp/gpu-mailbox), MAILBOX_URL (override), MAILBOX_BRANCH.
 """
-import argparse
-import base64
-import datetime
-import glob
-import json
-import os
-import re
-import shutil
-import subprocess
-import sys
-import time
+import argparse, base64, datetime, glob, json, os, re, shutil, subprocess, sys, time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-JOBS = os.path.join(ROOT, "jobs")
-RESULTS = os.path.join(ROOT, "results")
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG = json.load(open(os.path.join(HERE, "config.json")))
+BRANCH = os.environ.get("MAILBOX_BRANCH", CFG["branch"])
+ROOT = os.path.abspath(os.environ.get("MAILBOX_DIR") or os.environ.get("COLAB_BRIDGE_DIR") or "/tmp/gpu-mailbox")
+URL = os.environ.get("MAILBOX_URL") or f"https://github.com/{CFG['mailbox_repo']}.git"
+JOBS, RESULTS = os.path.join(ROOT, "jobs"), os.path.join(ROOT, "results")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-STALE_MINUTES = 12  # worker heartbeat is every 10 minutes
-AUTH = (
-    "AUTHORIZATION: basic "
-    + base64.b64encode(f"x-access-token:{TOKEN}".encode()).decode()
-    if TOKEN
-    else ""
-)
+STALE_MIN = 6  # heartbeat is every 2 min
+AUTH = "AUTHORIZATION: basic " + base64.b64encode(f"x-access-token:{TOKEN or 'none'}".encode()).decode()
+TERMINAL = {"ok", "error", "timeout", "cancelled", "worker_error"}
 
 
-def redact(text):
-    return (text or "").replace(TOKEN, "***") if TOKEN else (text or "")
+def redact(t):
+    return (t or "").replace(TOKEN, "***") if TOKEN else (t or "")
 
 
-def git(*args, check=True):
-    cmd = ["git", "-C", ROOT]
-    if TOKEN:
-        cmd += ["-c", f"http.extraheader={AUTH}"]
-    cmd += list(args)
-    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
-    p = subprocess.run(cmd, capture_output=True, text=True, env=env)
+def git(*args, check=True, cwd=None):
+    cmd = ["git", "-C", cwd or ROOT, "-c", f"http.extraheader={AUTH}", *args]
+    p = subprocess.run(cmd, capture_output=True, text=True, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
     if check and p.returncode != 0:
         sys.exit(f"git {args[0]} failed: {redact(p.stderr).strip()}")
     return p
 
 
+def need_token():
+    if not TOKEN and not os.environ.get("MAILBOX_URL"):
+        sys.exit("NEED: GITHUB_TOKEN in the environment (env var only, never a file). Exit 2.")
+
+
+def remote_head():
+    p = git("ls-remote", "origin", f"refs/heads/{BRANCH}", check=False)
+    return p.stdout.split()[0] if p.returncode == 0 and p.stdout.strip() else None
+
+
 def pull():
-    git("pull", "-q", "--rebase", "--autostash", "origin", "main", check=False)
+    p = git("pull", "-q", "--rebase", "--autostash", "origin", BRANCH, check=False)
+    if p.returncode != 0:  # history was reset by gc
+        git("rebase", "--abort", check=False)
+        git("fetch", "-q", "origin", BRANCH, check=False)
+        git("reset", "-q", "--hard", f"origin/{BRANCH}", check=False)
+
+
+def sync():
+    """Pull only if the remote moved (cheap)."""
+    rh = remote_head()
+    lh = git("rev-parse", "HEAD", check=False).stdout.strip()
+    if rh and rh != lh:
+        pull()
 
 
 def commit_push(message, paths=None):
-    if not TOKEN:
-        sys.exit("GITHUB_TOKEN is not set. Export it first (never write it into a file).")
     if not git("config", "user.name", check=False).stdout.strip():
         git("config", "user.name", "Claude")
         git("config", "user.email", "noreply@anthropic.com")
-    if paths:
-        git("add", "--", *paths)
-    else:
-        git("add", "-A")
+    git("add", "--", *paths) if paths else git("add", "-A")
     if git("diff", "--cached", "--quiet", check=False).returncode == 0:
-        return False  # nothing staged
+        return False
     git("commit", "-q", "-m", message + "\n\nCo-Authored-By: Claude <noreply@anthropic.com>")
     p = None
-    for _ in range(4):
-        p = git("push", "origin", "HEAD:main", check=False)
+    for _ in range(5):
+        p = git("push", "-q", "origin", f"HEAD:{BRANCH}", check=False)
         if p.returncode == 0:
             return True
         pull()
-        time.sleep(1.5)
+        time.sleep(1.2)
     sys.exit("push failed: " + redact(p.stderr).strip())
 
 
 def read_json(path):
     try:
-        with open(path) as f:
-            return json.load(f)
+        return json.load(open(path))
     except (OSError, ValueError):
         return None
 
 
 def parse_time(s):
-    return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(
-        tzinfo=datetime.timezone.utc
-    )
+    return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+
+
+def cmd_init(_a):
+    need_token()
+    if os.path.isdir(os.path.join(ROOT, ".git")):
+        pull()
+        return 0
+    h = subprocess.run(["git", "-c", f"http.extraheader={AUTH}", "ls-remote", "--exit-code", "--heads", URL, BRANCH],
+                       capture_output=True, text=True, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+    if h.returncode == 0:
+        r = subprocess.run(["git", "-c", f"http.extraheader={AUTH}", "clone", "-q", "--depth", "1", "--single-branch",
+                            "--branch", BRANCH, URL, ROOT], capture_output=True, text=True, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+        if r.returncode:
+            sys.exit("clone failed: " + redact(r.stderr).strip())
+    else:
+        print(f"mailbox branch '{BRANCH}' does not exist yet: creating it (orphan branch, holds only jobs/results/status)")
+        shutil.rmtree(ROOT, ignore_errors=True)
+        os.makedirs(ROOT)
+        subprocess.run(["git", "-C", ROOT, "init", "-q", "-b", BRANCH], check=True)
+        subprocess.run(["git", "-C", ROOT, "remote", "add", "origin", URL], check=True)
+        for d in ("jobs", "results", "status", "control"):
+            os.makedirs(os.path.join(ROOT, d))
+            open(os.path.join(ROOT, d, ".keep"), "w").close()
+        open(os.path.join(ROOT, "README.md"), "w").write(
+            "# gpu-mailbox\nPost box between Claude and the Colab T4 worker. DISPOSABLE: no code lives here.\n"
+            "The worker (skills/shorts-studio/engines/colab-bridge/worker.py) is read from `main`.\n")
+        git("config", "user.name", "Claude")
+        git("config", "user.email", "noreply@anthropic.com")
+        git("add", "-A")
+        git("commit", "-q", "-m", "gpu-mailbox: create")
+        p = git("push", "-q", "origin", f"HEAD:{BRANCH}", check=False)
+        if p.returncode:
+            sys.exit("could not create the mailbox branch: " + redact(p.stderr).strip())
+    git("config", "user.name", "Claude")
+    git("config", "user.email", "noreply@anthropic.com")
+    return 0
 
 
 def next_number():
     nums = []
     for d in (JOBS, RESULTS):
         if os.path.isdir(d):
-            for name in os.listdir(d):
-                m = re.match(r"(\d+)_", name)
+            for n in os.listdir(d):
+                m = re.match(r"(\d+)_", n)
                 if m:
                     nums.append(int(m.group(1)))
+    keep = os.path.join(ROOT, "status", "next_job_number")
+    if os.path.exists(keep):
+        try:
+            nums.append(int(open(keep).read().strip()) - 1)
+        except ValueError:
+            pass
     return (max(nums) if nums else 0) + 1
+
+
+def worker_age(w):
+    if not w.get("time"):
+        return None
+    return (datetime.datetime.now(datetime.timezone.utc) - parse_time(w["time"])).total_seconds() / 60
+
+
+def cmd_status(_a):
+    cmd_init(None)
+    sync()
+    w = read_json(os.path.join(ROOT, "status", "worker.json")) or {}
+    age = worker_age(w)
+    alive = w.get("state") == "online" and age is not None and age <= STALE_MIN
+    gpu = w.get("gpu", "?")
+    extra = ""
+    if w.get("vram_used_mb") not in (None, "?"):
+        extra = f" | util {w.get('gpu_util_pct')}% vram {w.get('vram_used_mb')}/{w.get('vram_total_mb')} MB, disk free {w.get('disk_free_gb')} GB"
+    print(f"worker: {w.get('state', 'unknown')} v{w.get('worker_version', '?')} | last sign of life: "
+          f"{'%.1f min ago' % age if age is not None else 'never'} | GPU: {gpu}{extra}")
+    if w.get("current_job"):
+        pr = read_json(os.path.join(RESULTS, w["current_job"], "progress.json")) or {}
+        print(f"  running: {w['current_job']} {pr.get('pct', 0):g}% {pr.get('msg', '')} ({pr.get('elapsed', 0)}s)")
+    recent = []
+    for p in sorted(glob.glob(os.path.join(RESULTS, "*", "status.json")))[-4:]:
+        s = read_json(p) or {}
+        recent.append(f"  {s.get('job')}: {s.get('state')} ({s.get('seconds')}s)")
+    print("\n".join(recent))
+    if alive:
+        print("VERDICT: ALIVE - go ahead and submit jobs")
+        return 0
+    print('VERDICT: NOT CONFIRMED - ask Joey: "Please run the Colab notebook now" (engines/colab-bridge/docs/COLAB_SETUP.md)')
+    return 3
+
+
+def cmd_submit(a):
+    cmd_init(None)
+    sync()
+    if not os.path.isfile(a.file):
+        sys.exit(f"file not found: {a.file}")
+    base = a.name or os.path.splitext(os.path.basename(a.file))[0]
+    base = re.sub(r"[^a-z0-9_]+", "_", re.sub(r"^\d+_", "", base).lower()).strip("_") or "job"
+    job = f"{next_number():03d}_{base}"
+    os.makedirs(JOBS, exist_ok=True)
+    shutil.copyfile(a.file, os.path.join(JOBS, job + ".py"))
+    meta = {"project": getattr(a, "project", None), "timeout": getattr(a, "timeout_s", None),
+            "submitted": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    json.dump(meta, open(os.path.join(JOBS, job + ".meta.json"), "w"))
+    commit_push(f"job: {job}", paths=[os.path.join("jobs", job + ".py"), os.path.join("jobs", job + ".meta.json")])
+    print(f"submitted {job}")
+    return job
 
 
 def show(job, tail=6000):
@@ -113,19 +205,15 @@ def show(job, tail=6000):
     if not st:
         print(f"No result yet for {job}")
         return 2
-    print(f"== {job}: state={st['state']} exit={st['exit_code']} ran {st['seconds']}s ==")
-    out_path = os.path.join(d, "output.txt")
-    if os.path.exists(out_path):
-        with open(out_path, errors="replace") as f:
-            out = f.read()
-        if len(out) > tail:
-            out = "...[trimmed]...\n" + out[-tail:]
-        print(out)
-    files_dir = os.path.join(d, "files")
+    print(f"== {job}: state={st['state']} exit={st.get('exit_code')} ran {st.get('seconds')}s ==")
+    op = os.path.join(d, "output.txt")
+    if os.path.exists(op):
+        out = open(op, errors="replace").read()
+        print(("...[trimmed]...\n" + out[-tail:]) if len(out) > tail else out)
     listed = []
-    for root, _dirs, files in os.walk(files_dir):
-        for fname in sorted(files):
-            p = os.path.join(root, fname)
+    for root, _d, fs in os.walk(os.path.join(d, "files")):
+        for fn in sorted(fs):
+            p = os.path.join(root, fn)
             listed.append(f"  {os.path.relpath(p, ROOT)} ({os.path.getsize(p)} bytes)")
     print("files returned:" + ("\n" + "\n".join(listed) if listed else " none"))
     if st.get("large_files_left_on_colab"):
@@ -133,104 +221,134 @@ def show(job, tail=6000):
     return 0 if st["state"] == "ok" else 1
 
 
-def cmd_status(_args):
-    pull()
-    worker = read_json(os.path.join(ROOT, "status", "worker.json")) or {}
-    seen, recent = [], []
-    if worker.get("time"):
-        seen.append(parse_time(worker["time"]))
-    for p in sorted(glob.glob(os.path.join(RESULTS, "*", "status.json"))):
-        s = read_json(p)
-        if s and s.get("finished"):
-            seen.append(parse_time(s["finished"]))
-            recent.append(s)
-    now = datetime.datetime.now(datetime.timezone.utc)
-    age = (now - max(seen)).total_seconds() / 60 if seen else None
-    state = worker.get("state", "unknown")
-    alive = state == "online" and age is not None and age <= STALE_MINUTES
-    age_txt = f"{age:.1f} min ago" if age is not None else "never"
-    print(f"worker state: {state} | last sign of life: {age_txt} | GPU: {worker.get('gpu', '?')}")
-    for s in recent[-5:]:
-        print(f"  {s['job']}: {s['state']} ({s['seconds']}s)")
-    if alive:
-        print("VERDICT: ALIVE - go ahead and submit jobs")
-        return 0
-    print("VERDICT: NOT CONFIRMED - ask the user to run the Colab cell (docs/COLAB_SETUP.md)")
-    return 3
-
-
-def cmd_submit(args):
-    pull()
-    if not os.path.isfile(args.file):
-        sys.exit(f"file not found: {args.file}")
-    base = args.name or os.path.splitext(os.path.basename(args.file))[0]
-    base = re.sub(r"^\d+_", "", base)
-    base = re.sub(r"[^a-z0-9_]+", "_", base.lower()).strip("_") or "job"
-    job = f"{next_number():03d}_{base}"
-    os.makedirs(JOBS, exist_ok=True)
-    shutil.copyfile(args.file, os.path.join(JOBS, job + ".py"))
-    commit_push(f"job: {job}", paths=[os.path.join("jobs", job + ".py")])
-    print(f"submitted {job}")
-    return job
-
-
-def wait(job, timeout):
-    t0 = time.time()
+def watch(job, timeout, quiet=False):
+    """Live view. Prints a progress line when it changes and only NEW log lines (token-cheap)."""
+    t0, seen_lines, last_prog, last_note = time.time(), 0, None, 0
     while time.time() - t0 < timeout:
-        pull()
-        if os.path.exists(os.path.join(RESULTS, job, "status.json")):
-            return show(job)
-        time.sleep(3)
-    print(
-        f"Timed out after {timeout}s waiting for {job}. "
-        "Run `python3 tools/bridge.py status` - the Colab cell may have stopped."
-    )
+        sync()
+        d = os.path.join(RESULTS, job)
+        st = read_json(os.path.join(d, "status.json"))
+        if st:
+            pr = read_json(os.path.join(d, "progress.json")) or {}
+            key = (pr.get("pct"), pr.get("msg"))
+            if key != last_prog and st["state"] == "running":
+                print(f"[{int(time.time() - t0):>4}s] {pr.get('pct', 0):g}% {pr.get('msg', '')}", flush=True)
+                last_prog = key
+            lv = os.path.join(d, "live.txt")
+            if os.path.exists(lv) and not quiet:
+                lines = open(lv, errors="replace").read().splitlines()
+                new = lines[seen_lines:] if seen_lines <= len(lines) else lines
+                for ln in new[-25:]:
+                    if not ln.startswith("PROGRESS "):
+                        print("  | " + ln[:200])
+                seen_lines = len(lines)
+            if st["state"] in TERMINAL:
+                return show(job)
+        elif time.time() - last_note > 60:
+            w = read_json(os.path.join(ROOT, "status", "worker.json")) or {}
+            age = worker_age(w)
+            if age is None or age > STALE_MIN or w.get("state") != "online":
+                print("  (worker not confirmed alive; ask Joey to run the Colab notebook)", flush=True)
+            last_note = time.time()
+        time.sleep(2)
+    print(f"Timed out after {timeout}s waiting for {job}. Run `status`; the job may still be running on Colab (watch again).")
     return 2
 
 
-def cmd_stop(_args):
+def cmd_fetch(a):
+    cmd_init(None)
+    sync()
+    src = os.path.join(RESULTS, a.job, "files")
+    if not os.path.isdir(src):
+        sys.exit(f"no files for {a.job}")
+    os.makedirs(a.dest, exist_ok=True)
+    n = 0
+    for root, _d, fs in os.walk(src):
+        for fn in fs:
+            rel = os.path.relpath(os.path.join(root, fn), src)
+            out = os.path.join(a.dest, rel)
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            shutil.copyfile(os.path.join(root, fn), out)
+            n += 1
+    print(f"copied {n} files to {a.dest}")
+    return 0
+
+
+def cmd_cancel(a):
+    cmd_init(None)
+    sync()
+    os.makedirs(os.path.join(ROOT, "control", "cancel"), exist_ok=True)
+    open(os.path.join(ROOT, "control", "cancel", a.job), "w").write("cancel\n")
+    commit_push(f"control: cancel {a.job}", paths=[os.path.join("control", "cancel", a.job)])
+    print(f"cancel requested for {a.job}")
+    return 0
+
+
+def cmd_stop(_a):
+    cmd_init(None)
+    sync()
     os.makedirs(os.path.join(ROOT, "control"), exist_ok=True)
-    with open(os.path.join(ROOT, "control", "STOP"), "w") as f:
-        f.write("stop\n")
+    open(os.path.join(ROOT, "control", "STOP"), "w").write("stop\n")
     commit_push("control: stop worker", paths=[os.path.join("control", "STOP")])
-    print("stop requested; the worker exits within about 10 seconds")
+    print("stop requested; the worker exits within a few seconds")
+    return 0
+
+
+def cmd_gc(a):
+    """Reset the mailbox to one fresh commit (disposable branch; the only force-push we ever do, and only here)."""
+    if not a.yes:
+        sys.exit("gc forgets all results in the mailbox. Fetch what you need first, then run: bridge.py gc --yes")
+    cmd_init(None)
+    sync()
+    n = next_number()
+    keep = {"README.md"}
+    for d in ("jobs", "results", "control"):
+        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+        os.makedirs(os.path.join(ROOT, d))
+        open(os.path.join(ROOT, d, ".keep"), "w").close()
+    os.makedirs(os.path.join(ROOT, "status"), exist_ok=True)
+    open(os.path.join(ROOT, "status", "next_job_number"), "w").write(str(n))
+    git("checkout", "-q", "--orphan", "gc_tmp")
+    git("add", "-A")
+    git("commit", "-q", "-m", "gpu-mailbox: reset (gc)")
+    p = git("push", "-q", "--force", "origin", f"HEAD:{BRANCH}", check=False)
+    git("branch", "-q", "-M", BRANCH, check=False)
+    if p.returncode:
+        sys.exit("gc push failed: " + redact(p.stderr).strip())
+    print(f"mailbox reset; job numbers continue from {n:03d}. A running worker resyncs by itself.")
     return 0
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Claude <-> Colab bridge helper")
+    ap = argparse.ArgumentParser(description="Claude <-> Colab GPU bridge")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init")
     sub.add_parser("status")
-    for name in ("submit", "run"):
-        p = sub.add_parser(name)
+    for nm in ("submit", "run"):
+        p = sub.add_parser(nm)
         p.add_argument("file")
         p.add_argument("--name")
-        if name == "run":
-            p.add_argument("--timeout", type=int, default=600)
-    w = sub.add_parser("wait")
-    w.add_argument("job")
-    w.add_argument("--timeout", type=int, default=600)
-    s = sub.add_parser("show")
-    s.add_argument("job")
+        p.add_argument("--project")
+        p.add_argument("--timeout", type=int, default=None, help="seconds the job may run (worker max 10800); watch limit for run")
+    w = sub.add_parser("watch"); w.add_argument("job"); w.add_argument("--timeout", type=int, default=1900)
+    s = sub.add_parser("show"); s.add_argument("job")
+    f = sub.add_parser("fetch"); f.add_argument("job"); f.add_argument("dest")
+    c = sub.add_parser("cancel"); c.add_argument("job")
     sub.add_parser("stop")
-    args = ap.parse_args()
-
-    if args.cmd == "status":
-        code = cmd_status(args)
-    elif args.cmd == "submit":
-        cmd_submit(args)
-        code = 0
-    elif args.cmd == "run":
-        job = cmd_submit(args)
-        code = wait(job, args.timeout)
-    elif args.cmd == "wait":
-        code = wait(args.job, args.timeout)
-    elif args.cmd == "show":
-        pull()
-        code = show(args.job)
-    else:
-        code = cmd_stop(args)
-    sys.exit(code)
+    g = sub.add_parser("gc"); g.add_argument("--yes", action="store_true")
+    a = ap.parse_args()
+    if a.cmd in ("submit", "run"):
+        a.timeout_s = a.timeout
+    code = {"init": cmd_init, "status": cmd_status, "fetch": cmd_fetch, "cancel": cmd_cancel, "stop": cmd_stop, "gc": cmd_gc}.get(a.cmd)
+    if code:
+        sys.exit(code(a) or 0)
+    if a.cmd == "submit":
+        cmd_submit(a); sys.exit(0)
+    if a.cmd == "run":
+        job = cmd_submit(a); sys.exit(watch(job, (a.timeout or 1800) + 120))
+    if a.cmd == "watch":
+        cmd_init(None); sys.exit(watch(a.job, a.timeout))
+    cmd_init(None); sync(); sys.exit(show(a.job))
 
 
 if __name__ == "__main__":
