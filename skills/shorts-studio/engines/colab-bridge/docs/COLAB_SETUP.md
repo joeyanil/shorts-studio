@@ -3,7 +3,7 @@
 ## One-time
 1. Colab: **Runtime > Change runtime type > T4 GPU**.
 2. Left sidebar, key icon (**Secrets**): `GITHUB_TOKEN` = a fine-grained token with **Contents: Read and write on `joeyanil/shorts-studio`**, **Notebook access ON**. (The old token for the Colab-GPU repo will not work here unless it was also granted shorts-studio.)
-3. New notebook (or replace the cell in your old one) with ONE cell = the content of `colab_cell.py` (also inside `notebooks/shorts_studio_worker.ipynb`, which you can upload with File > Upload notebook).
+3. ONE cell = the content of `colab_cell.py` (same file as in the Colab-GPU repo; set `REPO = "shorts-studio"` at its top; also inside `notebooks/shorts_studio_worker.ipynb`).
 4. Claude creates the mailbox branch the first time it connects, so ask Claude to connect once before you run the cell (otherwise the cell says "Mailbox branch not found").
 
 ## Every session
