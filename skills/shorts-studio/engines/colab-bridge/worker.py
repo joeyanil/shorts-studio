@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """shorts-studio GPU worker v2 (runs inside Google Colab; standard library only).
 
-The mailbox is the `gpu-mailbox` branch of the shorts-studio repo itself (a git clone in MAILBOX_DIR).
-This file lives on `main` (engines/colab-bridge/), and the Colab cell clones main fresh every session,
+The mailbox is the `gpu-mailbox` branch of the SAME repo (a git clone in MAILBOX_DIR).
+This file lives on `main`, and the Colab cell clones main fresh every session,
 so the worker is always the latest version and never has to be copied anywhere.
 
 Loop: look at the remote branch cheaply (git ls-remote), pull only when it changed, run new jobs in
@@ -14,6 +14,7 @@ Job protocol (jobs/NNN_name.py, optional jobs/NNN_name.meta.json {"project","tim
   results/<job>/live.txt       last ~120 log lines                    (live, while running)
   results/<job>/output.txt     full log tail (200 KB), written at the end
   results/<job>/files/         everything the job wrote to $JOB_OUT (files > 25 MB stay on Colab)
+A job also gets $JOB_NAME and $CODE_DIR (the folder with the repo code from main, e.g. to import project code).
 A job reports progress by printing a line like  `PROGRESS 42% drawing frame 380/900`  (or gpu_progress.progress()).
 Cancel a running job: create control/cancel/<job>.  Stop the worker: create control/STOP.
 Needs env GITHUB_TOKEN (Colab secret). Never passed to jobs.
@@ -181,7 +182,8 @@ def run_job(name, done_count):
     worker_state("online", current=name, queue=len(pending_jobs()), done=done_count)
     commit_and_push(f"running: {name}")
 
-    env = dict(os.environ, JOB_OUT=files_dir, JOB_NAME=name, PYTHONUNBUFFERED="1",
+    CODE_DIR = os.environ.get("CODE_DIR", HERE)
+    env = dict(os.environ, JOB_OUT=files_dir, JOB_NAME=name, CODE_DIR=CODE_DIR, PYTHONUNBUFFERED="1",
                PYTHONPATH=HERE + os.pathsep + os.environ.get("PYTHONPATH", ""))
     env.pop("GITHUB_TOKEN", None)
     logf = open(log_path, "wb")
@@ -266,7 +268,7 @@ def run_job(name, done_count):
 
 def main():
     if not os.path.isdir(os.path.join(REPO_DIR, ".git")):
-        sys.exit(f"MAILBOX_DIR {REPO_DIR} is not a git clone of the mailbox branch")
+        sys.exit(f"MAILBOX_DIR {REPO_DIR} is not a git clone of the mailbox branch. If you see this from an OLD notebook cell, replace the cell with the new one (colab_cell.py, see docs/COLAB_SETUP.md).")
     git("config", "user.name", "colab-worker")
     git("config", "user.email", "colab-worker@users.noreply.github.com")
     pull()

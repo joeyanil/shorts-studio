@@ -177,7 +177,7 @@ def cmd_status(_a):
     if alive:
         print("VERDICT: ALIVE - go ahead and submit jobs")
         return 0
-    print('VERDICT: NOT CONFIRMED - ask Joey: "Please run the Colab notebook now" (engines/colab-bridge/docs/COLAB_SETUP.md)')
+    print('VERDICT: NOT CONFIRMED - ask Joey: "Please run the Colab notebook now" (see COLAB_SETUP.md in the repo docs)')
     return 3
 
 
