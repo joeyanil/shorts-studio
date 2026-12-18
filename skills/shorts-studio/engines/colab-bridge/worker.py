@@ -1,102 +1,105 @@
 #!/usr/bin/env python3
-"""shorts-studio GPU worker v2 (runs inside Google Colab; standard library only).
+"""GPU worker v2.1 (runs inside Google Colab; standard library only).
 
-The mailbox is the `gpu-mailbox` branch of the SAME repo (a git clone in MAILBOX_DIR).
-This file lives on `main`, and the Colab cell clones main fresh every session,
-so the worker is always the latest version and never has to be copied anywhere.
+One worker serves one OR MORE independent mailboxes (e.g. the `shorts-studio` repo and the `Colab-GPU` repo at the
+same time). A mailbox is the `gpu-mailbox` branch of a repo, cloned in its own folder, with its own token. Repos never
+see each other: each gets its own status, jobs and results. One job runs at a time (one GPU); waiting jobs of other
+repos are served in turn, and their repos see "online, busy with another job".
 
-Loop: look at the remote branch cheaply (git ls-remote), pull only when it changed, run new jobs in
-number order, and push live progress while a job runs so Claude can watch in near real time.
+Config: env MAILBOXES = JSON list of {"name","dir","branch","token","code_dir"}  (the Colab cell builds it),
+or the single-mailbox env MAILBOX_DIR / MAILBOX_BRANCH / GITHUB_TOKEN / CODE_DIR / MAILBOX_NAME.
 
-Job protocol (jobs/NNN_name.py, optional jobs/NNN_name.meta.json {"project","timeout","note"}):
+Job protocol (jobs/NNN_name.py, optional jobs/NNN_name.meta.json {"project","timeout"}):
   results/<job>/status.json    state: running | ok | error | timeout | cancelled | worker_error
-  results/<job>/progress.json  {"pct", "msg", "elapsed", "updated"}   (live, while running)
-  results/<job>/live.txt       last ~120 log lines                    (live, while running)
-  results/<job>/output.txt     full log tail (200 KB), written at the end
+  results/<job>/progress.json  {"pct","msg","elapsed","updated"}   live while running
+  results/<job>/live.txt       last ~120 log lines                 live while running
+  results/<job>/output.txt     log tail (200 KB) when finished
   results/<job>/files/         everything the job wrote to $JOB_OUT (files > 25 MB stay on Colab)
-A job also gets $JOB_NAME and $CODE_DIR (the folder with the repo code from main, e.g. to import project code).
-A job reports progress by printing a line like  `PROGRESS 42% drawing frame 380/900`  (or gpu_progress.progress()).
-Cancel a running job: create control/cancel/<job>.  Stop the worker: create control/STOP.
-Needs env GITHUB_TOKEN (Colab secret). Never passed to jobs.
+A job reports progress by printing `PROGRESS 42% text` (or gpu_progress.progress()). It gets $JOB_OUT, $JOB_NAME and
+$CODE_DIR. Cancel a running job: create control/cancel/<job>. Stop serving a repo: create control/STOP in its mailbox.
+Tokens are never passed to jobs.
 """
 import base64, datetime, json, os, re, shutil, signal, subprocess, sys, time, traceback
 
-VERSION = "2.0"
+VERSION = "2.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO_DIR = os.path.abspath(os.environ.get("MAILBOX_DIR", "/content/gpu-mailbox"))
-BRANCH = os.environ.get("MAILBOX_BRANCH", "gpu-mailbox")
-TOKEN = os.environ.get("GITHUB_TOKEN", "")
-POLL_BUSY = float(os.environ.get("POLL_BUSY", "2"))      # seconds between checks right after activity
-POLL_IDLE = float(os.environ.get("POLL_IDLE", "5"))      # seconds between checks when quiet
+POLL_BUSY = float(os.environ.get("POLL_BUSY", "2"))
+POLL_IDLE = float(os.environ.get("POLL_IDLE", "5"))
 HEARTBEAT_SECONDS = int(os.environ.get("HEARTBEAT_SECONDS", "120"))
-PROGRESS_PUSH = float(os.environ.get("PROGRESS_PUSH", "8"))  # min seconds between live pushes
-JOB_TIMEOUT = int(os.environ.get("JOB_TIMEOUT", "1800"))     # default per job; a job may ask for up to MAX_TIMEOUT
+PROGRESS_PUSH = float(os.environ.get("PROGRESS_PUSH", "8"))
+JOB_TIMEOUT = int(os.environ.get("JOB_TIMEOUT", "1800"))
 MAX_TIMEOUT = int(os.environ.get("MAX_TIMEOUT", "10800"))
 BIG_FILE_BYTES = 25 * 1024 * 1024
 MAX_LOG_BYTES = 200 * 1024
 LIVE_LINES = 120
+SHOW_LINES = 6                      # log lines echoed to the notebook per update
 BIG_DIR = os.environ.get("BIG_DIR", "/content/outputs_big")
 LOG_DIR = os.environ.get("LOG_DIR", "/content/joblogs")
-
-if not TOKEN and not os.environ.get("ALLOW_NO_TOKEN"):
-    sys.exit("GITHUB_TOKEN is not set. Add it in Colab Secrets (key icon) and enable notebook access.")
-AUTH = "AUTHORIZATION: basic " + base64.b64encode(f"x-access-token:{TOKEN or 'none'}".encode()).decode()
+UTC_OFFSET = float(os.environ.get("LOCAL_UTC_OFFSET", "0"))      # only for the clock shown in the notebook
+COLOR = os.environ.get("COLOR", "1") != "0" and not os.environ.get("NO_COLOR")
 PROG_RE = re.compile(r"^PROGRESS\s+([0-9]+(?:\.[0-9]+)?)\s*%?\s*(.*)$")
 
 
+# ---------------------------------------------------------------- pretty output
+def c(code, s):
+    return f"\033[{code}m{s}\033[0m" if COLOR else s
+
+
+def GREEN(s): return c("32", s)
+def RED(s): return c("31", s)
+def YELLOW(s): return c("33", s)
+def CYAN(s): return c("36", s)
+def DIM(s): return c("2", s)
+def BOLD(s): return c("1", s)
+
+
+_idle = False
+
+
+def utc_now():
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
 def now():
-    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return utc_now().strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def redact(t):
-    t = t or ""
-    return t.replace(TOKEN, "***") if TOKEN else t
+def clock():
+    return (utc_now() + datetime.timedelta(hours=UTC_OFFSET)).strftime("%H:%M:%S")
 
 
-def git(*args, check=True):
-    cmd = ["git", "-C", REPO_DIR, "-c", f"http.extraheader={AUTH}", *args]
-    p = subprocess.run(cmd, capture_output=True, text=True, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
-    if check and p.returncode != 0:
-        raise RuntimeError(f"git {args[0]} failed: {redact(p.stderr).strip()}")
-    return p
+def say(msg="", stamp=True):
+    """print one line; first clears the in-place idle status line"""
+    global _idle
+    if _idle:
+        sys.stdout.write("\r\033[K")
+        _idle = False
+    print((DIM(f"[{clock()}] ") if stamp else "") + msg, flush=True)
 
 
-def remote_head():
-    p = git("ls-remote", "origin", f"refs/heads/{BRANCH}", check=False)
-    return p.stdout.split()[0] if p.returncode == 0 and p.stdout.strip() else None
+def idle_line(msg):
+    global _idle
+    if COLOR:
+        sys.stdout.write("\r\033[K" + msg)
+        sys.stdout.flush()
+        _idle = True
 
 
-def local_head():
-    p = git("rev-parse", "HEAD", check=False)
-    return p.stdout.strip() if p.returncode == 0 else None
+def fmt_secs(s):
+    s = int(s)
+    return f"{s // 3600}h {s % 3600 // 60:02d}m" if s >= 3600 else (f"{s // 60}m {s % 60:02d}s" if s >= 60 else f"{s}s")
 
 
-def pull():
-    """Bring in new commits. If history was rewritten (Claude ran gc) the mailbox is disposable: just reset to the remote."""
-    p = git("pull", "--rebase", "--autostash", "origin", BRANCH, check=False)
-    if p.returncode != 0:
-        git("rebase", "--abort", check=False)
-        git("fetch", "origin", BRANCH, check=False)
-        git("reset", "--hard", f"origin/{BRANCH}", check=False)
-        print(f"[{now()}] mailbox resynced (history was reset)")
+def fmt_mb(b):
+    return f"{b / 1048576:.1f} MB" if b >= 1048576 else f"{b / 1024:.0f} KB"
 
 
-def commit_and_push(message):
-    git("add", "-A")
-    if not git("status", "--porcelain").stdout.strip():
-        return True
-    git("commit", "-q", "-m", message)
-    p = None
-    for _ in range(5):
-        p = git("push", "origin", f"HEAD:{BRANCH}", check=False)
-        if p.returncode == 0:
-            return True
-        pull()
-        time.sleep(1.5)
-    print(f"[{now()}] push failed after retries: {redact(p.stderr).strip()[:300]}")
-    return False
+def bar(pct, width=12):
+    n = int(round(width * pct / 100))
+    return "█" * n + "░" * (width - n)
 
 
+# ---------------------------------------------------------------- hardware
 def smi(fields):
     try:
         out = subprocess.run(["nvidia-smi", f"--query-gpu={fields}", "--format=csv,noheader,nounits"],
@@ -111,33 +114,89 @@ def gpu_info():
     return ", ".join(v) if v else "no GPU detected"
 
 
-def worker_state(state, current=None, queue=0, done=0):
-    g = smi("utilization.gpu,memory.used,memory.total,temperature.gpu") or ["?", "?", "?", "?"]
-    try:
-        du = shutil.disk_usage("/content" if os.path.isdir("/content") else "/")
-        free_gb = round(du.free / 1e9, 1)
-    except Exception:  # noqa: BLE001
-        free_gb = None
-    os.makedirs(os.path.join(REPO_DIR, "status"), exist_ok=True)
-    with open(os.path.join(REPO_DIR, "status", "worker.json"), "w") as f:
-        json.dump({"state": state, "time": now(), "gpu": gpu_info(), "worker_version": VERSION,
-                   "gpu_util_pct": g[0], "vram_used_mb": g[1], "vram_total_mb": g[2], "temp_c": g[3],
-                   "disk_free_gb": free_gb, "current_job": current, "queue": queue, "jobs_done": done}, f, indent=2)
+def gpu_short():
+    v = smi("name,memory.total")
+    return f"{v[0]} · {round(int(v[1]) / 1024)} GB" if v and v[1].isdigit() else "no GPU detected"
 
 
-def pending_jobs():
-    jd = os.path.join(REPO_DIR, "jobs")
-    if not os.path.isdir(jd):
-        return []
-    return [f[:-3] for f in sorted(os.listdir(jd)) if f.endswith(".py")
-            and not os.path.exists(os.path.join(REPO_DIR, "results", f[:-3], "status.json"))]
+# ---------------------------------------------------------------- mailbox
+class Box:
+    def __init__(self, name, dir, branch, token, code_dir=None):
+        self.name, self.dir, self.branch, self.token = name, os.path.abspath(dir), branch, token or ""
+        self.code_dir = code_dir or HERE
+        self.auth = "AUTHORIZATION: basic " + base64.b64encode(f"x-access-token:{self.token or 'none'}".encode()).decode()
+        self.done, self.last_hb, self.stopped, self.error = 0, 0.0, False, None
 
+    def redact(self, t):
+        return (t or "").replace(self.token, "***") if self.token else (t or "")
 
-def job_meta(name):
-    try:
-        return json.load(open(os.path.join(REPO_DIR, "jobs", name + ".meta.json")))
-    except Exception:  # noqa: BLE001
-        return {}
+    def git(self, *args, check=True):
+        cmd = ["git", "-C", self.dir, "-c", f"http.extraheader={self.auth}", *args]
+        p = subprocess.run(cmd, capture_output=True, text=True, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+        if check and p.returncode != 0:
+            raise RuntimeError(f"git {args[0]} failed: {self.redact(p.stderr).strip()}")
+        return p
+
+    def remote_head(self):
+        p = self.git("ls-remote", "origin", f"refs/heads/{self.branch}", check=False)
+        return p.stdout.split()[0] if p.returncode == 0 and p.stdout.strip() else None
+
+    def local_head(self):
+        p = self.git("rev-parse", "HEAD", check=False)
+        return p.stdout.strip() if p.returncode == 0 else None
+
+    def pull(self):
+        p = self.git("pull", "--rebase", "--autostash", "origin", self.branch, check=False)
+        if p.returncode != 0:      # history was reset (gc): the mailbox is disposable, follow the remote
+            self.git("rebase", "--abort", check=False)
+            self.git("fetch", "origin", self.branch, check=False)
+            self.git("reset", "--hard", f"origin/{self.branch}", check=False)
+            say(DIM(f"{self.name}: mailbox resynced (history was reset)"))
+
+    def commit_and_push(self, message):
+        self.git("add", "-A")
+        if not self.git("status", "--porcelain").stdout.strip():
+            return True
+        self.git("commit", "-q", "-m", message)
+        p = None
+        for _ in range(5):
+            p = self.git("push", "origin", f"HEAD:{self.branch}", check=False)
+            if p.returncode == 0:
+                return True
+            self.pull()
+            time.sleep(1.5)
+        say(YELLOW(f"⚠ {self.name}: push failed after retries: {self.redact(p.stderr).strip()[:200]}"))
+        return False
+
+    def path(self, *p):
+        return os.path.join(self.dir, *p)
+
+    def state(self, state, current=None, done=None):
+        g = smi("utilization.gpu,memory.used,memory.total,temperature.gpu") or ["?", "?", "?", "?"]
+        try:
+            free_gb = round(shutil.disk_usage("/content" if os.path.isdir("/content") else "/").free / 1e9, 1)
+        except Exception:  # noqa: BLE001
+            free_gb = None
+        os.makedirs(self.path("status"), exist_ok=True)
+        with open(self.path("status", "worker.json"), "w") as f:
+            json.dump({"state": state, "time": now(), "gpu": gpu_info(), "worker_version": VERSION,
+                       "gpu_util_pct": g[0], "vram_used_mb": g[1], "vram_total_mb": g[2], "temp_c": g[3],
+                       "disk_free_gb": free_gb, "current_job": current, "queue": len(self.pending()),
+                       "jobs_done": self.done if done is None else done}, f, indent=2)
+        self.last_hb = time.time()
+
+    def pending(self):
+        jd = self.path("jobs")
+        if not os.path.isdir(jd):
+            return []
+        return [f[:-3] for f in sorted(os.listdir(jd)) if f.endswith(".py")
+                and not os.path.exists(self.path("results", f[:-3], "status.json"))]
+
+    def meta(self, name):
+        try:
+            return json.load(open(self.path("jobs", name + ".meta.json")))
+        except Exception:  # noqa: BLE001
+            return {}
 
 
 def write_json(path, obj):
@@ -163,35 +222,38 @@ def kill_tree(proc):
             pass
 
 
-def run_job(name, done_count):
-    meta = job_meta(name)
+# ---------------------------------------------------------------- running a job
+def run_job(box, name, others):
+    meta = box.meta(name)
     try:
         timeout = min(int(meta.get("timeout") or JOB_TIMEOUT), MAX_TIMEOUT)
     except (TypeError, ValueError):
         timeout = JOB_TIMEOUT
-    script = os.path.join(REPO_DIR, "jobs", name + ".py")
-    out_dir = os.path.join(REPO_DIR, "results", name)
+    script = box.path("jobs", name + ".py")
+    out_dir = box.path("results", name)
     files_dir = os.path.join(out_dir, "files")
     os.makedirs(files_dir, exist_ok=True)
     os.makedirs(LOG_DIR, exist_ok=True)
-    log_path = os.path.join(LOG_DIR, name + ".log")
+    log_path = os.path.join(LOG_DIR, f"{box.name}__{name}.log")
     started, t0 = now(), time.time()
     base = {"job": name, "project": meta.get("project"), "started": started, "timeout_s": timeout}
     write_json(os.path.join(out_dir, "status.json"), dict(base, state="running", exit_code=None, seconds=0))
     write_json(os.path.join(out_dir, "progress.json"), {"pct": 0, "msg": "started", "elapsed": 0, "updated": now()})
-    worker_state("online", current=name, queue=len(pending_jobs()), done=done_count)
-    commit_and_push(f"running: {name}")
+    box.state("online", current=name)
+    box.commit_and_push(f"running: {name}")
+    proj = f" · project {meta['project']}" if meta.get("project") else ""
+    say(CYAN(f"▶ {box.name}  {name}") + DIM(f"  started{proj} · limit {fmt_secs(timeout)}"))
 
-    CODE_DIR = os.environ.get("CODE_DIR", HERE)
-    env = dict(os.environ, JOB_OUT=files_dir, JOB_NAME=name, CODE_DIR=CODE_DIR, PYTHONUNBUFFERED="1",
+    env = dict(os.environ, JOB_OUT=files_dir, JOB_NAME=name, CODE_DIR=box.code_dir, PYTHONUNBUFFERED="1",
                PYTHONPATH=HERE + os.pathsep + os.environ.get("PYTHONPATH", ""))
     env.pop("GITHUB_TOKEN", None)
+    env.pop("MAILBOXES", None)
     logf = open(log_path, "wb")
-    proc = subprocess.Popen([sys.executable, script], cwd=REPO_DIR, env=env, stdout=logf, stderr=subprocess.STDOUT,
+    proc = subprocess.Popen([sys.executable, script], cwd=box.dir, env=env, stdout=logf, stderr=subprocess.STDOUT,
                             start_new_session=True)
     state, code, note = None, None, ""
-    pos, pct, msg, last_push, last_sig = 0, 0.0, "running", 0.0, None
-    cancel_file = os.path.join(REPO_DIR, "control", "cancel", name)
+    pos, pct, msg, last_push, last_sig, shown, pending_lines = 0, 0.0, "running", 0.0, None, None, []
+    cancel_file = box.path("control", "cancel", name)
     while True:
         rc = proc.poll()
         try:
@@ -202,7 +264,9 @@ def run_job(name, done_count):
             for line in chunk.decode("utf-8", errors="replace").splitlines():
                 m = PROG_RE.match(line.strip())
                 if m:
-                    pct, msg = min(100.0, float(m.group(1))), m.group(2)[:200]
+                    pct, msg = min(100.0, float(m.group(1))), m.group(2)[:120]
+                elif line.strip():
+                    pending_lines.append(line.rstrip()[:130])
         except OSError:
             pass
         el = time.time() - t0
@@ -227,11 +291,26 @@ def run_job(name, done_count):
                 open(os.path.join(out_dir, "live.txt"), "w").write("\n".join(txt)[-20000:])
                 write_json(os.path.join(out_dir, "progress.json"), {"pct": pct, "msg": msg, "elapsed": round(el), "updated": now()})
                 write_json(os.path.join(out_dir, "status.json"), dict(base, state="running", exit_code=None, seconds=round(el, 1)))
-                worker_state("online", current=name, queue=len(pending_jobs()), done=done_count)
-                commit_and_push(f"live: {name} {pct:.0f}%")
+                box.state("online", current=name)
+                box.commit_and_push(f"live: {name} {pct:.0f}%")
                 last_sig = sig
+                if (pct, msg) != shown:
+                    say(f"  {CYAN(bar(pct))} {pct:>3.0f}%  {msg}" + DIM(f"  · {fmt_secs(el)}"))
+                    shown = (pct, msg)
+                for ln in pending_lines[-SHOW_LINES:]:
+                    say(DIM("  │ " + ln), stamp=False)
+                if len(pending_lines) > SHOW_LINES:
+                    say(DIM(f"  │ … {len(pending_lines) - SHOW_LINES} more lines (full log comes back with the result)"), stamp=False)
+                pending_lines = []
             last_push = time.time()
-            pull()  # also brings in cancel requests and newly queued jobs
+            box.pull()          # also brings in cancel requests and new jobs
+            for ob in others:   # keep the other repos' Claude informed: worker alive, busy
+                if not ob.stopped and time.time() - ob.last_hb > HEARTBEAT_SECONDS:
+                    try:
+                        ob.state("online", current="(busy with a job of another repo)")
+                        ob.commit_and_push("heartbeat (busy)")
+                    except Exception:  # noqa: BLE001
+                        pass
         time.sleep(0.5)
     logf.close()
     if state is None:
@@ -242,66 +321,137 @@ def run_job(name, done_count):
         log = ""
     log = log + (("\n" + note) if note else "")
 
-    left_on_colab = []
+    left_on_colab, returned = [], []
     for root, _d, fs in os.walk(files_dir):
         for fn in fs:
             p = os.path.join(root, fn)
             if os.path.getsize(p) > BIG_FILE_BYTES:
-                dd = os.path.join(BIG_DIR, name)
+                dd = os.path.join(BIG_DIR, f"{box.name}__{name}")
                 os.makedirs(dd, exist_ok=True)
                 dest = os.path.join(dd, fn)
                 shutil.move(p, dest)
                 left_on_colab.append(dest)
+            else:
+                returned.append((fn, os.path.getsize(p)))
     with open(os.path.join(out_dir, "output.txt"), "w") as f:
         f.write(log[-MAX_LOG_BYTES:])
     try:
         os.remove(os.path.join(out_dir, "live.txt"))
     except OSError:
         pass
+    secs = time.time() - t0
     write_json(os.path.join(out_dir, "progress.json"), {"pct": 100 if state == "ok" else pct, "msg": state,
-                                                         "elapsed": round(time.time() - t0), "updated": now()})
+                                                         "elapsed": round(secs), "updated": now()})
     write_json(os.path.join(out_dir, "status.json"), dict(base, state=state, exit_code=code, finished=now(),
-               seconds=round(time.time() - t0, 1), gpu=gpu_info(), large_files_left_on_colab=left_on_colab))
-    print(f"[{now()}] {name}: {state} in {round(time.time() - t0, 1)}s")
+               seconds=round(secs, 1), gpu=gpu_info(), large_files_left_on_colab=left_on_colab))
+    if state == "ok":
+        say(GREEN(f"✔ {box.name}  {name}") + f"  finished OK in {fmt_secs(secs)}")
+    elif state == "error":
+        say(RED(f"✘ {box.name}  {name}") + f"  FAILED (exit {code}) after {fmt_secs(secs)}")
+        for ln in log.strip().splitlines()[-12:]:
+            say(RED("  │ " + ln[:150]), stamp=False)
+    else:
+        say(YELLOW(f"■ {box.name}  {name}") + f"  {state.upper()} after {fmt_secs(secs)}")
+    if returned:
+        names = ", ".join(f"{n} ({fmt_mb(s)})" for n, s in returned[:4]) + (f" +{len(returned) - 4} more" if len(returned) > 4 else "")
+        say(DIM(f"  sent back: {names}"), stamp=False)
+    for p in left_on_colab:
+        say(YELLOW(f"  kept on Colab (too big for git): {p} ({fmt_mb(os.path.getsize(p))})"), stamp=False)
     return state
 
 
+# ---------------------------------------------------------------- setup + main loop
+def load_boxes():
+    raw = os.environ.get("MAILBOXES")
+    if raw:
+        return [Box(m["name"], m["dir"], m.get("branch", "gpu-mailbox"), m.get("token", ""), m.get("code_dir")) for m in json.loads(raw)]
+    d = os.environ.get("MAILBOX_DIR", "/content/gpu-mailbox")
+    return [Box(os.environ.get("MAILBOX_NAME", os.path.basename(d.rstrip("/")) or "mailbox"), d,
+                os.environ.get("MAILBOX_BRANCH", "gpu-mailbox"), os.environ.get("GITHUB_TOKEN", ""), os.environ.get("CODE_DIR"))]
+
+
+def setup_box(b):
+    if not b.token and not os.environ.get("ALLOW_NO_TOKEN"):
+        raise RuntimeError("no token (Colab secret missing or notebook access off)")
+    if not os.path.isdir(b.path(".git")):
+        raise RuntimeError(f"{b.dir} is not a git clone of the mailbox branch. If this comes from an OLD notebook cell, replace "
+                           "the cell with the new one (colab_cell.py, see docs/COLAB_SETUP.md).")
+    b.git("config", "user.name", "colab-worker")
+    b.git("config", "user.email", "colab-worker@users.noreply.github.com")
+    b.pull()
+    stop = b.path("control", "STOP")
+    if os.path.exists(stop):
+        os.remove(stop)
+    b.state("online")
+    b.commit_and_push("worker online")
+
+
+def banner(boxes):
+    line = "─" * 54
+    say(BOLD(line), stamp=False)
+    say(BOLD(f" GPU WORKER v{VERSION}") + f"  ·  {gpu_short()}", stamp=False)
+    say(BOLD(line), stamp=False)
+    say(f" Serving {len(boxes)} independent repo{'s' if len(boxes) != 1 else ''} (one job at a time):", stamp=False)
+    for b in boxes:
+        if b.error:
+            say(RED(f"   ✘ {b.name:<14} not served: {b.error[:140]}"), stamp=False)
+        else:
+            n = len(b.pending())
+            say(GREEN(f"   ● {b.name:<14}") + f" branch {b.branch}" + DIM(f"  ·  {n} job{'s' if n != 1 else ''} waiting"), stamp=False)
+    say(DIM(" Claude sees this worker as ONLINE. Stop the cell (■) to end it."), stamp=False)
+    say(DIM(f" Times are shown as local time (UTC{UTC_OFFSET:+g})." if UTC_OFFSET else " Times are UTC."), stamp=False)
+    say(BOLD(line), stamp=False)
+
+
 def main():
-    if not os.path.isdir(os.path.join(REPO_DIR, ".git")):
-        sys.exit(f"MAILBOX_DIR {REPO_DIR} is not a git clone of the mailbox branch. If you see this from an OLD notebook cell, replace the cell with the new one (colab_cell.py, see docs/COLAB_SETUP.md).")
-    git("config", "user.name", "colab-worker")
-    git("config", "user.email", "colab-worker@users.noreply.github.com")
-    pull()
-    stop_file = os.path.join(REPO_DIR, "control", "STOP")
-    if os.path.exists(stop_file):
-        os.remove(stop_file)
-    worker_state("online")
-    commit_and_push("worker online")
-    print(f"[{now()}] worker v{VERSION} online. GPU: {gpu_info()}")
-    print(f"Mailbox: branch {BRANCH}. Checks every {POLL_BUSY:g}-{POLL_IDLE:g}s. Stop the cell, or create control/STOP, to end it.")
-    done, last_hb, busy_until = 0, time.time(), 0.0
+    boxes = load_boxes()
+    for b in boxes:
+        try:
+            setup_box(b)
+        except Exception as e:  # noqa: BLE001
+            b.error = b.redact(str(e))
+    live = [b for b in boxes if not b.error]
+    banner(boxes)
+    if not live:
+        sys.exit("No mailbox could be served (see the red lines above).")
+    started, last_served, busy_until = time.time(), -1, 0.0
     while True:
         try:
-            rh = remote_head()
-            if rh and rh != local_head():
-                pull()
-            if os.path.exists(stop_file):
-                worker_state("stopped")
-                commit_and_push("worker stopped")
-                print(f"[{now()}] stop requested, exiting")
+            for b in live:
+                if b.stopped:
+                    continue
+                rh = b.remote_head()
+                if rh and rh != b.local_head():
+                    b.pull()
+                if os.path.exists(b.path("control", "STOP")):
+                    b.state("stopped")
+                    b.commit_and_push("worker stopped")
+                    b.stopped = True
+                    say(YELLOW(f"■ {b.name}: stop requested, no longer served"))
+            active = [b for b in live if not b.stopped]
+            if not active:
+                say("All repos stopped. Worker exits.")
                 return
-            for name in pending_jobs():
-                print(f"[{now()}] running {name}")
-                run_job(name, done)
-                done += 1
-                commit_and_push(f"results: {name}")
-                busy_until = time.time() + 30
-            if time.time() - last_hb > HEARTBEAT_SECONDS:
-                worker_state("online", queue=len(pending_jobs()), done=done)
-                commit_and_push("heartbeat")
-                last_hb = time.time()
+            ran = False
+            for i in range(len(active)):
+                b = active[(last_served + 1 + i) % len(active)]
+                jobs = b.pending()
+                if jobs:
+                    last_served = active.index(b)
+                    run_job(b, jobs[0], [o for o in active if o is not b])
+                    b.done += 1
+                    b.commit_and_push(f"results: {jobs[0]}")
+                    busy_until, ran = time.time() + 30, True
+                    break
+            for b in active:
+                if time.time() - b.last_hb > HEARTBEAT_SECONDS:
+                    b.state("online")
+                    b.commit_and_push("heartbeat")
+            if not ran:
+                done = sum(b.done for b in boxes)
+                idle_line(GREEN("● ") + f"waiting for jobs · up {fmt_secs(time.time() - started)} · {done} done · {clock()}")
         except Exception as e:  # noqa: BLE001
-            print(f"[{now()}] loop error: {redact(str(e))}")
+            say(RED(f"loop error: {e}")[:300])
             traceback.print_exc()
         time.sleep(POLL_BUSY if time.time() < busy_until else POLL_IDLE)
 
@@ -310,9 +460,11 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
+        say(YELLOW("worker stopped (cell interrupted)"))
         try:
-            worker_state("stopped")
-            commit_and_push("worker stopped")
+            for b in load_boxes():
+                if os.path.isdir(b.path(".git")):
+                    b.state("stopped")
+                    b.commit_and_push("worker stopped")
         except Exception:  # noqa: BLE001
             pass
-        print("worker stopped")
