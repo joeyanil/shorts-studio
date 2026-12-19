@@ -6,3 +6,5 @@
 canvas ok
 [  59.4s] chunk 0-252 55.2s (28 motion-blurred) -> /content/skyfall/chunks/c000.mp4
 PROGRESS 11% chunk 1/8
+[  67.4s] chunk 252-504 62.6s (45 motion-blurred) -> /content/skyfall/chunks/c001.mp4
+PROGRESS 22% chunk 2/8
