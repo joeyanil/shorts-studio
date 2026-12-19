@@ -1,0 +1,6 @@
+/content/gpu-mailbox-shorts-studio/jobs/001_skydive_vs_freefall_final.py:9: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(base64.b64decode(PAYLOAD)), mode='r:gz').extractall(WORK); log('payload extracted', len(os.listdir(WORK)), 'top-level items')
+[   0.0s] payload extracted 2 top-level items
+[   0.1s] node v22.23.5
+[   3.3s] npm install done
+canvas ok
