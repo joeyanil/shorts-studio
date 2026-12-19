@@ -3,7 +3,10 @@
   "project": "2026-12-18-skydive-vs-freefall",
   "started": "2026-12-19T16:07:12Z",
   "timeout_s": 2400,
-  "state": "running",
-  "exit_code": null,
-  "seconds": 208.3
+  "state": "ok",
+  "exit_code": 0,
+  "finished": "2026-12-19T16:11:03Z",
+  "seconds": 230.3,
+  "gpu": "no GPU detected",
+  "large_files_left_on_colab": []
 }
