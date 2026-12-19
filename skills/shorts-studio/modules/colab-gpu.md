@@ -32,6 +32,6 @@ Mailbox = branch `gpu-mailbox` of shorts-studio; worker + bridge in `engines/col
 
 
 ## Three phases + self-contained bridge (2026-12-17)
-Queue GPU checks while working in the chat (`scripts/gpu/gpu_queue.py`), ask Joey ONCE for the Colab cell, run all tests in one session (`gpu_session.py`), render only when all are PROVEN. Worker/bridge/docs are vendored in `engines/colab-bridge/`; ready tests in `library/gpu-tests/`; candidates in `docs/GPU-CANDIDATES.md`. See docs/GPU.md section 0.
+No mandatory test session (Joey 2026-12-19): finish in the chat, ask Joey ONCE for the Colab cell (GPU or CPU-only runtime), send the real job with `gpu_run.py`, fix and resend on failure. The queue tools are optional for risky new model ideas. Worker/bridge/docs are vendored in `engines/colab-bridge/`; ready tests in `library/gpu-tests/`; candidates in `docs/GPU-CANDIDATES.md`. See docs/GPU.md section 0.
 
 **Runtime choice (2026-12-19):** Colab is also used for RAM-heavy work without a GPU (the chat sandbox has only ~2 CPUs and 4-8 GB RAM). Claude asks Joey for "the GPU runtime" or "the CPU-only runtime, no GPU needed"; `bridge.py submit/run --gpu|--cpu`, `status --need gpu|cpu` (exit 4 = CPU-only but GPU needed), worker.json reports runtime and RAM. GPU jobs wait on a CPU runtime. Details: docs/GPU.md section 0b. Switching: Runtime > Change runtime type, then run the cell again.

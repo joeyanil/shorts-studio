@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """gpu_session.py PROJECT [--tests-only] [--dry]
-THE ONE-SESSION FLOW (Joey, 2026-12-17). Run it only when the sandbox part is 100% finished and Joey has started the Colab cell.
+ONE-SESSION FLOW (Joey 2026-12-17; since 2026-12-19 the test step is OPTIONAL: with an empty queue this goes straight to production). Run it only when the sandbox part is 100% finished and Joey has started the Colab cell.
   1  run every queued GPU test in ONE job (gpu_queue.py bundle -> Colab -> record)
   2  any failure: stop here (exit 4). Fix it in the sandbox, re-run this script; Colab can stay on, no new cell needed
   3  all clean: continue straight into production (gpu_run.py: gate, render on Colab, fetch, verify)

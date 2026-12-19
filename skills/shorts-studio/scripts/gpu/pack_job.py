@@ -17,7 +17,8 @@ if not d.get('ok'): sys.exit('GATE: preflight did not pass')
 if d.get('fingerprint') != fingerprint(proj, r): sys.exit('GATE: files changed since preflight; run it again')
 if not d.get('looked'): sys.exit('GATE: view notes/preflight/contact.jpg, then run preflight_gpu.py --confirm-looked "..."')
 qf = os.path.join(proj, 'notes', 'gpu_tests', 'queue.json')
-if os.path.exists(qf) and json.load(open(qf)):
+# Joey 2026-12-19: no mandatory Colab test phase. The queue gate only applies if GPU_REQUIRE_TESTS=1 is set (optional, for risky new model ideas).
+if os.environ.get('GPU_REQUIRE_TESTS') == '1' and os.path.exists(qf) and json.load(open(qf)):
     import subprocess
     x = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gpu_queue.py'), 'status', proj], capture_output=True, text=True)
     if x.returncode: sys.exit('GATE: queued GPU tests are not all proven yet (' + x.stdout.strip() + '). Run scripts/gpu/gpu_session.py: tests first, then production.')

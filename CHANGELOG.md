@@ -2,6 +2,10 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-19: no mandatory Colab test phase
+- Joey: what works in the sandbox works on Colab, GPU things work on Colab. Rule is now TWO phases: finish in chat (incl. sandbox gate), then ask once for Colab and send the real job; fix and resend on failure in the same session.
+- `pack_job.py` only blocks on unproven queued tests if `GPU_REQUIRE_TESTS=1`. Queue tools and library/gpu-tests stay as an optional helper for risky new model ideas.
+
 ## 2026-12-19: three more repos
 - NEW vendor/animate (cth9191/animate, MIT): 7 drawn styles, story grammar, tools; build + still tested here. module animate.md, Colab test t31.
 - NEW vendor/openmotion (nexu-io/openmotion, Apache-2.0): knowledge only (9 skills, 289 Motion.md templates, design systems, motion-package tools). The app is cloud/container based and does not fit a Colab terminal; optional test t30. module openmotion.md.
