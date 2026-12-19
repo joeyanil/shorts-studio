@@ -4,3 +4,5 @@
 [   0.1s] node v22.23.5
 [   3.3s] npm install done
 canvas ok
+[  59.4s] chunk 0-252 55.2s (28 motion-blurred) -> /content/skyfall/chunks/c000.mp4
+PROGRESS 11% chunk 1/8
