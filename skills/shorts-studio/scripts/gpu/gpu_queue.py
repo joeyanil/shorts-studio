@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gpu_queue.py: collect every question that needs the GPU, then ask Joey for Colab ONCE.
 
-  add     PROJECT NAME --why "what this proves" (--file test.py | --lib t10_whisper) [--timeout 600] [--asset path ...]
+  add     PROJECT NAME --why "what this proves" (--file test.py | --lib t10_whisper) [--timeout 600] [--cpu] [--asset path ...]   (--cpu = this test needs only RAM/CPU; default = needs the GPU)
   list    PROJECT                      the queue and which tests are already proven
   bundle  PROJECT                      writes PROJECT/visuals/gpu_testbundle.py (one Colab job that runs all pending tests)
   record  PROJECT JOB_ID               reads results/<job>/files/report.json from the mailbox clone, updates status
@@ -32,11 +32,14 @@ if cmd == 'add':
     for i, x in enumerate(a):
         if x == '--asset':
             os.makedirs(nd + '/assets', exist_ok=True); shutil.copy(a[i + 1], nd + '/assets/'); assets.append(os.path.basename(a[i + 1]))
-    Q = [e for e in Q if e['name'] != name] + [{'name': name, 'why': why, 'file': name + '.py', 'timeout': tmo, 'assets': assets}]
+    Q = [e for e in Q if e['name'] != name] + [{'name': name, 'why': why, 'file': name + '.py', 'timeout': tmo, 'assets': assets, 'runtime': 'cpu' if '--cpu' in a else 'gpu'}]
     json.dump(Q, open(qf, 'w'), indent=1); print('queued', name)
 elif cmd == 'list':
-    for e in Q: print(('PROVEN ' if proven(e) else 'PENDING'), e['name'], '-', e['why'])
+    for e in Q: print(('PROVEN ' if proven(e) else 'PENDING'), '[' + e.get('runtime', 'gpu') + ']', e['name'], '-', e['why'])
     print(f'{sum(not proven(e) for e in Q)} pending, {sum(proven(e) for e in Q)} proven')
+elif cmd == 'runtime':
+    # which Colab runtime the pending tests need: prints gpu if any pending test needs the T4, else cpu
+    pend = [e for e in Q if not proven(e)]; print('gpu' if any(e.get('runtime', 'gpu') == 'gpu' for e in pend) else 'cpu')
 elif cmd == 'bundle':
     pend = [e for e in Q if not proven(e)]
     if not pend: sys.exit('nothing pending: all queued tests are proven')

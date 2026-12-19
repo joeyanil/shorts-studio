@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GPU worker v2.1 (runs inside Google Colab; standard library only).
+"""GPU worker v2.1 (runs inside Google Colab, on a GPU runtime OR a CPU-only runtime; standard library only).
 
 One worker serves one OR MORE independent mailboxes (e.g. the `shorts-studio` repo and the `Colab-GPU` repo at the
 same time). A mailbox is the `gpu-mailbox` branch of a repo, cloned in its own folder, with its own token. Repos never
@@ -9,7 +9,8 @@ repos are served in turn, and their repos see "online, busy with another job".
 Config: env MAILBOXES = JSON list of {"name","dir","branch","token","code_dir"}  (the Colab cell builds it),
 or the single-mailbox env MAILBOX_DIR / MAILBOX_BRANCH / GITHUB_TOKEN / CODE_DIR / MAILBOX_NAME.
 
-Job protocol (jobs/NNN_name.py, optional jobs/NNN_name.meta.json {"project","timeout"}):
+Job protocol (jobs/NNN_name.py, optional jobs/NNN_name.meta.json {"project","timeout","needs_gpu"}):
+  needs_gpu true  -> waits while the runtime has no GPU;  false/absent -> runs on either runtime (CPU-only gives ~12 GB RAM too).
   results/<job>/status.json    state: running | ok | error | timeout | cancelled | worker_error
   results/<job>/progress.json  {"pct","msg","elapsed","updated"}   live while running
   results/<job>/live.txt       last ~120 log lines                 live while running
@@ -119,13 +120,35 @@ def gpu_short():
     return f"{v[0]} · {round(int(v[1]) / 1024)} GB" if v and v[1].isdigit() else "no GPU detected"
 
 
+def has_gpu():
+    return os.environ.get("FORCE_NO_GPU") != "1" and smi("name") is not None
+
+
+def ram_gb():
+    """(total, available) in GB from /proc/meminfo"""
+    try:
+        m = {l.split(":")[0]: int(l.split()[1]) for l in open("/proc/meminfo")}
+        return round(m["MemTotal"] / 1048576, 1), round(m.get("MemAvailable", m["MemFree"]) / 1048576, 1)
+    except Exception:  # noqa: BLE001
+        return None, None
+
+
+def machine_short():
+    tot, _free = ram_gb()
+    base = gpu_short() if has_gpu() else "CPU runtime (no GPU)"
+    return f"{base} · {tot} GB RAM · {os.cpu_count()} CPUs"
+
+
+HAS_GPU = has_gpu()
+
+
 # ---------------------------------------------------------------- mailbox
 class Box:
     def __init__(self, name, dir, branch, token, code_dir=None):
         self.name, self.dir, self.branch, self.token = name, os.path.abspath(dir), branch, token or ""
         self.code_dir = code_dir or HERE
         self.auth = "AUTHORIZATION: basic " + base64.b64encode(f"x-access-token:{self.token or 'none'}".encode()).decode()
-        self.done, self.last_hb, self.stopped, self.error = 0, 0.0, False, None
+        self.done, self.last_hb, self.stopped, self.error, self.blocked = 0, 0.0, False, None, []
 
     def redact(self, t):
         return (t or "").replace(self.token, "***") if self.token else (t or "")
@@ -179,7 +202,10 @@ class Box:
             free_gb = None
         os.makedirs(self.path("status"), exist_ok=True)
         with open(self.path("status", "worker.json"), "w") as f:
+            tot, free_ram = ram_gb()
             json.dump({"state": state, "time": now(), "gpu": gpu_info(), "worker_version": VERSION,
+                       "runtime": "gpu" if HAS_GPU else "cpu", "ram_total_gb": tot, "ram_free_gb": free_ram, "cpus": os.cpu_count(),
+                       "waiting_for_gpu": list(self.blocked),
                        "gpu_util_pct": g[0], "vram_used_mb": g[1], "vram_total_mb": g[2], "temp_c": g[3],
                        "disk_free_gb": free_gb, "current_job": current, "queue": len(self.pending()),
                        "jobs_done": self.done if done is None else done}, f, indent=2)
@@ -191,6 +217,16 @@ class Box:
             return []
         return [f[:-3] for f in sorted(os.listdir(jd)) if f.endswith(".py")
                 and not os.path.exists(self.path("results", f[:-3], "status.json"))]
+
+    def runnable(self):
+        """pending jobs this runtime can run now; jobs that need a GPU wait while the runtime has none"""
+        out, self.blocked = [], []
+        for j in self.pending():
+            if self.meta(j).get("needs_gpu") is True and not HAS_GPU:
+                self.blocked.append(j)
+            else:
+                out.append(j)
+        return out
 
     def meta(self, name):
         try:
@@ -389,7 +425,10 @@ def setup_box(b):
 def banner(boxes):
     line = "─" * 54
     say(BOLD(line), stamp=False)
-    say(BOLD(f" GPU WORKER v{VERSION}") + f"  ·  {gpu_short()}", stamp=False)
+    say(BOLD(f" GPU WORKER v{VERSION}") + f"  ·  {machine_short()}", stamp=False)
+    if not HAS_GPU:
+        say(YELLOW(" CPU-only runtime: fine for rendering/encoding/RAM-heavy work. Jobs that need a GPU will WAIT;"), stamp=False)
+        say(YELLOW(" to run them: Runtime > Change runtime type > T4 GPU, then run this cell again."), stamp=False)
     say(BOLD(line), stamp=False)
     say(f" Serving {len(boxes)} independent repo{'s' if len(boxes) != 1 else ''} (one job at a time):", stamp=False)
     for b in boxes:
@@ -414,7 +453,7 @@ def main():
     banner(boxes)
     if not live:
         sys.exit("No mailbox could be served (see the red lines above).")
-    started, last_served, busy_until = time.time(), -1, 0.0
+    started, last_served, busy_until, warned = time.time(), -1, 0.0, set()
     while True:
         try:
             for b in live:
@@ -435,7 +474,11 @@ def main():
             ran = False
             for i in range(len(active)):
                 b = active[(last_served + 1 + i) % len(active)]
-                jobs = b.pending()
+                jobs = b.runnable()
+                for j in b.blocked:
+                    if (b.name, j) not in warned:
+                        warned.add((b.name, j))
+                        say(YELLOW(f"⏸ {b.name}  {j}  needs a GPU, this runtime has none: waiting (Claude will ask you to restart with the GPU runtime)"))
                 if jobs:
                     last_served = active.index(b)
                     run_job(b, jobs[0], [o for o in active if o is not b])
@@ -449,7 +492,8 @@ def main():
                     b.commit_and_push("heartbeat")
             if not ran:
                 done = sum(b.done for b in boxes)
-                idle_line(GREEN("● ") + f"waiting for jobs · up {fmt_secs(time.time() - started)} · {done} done · {clock()}")
+                nb = sum(len(b.blocked) for b in active)
+                idle_line((YELLOW(f"⏸ {nb} job(s) need a GPU runtime · ") if nb else GREEN("● ")) + f"waiting for jobs · up {fmt_secs(time.time() - started)} · {done} done · {clock()}")
         except Exception as e:  # noqa: BLE001
             say(RED(f"loop error: {e}")[:300])
             traceback.print_exc()

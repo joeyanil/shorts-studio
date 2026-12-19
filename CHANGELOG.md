@@ -2,6 +2,11 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-19: Colab is the RAM as well as the GPU
+- Worker reports runtime (GPU or CPU-only), RAM and CPUs; jobs with `needs_gpu` wait on a CPU runtime, other jobs run.
+- `bridge.py`: `--gpu/--cpu` on submit/run, `status --need gpu|cpu` (exit 4 = alive but CPU-only). Scripts ask Joey for the right runtime in one sentence. Recipes get `runtime`, queued tests get `--cpu`.
+- `probe.sh resources` shows the sandbox limits. Docs: GPU.md section 0b.
+
 ## 2026-12-17 (lessons)
 - New `docs/LESSONS.md` (rendering and video lessons from the Tibeb sessions), linked from CLAUDE.md.
 

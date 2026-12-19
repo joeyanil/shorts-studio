@@ -15,11 +15,13 @@ r = load_recipe(rec); job = os.path.join(proj, 'visuals', 'colab_job.py')
 x = subprocess.run([sys.executable, os.path.join(HERE, 'pack_job.py'), proj, '--recipe', rec, '--out', job])
 if x.returncode: sys.exit(x.returncode)
 BR = os.environ.get('COLAB_BRIDGE_DIR', '/tmp/gpu-mailbox')
-x = subprocess.run(['sh', os.path.join(HERE, 'gpu_connect.sh')])
-if x.returncode == 3: sys.exit('Colab worker not confirmed. Ask Joey: "Please run the Colab notebook now" (engines/colab-bridge/docs/COLAB_SETUP.md), then run this again. Nothing was lost.')
+# runtime: recipe field "runtime" = "cpu" (RAM/CPU render, x264, no GPU needed) | "gpu" (needs the T4: NVENC, GPU WebGL, AI models) | "either" (default: use whatever runs, GPU preferred)
+rt = r.get('runtime', 'either'); need = {'gpu': 'gpu', 'cpu': 'cpu'}.get(rt)
+x = subprocess.run(['sh', os.path.join(HERE, 'gpu_connect.sh')] + (['--need', need] if need else []))
+if x.returncode in (3, 4): sys.exit(ask_joey(x.returncode, need) + ' Nothing was lost; run this again afterwards.')
 if x.returncode: sys.exit(x.returncode)
 for attempt in range(1, maxre + 2):
-    rc, out = run_bridge(['run', job, '--name', r['name'], '--project', os.path.basename(proj), '--timeout', str(tmo)], BR)
+    rc, out = run_bridge(['run', job, '--name', r['name'], '--project', os.path.basename(proj), '--timeout', str(tmo)] + (['--gpu'] if rt == 'gpu' else ['--cpu']), BR)
     class p: returncode = rc
     m = re.search(r'== (\d{3}_[A-Za-z0-9_]+): state=(\w+)', out); jobid = m.group(1) if m else None
     if p.returncode == 2: sys.exit('timed out waiting; the job may still be running. Check: python3 engines/colab-bridge/bridge.py status, then watch/gpu_fetch.py <jobid>')

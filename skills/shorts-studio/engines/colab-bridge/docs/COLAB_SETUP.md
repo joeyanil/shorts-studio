@@ -17,3 +17,5 @@ Each repo has its own mailbox branch, jobs, results, status, token and code fold
 
 ---
 (Old setup, for reference only: the cell that cloned the repo once and ran `%run worker.py`.)
+
+**Runtime choice (2026-12-19):** Colab is also used for RAM-heavy work without a GPU (the chat sandbox has only ~2 CPUs and 4-8 GB RAM). Claude asks Joey for "the GPU runtime" or "the CPU-only runtime, no GPU needed"; `bridge.py submit/run --gpu|--cpu`, `status --need gpu|cpu` (exit 4 = CPU-only but GPU needed), worker.json reports runtime and RAM. GPU jobs wait on a CPU runtime. Details: docs/GPU.md section 0b. Switching: Runtime > Change runtime type, then run the cell again.

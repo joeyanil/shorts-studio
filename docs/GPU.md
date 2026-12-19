@@ -13,6 +13,23 @@ Never: use the GPU for production before the tests pass; ask Joey to start the c
 
 **How the GPU is reached: shorts-studio is its own mailbox (one repo).** The Colab notebook runs `engines/colab-bridge/worker.py`, which it fetches fresh from `main` every session, and watches the `gpu-mailbox` branch of THIS repo (orphan branch: only jobs, results, status, control; disposable). Claude talks to it with `python3 engines/colab-bridge/bridge.py` (`status`, `run`, `watch`, `fetch`, `cancel`, `gc`); the scripts in `scripts/gpu/` call it for you. When a GPU step is ready Claude says: "Please run the Colab notebook now." Joey does nothing else. **Live:** the worker checks the remote every 2-5 s, marks a job `running` at once, and pushes progress + the last log lines every ~8 s (`PROGRESS 42% text` lines or `gpu_progress.progress()`), so `bridge.py watch` shows real-time progress and only new log lines. Per-job timeout up to 3 h (`--timeout`), `cancel`, heartbeat with GPU load/VRAM/disk. Details: `engines/colab-bridge/README.md`. Joey's old experiment repo Colab-GPU is not used any more (he keeps it untouched; useful content was copied here). The whole loop (branch creation, worker started through the real Colab cell, live progress, error, timeout, cancel, gc, and the test-queue session) was run against a local stand-in git server only; the first run on the real Colab is pending, and Joey must paste the new cell once (`engines/colab-bridge/docs/COLAB_SETUP.md`; the SAME cell serves shorts-studio and his Colab-GPU repo, independently) with a token that can write to the repos.
 
+## 0b. COLAB IS ALSO THE RAM, NOT ONLY THE GPU (Joey, 2026-12-19)
+
+The chat sandbox is small: about 2 CPUs and 4-8 GB RAM, it changes from session to session (`sh scripts/probe.sh resources` shows it). A Colab runtime gives about 12.7 GB RAM and 2 CPUs. So **heavy generation goes to Colab even when no GPU is needed**: it is simply a bigger computer.
+
+**Heavy = goes to Colab:** rendering or encoding video (all frames, motion blur, supersampling), Remotion, Blender, Whisper, Demucs, any AI model, big music or voice generation, anything that needs more than about 2 GB RAM or runs longer than about 2 minutes in the sandbox.
+**Light = stays in the sandbox:** ideas, scripts, code, tiny stills, sound checks, reading results, saving to GitHub.
+
+**Claude chooses the runtime and tells Joey in one sentence:**
+
+| The job needs | Joey starts Colab with | Claude says |
+|---|---|---|
+| T4 only: AI models, NVENC encoding, GPU WebGL, Blender GPU | GPU runtime (T4) | "Please start the Colab notebook with the GPU runtime." |
+| only RAM/CPU: html or three3d renders (x264 fallback), ffmpeg, Remotion, audio mixing | CPU-only runtime (no GPU, does not spend GPU quota) | "Please start the Colab notebook with the CPU-only runtime, no GPU needed." |
+| both kinds in one session | GPU runtime (it runs CPU jobs too) | GPU wording |
+
+How it is wired: the worker reports its runtime (`status/worker.json`: runtime, RAM, CPUs). A job marked GPU (`bridge.py submit/run --gpu`, recipe `"runtime": "gpu"`, queued test default) WAITS while the runtime has no GPU, the other jobs keep running. A job marked `--cpu` (recipe `"runtime": "cpu"`, `gpu_queue.py add ... --cpu`) runs on either runtime. Check with `sh scripts/gpu/gpu_connect.sh --need gpu|cpu`: exit 0 ok, 3 not running (ask Joey to run the notebook), 4 running but CPU-only while a GPU is needed (ask Joey to restart with the GPU runtime). To switch: Runtime > Change runtime type > T4 GPU or CPU, then run the cell again (the machine restarts, files on it are lost, the mailbox keeps everything). Recipe `runtime` default is `either`: use whatever is running, GPU preferred. CPU-only RAM on the free plan is expected to be about the same as the GPU runtime but has NOT been measured yet: the first CPU session records it (the worker prints and stores it).
+
 ## 1. Who does what
 
 | Sandbox (light, seconds) | Colab T4 (heavy) |
@@ -23,7 +40,7 @@ Never: use the GPU for production before the tests pass; ask Joey to start the c
 | sound: voice, music, mix, loudness check (CPU is fine) | GPU-only audio models once verified (singing, Whisper captions, song generation) |
 | gates, checks, reading results, saving to GitHub | long jobs split into resumable chunks |
 
-**Never render a full-length or full-quality video in the sandbox.** Stills and 1-second tests are fine.
+**Never render a full-length or full-quality video in the sandbox.** Stills and 1-second tests are fine. The sandbox RAM is small (see section 0b), so anything memory-heavy goes to Colab too, with or without a GPU.
 
 ## 2. The pipeline (five commands, the gate is built in)
 
@@ -40,7 +57,7 @@ projects/<p>/visuals/video.html (kind html)  or  <film>.js (kind three3d)
 If something fails: read the traceback in the output, fix in the sandbox, run preflight again (the gate re-opens on any change), submit again as a new job. Never delete results to re-run.
 
 ## 3. Recipe (kinds and fields)
-`library/gpu-recipes/html.recipe.json` and `three3d.recipe.json`. Fields: `name`, `kind` (`html` or `three3d`), `w`,`h` (even numbers), `fps`, `duration` (must equal the film/page length), `audio` (final mix .m4a/.wav, -14 LUFS), optional `captions` (an .ass file made by `scripts/captions.py`, burned in at the end; or draw captions inside the page/film), `quality`, optional `sub`, `ss`, `shutter`, `bitrate`, `workers`, `files` (extra files, paths relative to `visuals/`; for three3d they land inside `engine/`, e.g. `film/words.json`), `fast` (three3d draft), `budget_seconds`.
+`library/gpu-recipes/html.recipe.json` and `three3d.recipe.json`. Fields: `name`, `kind` (`html` or `three3d`), `w`,`h` (even numbers), `fps`, `duration` (must equal the film/page length), `runtime` (`cpu`, `gpu` or `either`, default `either`, see section 0b), `audio` (final mix .m4a/.wav, -14 LUFS), optional `captions` (an .ass file made by `scripts/captions.py`, burned in at the end; or draw captions inside the page/film), `quality`, optional `sub`, `ss`, `shutter`, `bitrate`, `workers`, `files` (extra files, paths relative to `visuals/`; for three3d they land inside `engine/`, e.g. `film/words.json`), `fast` (three3d draft), `budget_seconds`.
 - **html** (the Tibeb way): one page that defines `seek(t)` and draws exactly the picture for second `t`. Template with rules: `library/gpu-recipes/html-seek-template.html`.
 - **three3d**: our 3D character engine. The project's film file goes in `visuals/<film>.js`; the engine is packed from `engines/three3d/engine` (6 MB). Colab installs node deps itself.
 

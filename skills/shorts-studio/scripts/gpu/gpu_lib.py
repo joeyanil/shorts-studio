@@ -66,3 +66,11 @@ def run_bridge(args, mailbox=None):
         print(line, end='', flush=True); out.append(line)
     p.wait()
     return p.returncode, ''.join(out)
+
+def ask_joey(code, need):
+    """one standard sentence per situation; Joey only has to follow it"""
+    if code == 3:
+        return 'Colab worker not confirmed. Ask Joey: "Please run the Colab notebook now ' + ('with the GPU runtime (T4)' if need == 'gpu' else 'with the CPU-only runtime, no GPU needed') + '".'
+    if code == 4:
+        return 'Colab is running but CPU-only, and this step needs the GPU. Ask Joey: "Please restart the Colab notebook with the GPU runtime (Runtime > Change runtime type > T4 GPU) and run the cell again."'
+    return 'connect failed (exit %s)' % code

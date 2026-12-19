@@ -13,11 +13,12 @@ def Q(*c): return subprocess.run([py, os.path.join(HERE, 'gpu_queue.py'), c[0], 
 if Q('status').returncode:
     if Q('bundle').returncode: sys.exit(1)
     if '--dry' in a: sys.exit('dry run: bundle built, nothing sent')
-    r = subprocess.run(['sh', os.path.join(HERE, 'gpu_connect.sh')])
-    if r.returncode == 3: sys.exit('Colab worker not alive. Ask Joey: "Please run the Colab notebook now", then run this again.')
+    need = subprocess.run([py, os.path.join(HERE, 'gpu_queue.py'), 'runtime', proj], capture_output=True, text=True).stdout.strip() or 'gpu'
+    sys.path.insert(0, HERE); from gpu_lib import run_bridge, ask_joey
+    r = subprocess.run(['sh', os.path.join(HERE, 'gpu_connect.sh'), '--need', need])
+    if r.returncode in (3, 4): sys.exit(ask_joey(r.returncode, need) + ' Then run this again.')
     if r.returncode: sys.exit(r.returncode)
-    sys.path.insert(0, HERE); from gpu_lib import run_bridge
-    rc, out = run_bridge(['run', os.path.join(proj, 'visuals', 'gpu_testbundle.py'), '--name', os.path.basename(proj)[-24:].replace('-', '_') + '_tests', '--project', os.path.basename(proj), '--timeout', '1750'], BR)
+    rc, out = run_bridge(['run', os.path.join(proj, 'visuals', 'gpu_testbundle.py'), '--name', os.path.basename(proj)[-24:].replace('-', '_') + '_tests', '--project', os.path.basename(proj), '--timeout', '1750', '--gpu' if need == 'gpu' else '--cpu'], BR)
     m = re.search(r'== (\d{3}_[A-Za-z0-9_]+): state=(\w+)', out)
     if not m or m.group(2) != 'ok': sys.exit('test job did not finish ok (see output): fix and re-run')
     if Q('record', m.group(1)).returncode: sys.exit(4)

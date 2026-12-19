@@ -144,3 +144,5 @@ NOTE on `UPSTREAM-SKILL.md`: a skill may contain only one `SKILL.md`, so every u
 BEFORE making anything new (a character, prop, cue sheet, script), look in `library/INDEX.md`: reuse first, and add new good pieces there.
 
 Rule of thumb for reading: SKILL.md (this) -> the module row from the router -> the engine's own SKILL.md/README under `vendor/<name>/` only for details you need. Our conventions (safe zone, loudness, caption position, voice first) override any upstream default.
+
+**Runtime choice (2026-12-19):** Colab is also used for RAM-heavy work without a GPU (the chat sandbox has only ~2 CPUs and 4-8 GB RAM). Claude asks Joey for "the GPU runtime" or "the CPU-only runtime, no GPU needed"; `bridge.py submit/run --gpu|--cpu`, `status --need gpu|cpu` (exit 4 = CPU-only but GPU needed), worker.json reports runtime and RAM. GPU jobs wait on a CPU runtime. Details: docs/GPU.md section 0b. Switching: Runtime > Change runtime type, then run the cell again.

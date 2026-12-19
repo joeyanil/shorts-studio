@@ -2,7 +2,7 @@
 """bridge.py : Claude's side of the GPU mailbox (the `gpu-mailbox` branch of shorts-studio itself).
 
   python3 bridge.py init                       clone the mailbox branch (creates it the first time)
-  python3 bridge.py status                     is the worker alive? what is running? (exit 0 alive, 3 not confirmed)
+  python3 bridge.py status [--need gpu|cpu]    is the worker alive? which runtime (GPU or CPU-only)? (exit 0 ok, 3 not alive, 4 alive but wrong runtime)
   python3 bridge.py submit FILE [--name N] [--project P] [--timeout S]
   python3 bridge.py run FILE ...               submit, then watch live until it finishes
   python3 bridge.py watch JOB [--timeout S]    live view: progress line + only the NEW log lines
@@ -154,7 +154,7 @@ def worker_age(w):
     return (datetime.datetime.now(datetime.timezone.utc) - parse_time(w["time"])).total_seconds() / 60
 
 
-def cmd_status(_a):
+def cmd_status(a):
     cmd_init(None)
     sync()
     w = read_json(os.path.join(ROOT, "status", "worker.json")) or {}
@@ -164,8 +164,13 @@ def cmd_status(_a):
     extra = ""
     if w.get("vram_used_mb") not in (None, "?"):
         extra = f" | util {w.get('gpu_util_pct')}% vram {w.get('vram_used_mb')}/{w.get('vram_total_mb')} MB, disk free {w.get('disk_free_gb')} GB"
+    rt = w.get("runtime") or ("gpu" if gpu not in ("?", None, "no GPU detected") else "cpu")
     print(f"worker: {w.get('state', 'unknown')} v{w.get('worker_version', '?')} | last sign of life: "
-          f"{'%.1f min ago' % age if age is not None else 'never'} | GPU: {gpu}{extra}")
+          f"{'%.1f min ago' % age if age is not None else 'never'} | runtime: {rt.upper()} | GPU: {gpu}{extra}")
+    if w.get("ram_total_gb"):
+        print(f"  machine: {w.get('ram_total_gb')} GB RAM ({w.get('ram_free_gb')} free), {w.get('cpus')} CPUs")
+    if w.get("waiting_for_gpu"):
+        print(f"  WAITING FOR A GPU RUNTIME: {', '.join(w['waiting_for_gpu'])}")
     if w.get("current_job"):
         pr = read_json(os.path.join(RESULTS, w["current_job"], "progress.json")) or {}
         print(f"  running: {w['current_job']} {pr.get('pct', 0):g}% {pr.get('msg', '')} ({pr.get('elapsed', 0)}s)")
@@ -174,10 +179,19 @@ def cmd_status(_a):
         s = read_json(p) or {}
         recent.append(f"  {s.get('job')}: {s.get('state')} ({s.get('seconds')}s)")
     print("\n".join(recent))
-    if alive:
-        print("VERDICT: ALIVE - go ahead and submit jobs")
+    need = getattr(a, "need", None) if a is not None else None
+    if alive and need == "gpu" and rt != "gpu":
+        print('VERDICT: ALIVE but CPU-ONLY - ask Joey: "Please restart the Colab notebook with the GPU runtime '
+              '(Runtime > Change runtime type > T4 GPU), then run the cell again"')
+        return 4
+    if alive and need == "cpu" and rt == "gpu":
+        print("VERDICT: ALIVE on a GPU runtime - fine, CPU/RAM-only jobs run there too (no need to switch)")
         return 0
-    print('VERDICT: NOT CONFIRMED - ask Joey: "Please run the Colab notebook now" (see COLAB_SETUP.md in the repo docs)')
+    if alive:
+        print(f"VERDICT: ALIVE ({rt.upper()} runtime) - go ahead and submit jobs")
+        return 0
+    want = {"gpu": "with the GPU runtime (T4)", "cpu": "with the CPU-only runtime (no GPU needed)"}.get(need or "", "")
+    print(f'VERDICT: NOT CONFIRMED - ask Joey: "Please run the Colab notebook now {want}".'.replace(" .", ".") + " (see COLAB_SETUP.md in the repo docs)")
     return 3
 
 
@@ -192,10 +206,14 @@ def cmd_submit(a):
     os.makedirs(JOBS, exist_ok=True)
     shutil.copyfile(a.file, os.path.join(JOBS, job + ".py"))
     meta = {"project": getattr(a, "project", None), "timeout": getattr(a, "timeout_s", None),
+            "needs_gpu": True if getattr(a, "gpu", False) else (False if getattr(a, "cpu", False) else None),
             "submitted": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     json.dump(meta, open(os.path.join(JOBS, job + ".meta.json"), "w"))
     commit_push(f"job: {job}", paths=[os.path.join("jobs", job + ".py"), os.path.join("jobs", job + ".meta.json")])
-    print(f"submitted {job}")
+    print(f"submitted {job}" + (" [needs GPU]" if meta["needs_gpu"] else " [CPU/RAM job]" if meta["needs_gpu"] is False else ""))
+    w = read_json(os.path.join(ROOT, "status", "worker.json")) or {}
+    if meta["needs_gpu"] and w.get("runtime") == "cpu":
+        print("WARNING: the worker is on a CPU-only runtime; this job will wait until Joey restarts with the GPU runtime")
     return job
 
 
@@ -323,12 +341,14 @@ def main():
     ap = argparse.ArgumentParser(description="Claude <-> Colab GPU bridge")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init")
-    sub.add_parser("status")
+    st = sub.add_parser("status"); st.add_argument("--need", choices=["gpu", "cpu"], help="which runtime the next job needs")
     for nm in ("submit", "run"):
         p = sub.add_parser(nm)
         p.add_argument("file")
         p.add_argument("--name")
         p.add_argument("--project")
+        p.add_argument("--gpu", action="store_true", help="job needs a GPU: waits while the worker has none")
+        p.add_argument("--cpu", action="store_true", help="job only needs CPU/RAM: runs on either runtime")
         p.add_argument("--timeout", type=int, default=None, help="seconds the job may run (worker max 10800); watch limit for run")
     w = sub.add_parser("watch"); w.add_argument("job"); w.add_argument("--timeout", type=int, default=1900)
     s = sub.add_parser("show"); s.add_argument("job")

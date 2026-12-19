@@ -35,4 +35,8 @@ if want three3d; then
   [ -f "$R/render_farm.cjs" ] && ok "three3d engine files present" || skip three3d "not cloned: sh scripts/get_repo.sh three3d"
   [ -d "$R/node_modules/three" ] && ok "three3d node_modules installed" || skip "three3d node_modules" "run: cd $R && npm ci"
 fi
+if want resources; then
+  C=$(nproc 2>/dev/null || echo ?); M=$(awk '/MemTotal/{printf "%.1f",$2/1048576}' /proc/meminfo 2>/dev/null); F=$(awk '/MemAvailable/{printf "%.1f",$2/1048576}' /proc/meminfo 2>/dev/null)
+  echo "info  sandbox: $C CPU(s), ${M:-?} GB RAM (${F:-?} GB free). Small and it varies per session: heavy generation (video render/encode, Remotion, Blender, AI models, big audio) goes to Colab, see docs/GPU.md section 0b."
+fi
 echo "probe done. Rule: if a check says ok, the tool WORKS here. If FAIL, read the cause above, try ONE fix, then tell Joey exactly what failed."
