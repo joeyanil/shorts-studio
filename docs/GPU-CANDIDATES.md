@@ -45,3 +45,6 @@ GPU torch, Blender renders (Tibi), apt-get, NVENC 4K (Tibeb job 007), pip instal
 ## Does NOT fit the T4 (skip): HunyuanVideo original (~45 GB), Wan 2.2, LTX-2.x, 14B-class video models, anything needing 24 GB+ VRAM.
 
 How to use: while working a project, `gpu_queue.py add` only the rows that project needs; unknown rows need a new test file written first (copy a `library/gpu-tests/t*.py`).
+
+## Model ears (untested, optional)
+Audio-language and tagging models can describe music in words: Qwen2-Audio, MERT (music embeddings), CLAP (text-audio match). Need Hugging Face and a GPU, so Colab only. Not needed while `listen.py` covers notes, rhythm, balance and pitch.

@@ -48,3 +48,6 @@ Claude only does what needs no GPU here: ideas, scripts, code, tiny stills, soun
 
 ## After finishing any work in this repo
 Update `CHANGELOG.md` (one dated entry), `catalog/INDEX.md` (status), `gallery/skills_data.py` + `python3 gallery/build_my_skills.py` (MY-SKILLS.md), add finished videos to `projects/LOG.md`, then `save_project.sh`.
+
+## How Claude listens (Joey 2026-12-19)
+Claude cannot hear. After any mix, voice or song run `python3 skills/shorts-studio/engines/soundlab/listen.py FILE` and LOOK at `sheet.png`, then read `summary.txt` and `score.txt` (see modules/sound-studio.md). Say honestly what it proves (notes, rhythm, balance, structure, pitch accuracy) and that beauty still needs Joey's ears.

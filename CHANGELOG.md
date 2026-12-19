@@ -2,6 +2,9 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-19: Claude can listen
+- NEW engines/soundlab/listen.py: sound to a listening sheet (picture) + second-by-second text score + summary (tempo, key, chords, sections, melody, pitch in cents). Tested on a synthetic track. setup.sh installs librosa and matplotlib. VoiceStudio skipped (needs Hugging Face models, generates voices).
+
 ## 2026-12-19: no mandatory Colab test phase
 - Joey: what works in the sandbox works on Colab, GPU things work on Colab. Rule is now TWO phases: finish in chat (incl. sandbox gate), then ask once for Colab and send the real job; fix and resend on failure in the same session.
 - `pack_job.py` only blocks on unproven queued tests if `GPU_REQUIRE_TESTS=1`. Queue tools and library/gpu-tests stay as an optional helper for risky new model ideas.

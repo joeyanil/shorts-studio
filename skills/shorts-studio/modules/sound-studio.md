@@ -57,3 +57,12 @@ soundlab from claude-animated-shorts (mromidev, MIT) extended by us; SFX credits
 
 ## ADDED 2026-12-14: notes -> real instruments, no fluidsynth
 `python3 scripts/midi_render.py song.mid out.wav` renders MIDI with TinySoundFont and the system GM soundfont (tested). Compose with mido (`modules/music-gen-skill.md`) or use the pure-synthesis electronic renderer (`modules/claude-skills-base.md`). Music theory helpers: `modules/music-skills-vocaler.md`. Singing voice: not solved here (see `docs/ROADMAP.md`).
+
+## HOW CLAUDE LISTENS (2026-12-19, `engines/soundlab/listen.py`): hearing by reading
+Claude cannot hear, but it can read pictures and numbers. `python3 engines/soundlab/listen.py file.wav|mp4 [--voice] [--expect "C5 E5 G5"] [--expect-bpm 120]` writes `<file>_listen/`:
+- `sheet.png` (LOOK at it with Read): loudness, mel spectrogram, chromagram with chord names, melody line on a piano roll, rhythm with beats and section lines, all on one time axis.
+- `score.txt`: every 0.5 s: loudness, brightness, note, chord, onsets, "stands out" (silence, busy, hissy, bassy).
+- `summary.txt`: tempo, key, chords, sections, melody range, silence, clipping, tonal vs noisy, and a pitch check (cents) against the notes a singer or instrument should have hit.
+Tested here on a synthetic track with known chords (C Am F G found, key C major, tempo 117 for 120) and a melody played 35 cents flat (reported exactly +35 cents). Run it after every mix and after every generated voice or song; use `analyze.py` for loudness/true-peak targets and `listen.py` for "what is actually in there".
+Rules: (1) for a singer's pitch give it the voice ALONE (`--voice`), a full mix has several lines and the tracker follows only the top one; (2) chords from a dense mix are guesses; (3) it tells whether the notes, rhythm, balance and structure are right, NOT whether it is beautiful: say so and let Joey listen; (4) a flat spectrogram top (nothing above ~4 kHz) means dull/muffled, a smeared vertical stripe pattern means noise or distortion, bright rows that wander = out of tune.
+Not usable here and why: VoiceStudio (debpalash, AGPL) is an Electron/torch app that downloads its models from Hugging Face (blocked in the sandbox) and generates voices rather than analysing sound, so it was skipped. Model "ears" (audio-language models such as Qwen2-Audio, tagging models such as MERT or CLAP) need a GPU and Hugging Face: possible on Colab, listed as an option in docs/GPU-CANDIDATES.md, but Joey asked for Claude to listen by itself.
