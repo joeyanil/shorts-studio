@@ -9,7 +9,7 @@
 #   three3d      engines/three3d                      (3D character engine, props, rig, sample films)   ~10 MB
 #   sound        engines/soundlab + assets/sfx        (voice, music, sfx, mixer, analyzer, sound files)  ~12 MB
 #   cartoon      vendor/cartoon-shorts vendor/claude-animation-base vendor/claude-animated-shorts vendor/claude-3d-animated-shorts vendor/style-short
-#   motion       vendor/hyperframes vendor/motionmaxxing vendor/onetake vendor/js-canvas-animation vendor/barty-motion-graphics vendor/motion-graphics-pdf vendor/motionvideo
+#   motion       vendor/animate vendor/openmotion vendor/hyperframes vendor/motionmaxxing vendor/onetake vendor/js-canvas-animation vendor/barty-motion-graphics vendor/motion-graphics-pdf vendor/motionvideo
 #   lemo         vendor/lemo-opuscar                  (99 film styles + sampler; 37 MB)
 #   scenario     vendor/scenario-skills               (kinetic type, lyric video, loops, text cards, colour grade)
 #   edit         vendor/ffmpeg-skill vendor/ghost-editor vendor/claude-shorts vendor/reverse-video
@@ -35,7 +35,7 @@ for p in "$@"; do
     three3d)  DIRS="$DIRS $S/engines/three3d";;
     sound)    DIRS="$DIRS $S/engines/soundlab $S/assets";;
     cartoon)  DIRS="$DIRS $S/vendor/cartoon-shorts $S/vendor/claude-animation-base $S/vendor/claude-animated-shorts $S/vendor/claude-3d-animated-shorts $S/vendor/style-short";;
-    motion)   DIRS="$DIRS $S/vendor/hyperframes $S/vendor/motionmaxxing $S/vendor/onetake $S/vendor/js-canvas-animation $S/vendor/barty-motion-graphics $S/vendor/motion-graphics-pdf $S/vendor/motionvideo";;
+    motion)   DIRS="$DIRS $S/vendor/animate $S/vendor/openmotion $S/vendor/hyperframes $S/vendor/motionmaxxing $S/vendor/onetake $S/vendor/js-canvas-animation $S/vendor/barty-motion-graphics $S/vendor/motion-graphics-pdf $S/vendor/motionvideo";;
     lemo)     DIRS="$DIRS $S/vendor/lemo-opuscar";;
     scenario) DIRS="$DIRS $S/vendor/scenario-skills";;
     edit)     DIRS="$DIRS $S/vendor/ffmpeg-skill $S/vendor/ghost-editor $S/vendor/claude-shorts $S/vendor/reverse-video";;

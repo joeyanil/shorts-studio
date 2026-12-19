@@ -93,3 +93,5 @@ Every picture is a small copy (420 px wide JPEG, middle frame for GIFs) of a pre
 | `thumbs/stickman-acting.jpg` | `kaomei_stickman-video-director/skills/directing-stickman-videos/assets/b1/character-acting-reference.png` | stickman-video-director acting |
 | `thumbs/ours-3d-lineup.jpg` | our `library/characters/lineup.jpg` | ours: 18 character presets |
 | `thumbs/ours-3d-film-still.jpg` | our three3d engine still | ours: 3D deadpan |
+| `thumbs/animate-styles.jpg` | `cth9191/animate docs/styles.png` | animate built-in styles |
+| `thumbs/animate-storyboard.jpg` | `cth9191/animate docs/storyboard.png` | animate storyboard panels |

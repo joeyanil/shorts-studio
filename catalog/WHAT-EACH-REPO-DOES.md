@@ -188,3 +188,6 @@ For every repo: what it is, what it is good for in a TikTok/Shorts video, how we
 
 **diffusionstudio-lottie**: A skill for writing Lottie animations from text (icons, loaders, logo/type animation, lower thirds, data/stat animations, camera moves) and checking them in a local Skia Skottie player. Use it when: Animated logos, loaders, lower thirds and chart reveals as Lottie JSON; compare with `modules/lottie-motion-design.md`.
 
+**animate** (cth9191/animate): draws short explainers, histories and stories in code in one of 7 hand-made looks (cut paper, crosshatch ink, riso print, sketchbook, math, pixel, isometric) with a built-in story grammar, beat-cutting and voice timing. Say: *"45 s history of the bicycle in cut paper"*.
+
+**openmotion** (nexu-io/openmotion): "recreate this video with my own brand". We keep its 9 skills, 289 template references (Motion.md = shot-by-shot timing notes) and design systems as a library; the app itself needs its cloud service, so we render with HyperFrames. Say: *"make it paced like this promo but about my app"*.

@@ -2,6 +2,12 @@
 
 All notable work on shorts-studio. Newest first. Format: date, what, why it matters.
 
+## 2026-12-19: three more repos
+- NEW vendor/animate (cth9191/animate, MIT): 7 drawn styles, story grammar, tools; build + still tested here. module animate.md, Colab test t31.
+- NEW vendor/openmotion (nexu-io/openmotion, Apache-2.0): knowledge only (9 skills, 289 Motion.md templates, design systems, motion-package tools). The app is cloud/container based and does not fit a Colab terminal; optional test t30. module openmotion.md.
+- EXTENDED vendor/hyperframes (favourite): all 213 registry blocks, full docs, community skills, upstream agent docs. module hyperframes.md.
+- MY-SKILLS.md, catalog/INDEX.md, PATHS.md, WHAT-EACH-REPO-DOES.md, get_repo.sh `motion` profile updated.
+
 ## 2026-12-19: Colab is the RAM as well as the GPU
 - Worker reports runtime (GPU or CPU-only), RAM and CPUs; jobs with `needs_gpu` wait on a CPU runtime, other jobs run.
 - `bridge.py`: `--gpu/--cpu` on submit/run, `status --need gpu|cpu` (exit 4 = alive but CPU-only). Scripts ask Joey for the right runtime in one sentence. Recipes get `runtime`, queued tests get `--cpu`.

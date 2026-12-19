@@ -31,8 +31,8 @@ No full video has ever been rendered in this repo on purpose. The first real vid
 
 ## Quick index
 
-- **Animation looks (characters and drawn styles)**: [Our 3D deadpan characters (the viral 3D look)](#three3d-shorts), [Flat cartoon story-explainer (white round heads)](#style-short), [Stick-figure films on moody one-light sets](#stick-figure-shorts), [Stickman and whiteboard video director](#stickman-video-director), [Stickman story videos with free voice](#stickman-skill), [Cartoon shorts: anime, manga, comic, painted, paper](#cartoon-shorts), [Painted 3D world with 2D characters](#claude-animated-shorts), [Hand-painted storybook cartoon base](#painted-2d-claude-animation-base), [Claude paints pictures stroke by stroke (many art styles)](#claude-drawing-skill), [Hand-drawn art as code: 32 styles, films and explainers](#anidoodle), [Line art that draws itself (SVG to MP4)](#handdraw-skill), [Thin-ink line-art scenes and walk cycles](#line-art-animation), [Art styles that move + 9 explainer 'grammars'](#huashu-art-motion), [Painted music-video storyboard and frames](#claude-mv-skill), [Painted-style MV with a template](#paint-mv-skills), [Full AI music video (watercolour reference)](#pdoomvideo), [Vocaloid-style music video pipeline](#vocaloid-style-mv-pipeline), [Pixel art studio (sprites, tiles, GIFs)](#pixel-art-studio), [Pixel art from a reference image](#codixel), [Aseprite pixel editor control](#aseprite-plugin), [Indie-game pixel look (rules only)](#pixel-art-engine-skill), [244 pixel effects (fire, water, lightning…)](#pixelfx), [Paper-cut explainer reels](#papercut-explainer), [Free local paper-style reel pipeline](#paper-reel), [Blackboard lessons with hand-drawn arrows](#khan-explainer), [Faceless shorts factory (5 skills)](#claude-faceless-shorts-creator), [99 film styles + director method + instrument toolkit](#lemo-opuscar), [Anime effects kit (impacts, smoke, slashes)](#sakuga-vfx), [Hand-drawn canvas animation + soundtrack](#javascript-animation-skills), [Five code-drawn animation styles](#artemnovitckii-claude-animation-skills), [Code-drawn game/colony animation](#buildwithhanif-claude-animation-skill), [Theatre.js keyframe timelines](#theatre), [Motion feel rules (squash, anticipation, stagger)](#lottie-motion-design), [Lottie animations from text](#diffusionstudio-lottie), [Manim (3Blue1Brown style math/science)](#manim-community), [Original 3Blue1Brown Manim](#manim-3b1b), [Rules for good Manim scenes](#manim-skill), [Flat 'motion graphic' look via paid cloud](#motion-skill)
-- **Motion graphics, text and explainer engines**: [Reliable HTML video engine](#hyperframes), [Browser motion graphics (5 explainer styles)](#bang-motion), [Director's brain for motion films](#motionmaxxing), [Motion-graphics film director](#mort1d-motion-graphics-skills), [Director-style motion workflow](#motion-graphics-skill), [Motion b-roll + 3 explainer styles](#motion-graphics-barty), [Your PDF's prompt-driven motion workflow](#motion-graphics-pdf), [One-take motion films (10-60 s)](#onetake), [Retention craft, chat stories, explainers](#iart-motion-skills), [Chat animation, spotlight, earth, charts, vinyl](#vibe-motion-skills), [Geometric match-cut promo + music-first MV](#wish-motion-skills), [Showcase film of 11 styles](#code-video-showcase), ['AI is thinking' micro-video](#ff-tracking), [Software-shot-like-a-film look](#motionvideo), [Explainer videos with local voice](#explainroo), [Method for open briefs (film end to end)](#make-the-film), [Remotion (video in React)](#remotion-skills), [Bouncing ball on a music score](#dancing-notes), [Smooth effect flipbooks from motion](#motionframe), [Text to 9:16 video, many named styles](#lumreels), [Anthropic's creative skills](#anthropic-creative-skills)
+- **Animation looks (characters and drawn styles)**: [Our 3D deadpan characters (the viral 3D look)](#three3d-shorts), [Flat cartoon story-explainer (white round heads)](#style-short), [Stick-figure films on moody one-light sets](#stick-figure-shorts), [Stickman and whiteboard video director](#stickman-video-director), [Stickman story videos with free voice](#stickman-skill), [Cartoon shorts: anime, manga, comic, painted, paper](#cartoon-shorts), [Painted 3D world with 2D characters](#claude-animated-shorts), [Hand-painted storybook cartoon base](#painted-2d-claude-animation-base), [Claude paints pictures stroke by stroke (many art styles)](#claude-drawing-skill), [Hand-drawn art as code: 32 styles, films and explainers](#anidoodle), [Line art that draws itself (SVG to MP4)](#handdraw-skill), [Thin-ink line-art scenes and walk cycles](#line-art-animation), [Art styles that move + 9 explainer 'grammars'](#huashu-art-motion), [Painted music-video storyboard and frames](#claude-mv-skill), [Painted-style MV with a template](#paint-mv-skills), [Full AI music video (watercolour reference)](#pdoomvideo), [Vocaloid-style music video pipeline](#vocaloid-style-mv-pipeline), [Pixel art studio (sprites, tiles, GIFs)](#pixel-art-studio), [Pixel art from a reference image](#codixel), [Aseprite pixel editor control](#aseprite-plugin), [Indie-game pixel look (rules only)](#pixel-art-engine-skill), [244 pixel effects (fire, water, lightning…)](#pixelfx), [Paper-cut explainer reels](#papercut-explainer), [Free local paper-style reel pipeline](#paper-reel), [Blackboard lessons with hand-drawn arrows](#khan-explainer), [Faceless shorts factory (5 skills)](#claude-faceless-shorts-creator), [99 film styles + director method + instrument toolkit](#lemo-opuscar), [Anime effects kit (impacts, smoke, slashes)](#sakuga-vfx), [Hand-drawn canvas animation + soundtrack](#javascript-animation-skills), [Five code-drawn animation styles](#artemnovitckii-claude-animation-skills), [Code-drawn game/colony animation](#buildwithhanif-claude-animation-skill), [Theatre.js keyframe timelines](#theatre), [Motion feel rules (squash, anticipation, stagger)](#lottie-motion-design), [Lottie animations from text](#diffusionstudio-lottie), [Manim (3Blue1Brown style math/science)](#manim-community), [Original 3Blue1Brown Manim](#manim-3b1b), [Rules for good Manim scenes](#manim-skill), [Flat 'motion graphic' look via paid cloud](#motion-skill), [Drawn explainers in 7 looks (cut paper, ink, riso, pixel...)](#animate)
+- **Motion graphics, text and explainer engines**: [Recreate-this-video recipes and 289 pacing templates](#openmotion), [Reliable HTML video engine](#hyperframes), [Browser motion graphics (5 explainer styles)](#bang-motion), [Director's brain for motion films](#motionmaxxing), [Motion-graphics film director](#mort1d-motion-graphics-skills), [Director-style motion workflow](#motion-graphics-skill), [Motion b-roll + 3 explainer styles](#motion-graphics-barty), [Your PDF's prompt-driven motion workflow](#motion-graphics-pdf), [One-take motion films (10-60 s)](#onetake), [Retention craft, chat stories, explainers](#iart-motion-skills), [Chat animation, spotlight, earth, charts, vinyl](#vibe-motion-skills), [Geometric match-cut promo + music-first MV](#wish-motion-skills), [Showcase film of 11 styles](#code-video-showcase), ['AI is thinking' micro-video](#ff-tracking), [Software-shot-like-a-film look](#motionvideo), [Explainer videos with local voice](#explainroo), [Method for open briefs (film end to end)](#make-the-film), [Remotion (video in React)](#remotion-skills), [Bouncing ball on a music score](#dancing-notes), [Smooth effect flipbooks from motion](#motionframe), [Text to 9:16 video, many named styles](#lumreels), [Anthropic's creative skills](#anthropic-creative-skills)
 - **Sound and music**: [Our sound lab (voice, music, effects, mixing)](#sound-studio), [Write notes, hear real instruments](#music-gen-skill), [Music theory + code-to-music](#claude-skills-base), [Plain-instruction music skills](#music-skills-vocaler), [Suno music workflow](#claude-ai-music-skills), [Song to lyric video](#lyric-mv-kit)
 - **Ideas, scripts and creativity**: [7 viral content skills (hooks, shorts, captions)](#viral-content-skills), [17 social skills (niche, content matrix, hooks)](#social-media-skills), [Screenwriting (story, character, scene)](#screenwriting-skills), [Voiceover script method with self-checks](#laoxu-video-script), [YouTube titles, thumbnails, SEO](#youtube-marketing-skills), [Take a viral video apart, then rebuild](#viral-video-decomposer), [Clone a viral structure, 10 A/B variants](#viralforge), [Measure any video with numbers](#reverse-video), [Video inspection (sync, scrub, shots)](#reelbench-skills), [Shot-by-shot analysis](#video-shot-analysis-feishu), [Catalogue of video skills](#awesome-claude-video-skills), [Creator toolkit (broll, editing, outliers)](#video-agent-skills)
 - **Editing and delivery**: [Colab GPU render farm (all rendering happens here)](#colab-gpu), [The editor: cut, join, reframe, speed, captions](#ffmpeg-skill), [Talking-head editor](#ghost-editor), [Captions in 39 styles](#subtle), [Cut Shorts from long videos](#claude-shorts-clipper)
@@ -598,11 +598,42 @@ Reference image to key frames to video with a flat motion-graphic look. Needs tw
 
 **Mix idea:** Use the look as inspiration, build it with papercut-explainer
 
+<a id="animate"></a>
+### Drawn explainers in 7 looks (cut paper, ink, riso, pixel...)
+
+`modules/animate.md` | status: **T** (works here (tiny start check passed))
+
+<img src="gallery/thumbs/animate-styles.jpg" width="260" alt="animate-styles"> <img src="gallery/thumbs/animate-storyboard.jpg" width="260" alt="animate-storyboard"> 
+
+Draws a whole short in code in one of seven hand-made looks, with a story plan, beat-cut timing, voice timing and ready checks. Can also copy a look from your reference pictures.
+
+**Video ideas**
+- 45 s history of the bicycle in cut paper
+- 'How a hash map works' in the math style
+- Retro pixel 'how a computer sees' explainer
+
+**Mix idea:** Our voice + a HyperFrames caption style on top
+
 
 ---
 ## B. Motion graphics, text and explainer engines
 
 _Moving text, charts, UI, product-style films. Good for facts, tips, lists and promos._
+
+<a id="openmotion"></a>
+### Recreate-this-video recipes and 289 pacing templates
+
+`modules/openmotion.md` | status: **R** (wired up and read, not run yet)
+
+<img src="gallery/thumbs/code-showcase.jpg" width="260" alt="code-showcase"> 
+
+A library of 'Motion.md' notes (shot order, timing, transitions) from 289 good videos, nine agent recipes for rebuilding a reference video with your own words, and design systems. The app itself needs its cloud, so we only use the recipes.
+
+**Video ideas**
+- Promo paced like a famous product reveal, about your own idea
+- Pick a template's cut rhythm for a 15 s teaser
+
+**Mix idea:** Pacing from here + scenes from HyperFrames + beat map from sound tools
 
 <a id="hyperframes"></a>
 ### Reliable HTML video engine
@@ -617,7 +648,7 @@ The dependable engine for everything that is not a 3D skit: kinetic typography, 
 - Chat-message story ('he texted back…')
 - Animated chart: 'the price of X in 10 years'
 
-**Mix idea:** The glue for all text-based looks
+**Mix idea:** The glue for all text-based looks (now with all 213 ready scenes and the full docs)
 
 <a id="bang-motion"></a>
 ### Browser motion graphics (5 explainer styles)

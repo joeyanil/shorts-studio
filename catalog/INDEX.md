@@ -30,7 +30,9 @@ Paths are inside `skills/shorts-studio/`. "Type" tells you what the thing is: EN
 | vendor/claude-animated-shorts | ENGINE (Remotion + three.js) | READY (lite: slow renders, stills proven) | Characters in a painted 3D world, inked and lens-blurred | modules/claude-animated-shorts.md |
 | vendor/claude-3d-animated-shorts | METHOD + tools | REFERENCE | Origin of the 3D look; captions/fit/sheet tools | modules/three3d-shorts.md |
 | vendor/lemo-opuscar | ENGINE + METHOD + SOUND | READY | 99 film styles, director method, 97 real instruments | modules/lemo-opuscar.md |
-| vendor/hyperframes | ENGINE (HTML frame-stepping) | READY | Motion graphics, kinetic text, UI demos, captions | modules/hyperframes.md |
+| vendor/hyperframes | ENGINE (HTML frame-stepping), Joey's favourite | READY (full: 213 registry blocks, docs, community skills) | Motion graphics, kinetic text, UI demos, captions | modules/hyperframes.md |
+| vendor/animate | ENGINE + METHOD (drawn styles in code) | READY (build + still tested; Colab export test queued) | 7 drawn looks: cut paper, crosshatch, riso, sketchbook, math, pixel, isometric; story grammar, beats, voice timing | modules/animate.md |
+| vendor/openmotion | METHOD + TEMPLATE LIBRARY (app not vendored) | REFERENCE (app does not fit Colab terminal; see module) | 9 agent skills, 289 Motion.md template references, design systems, Motion Package tools | modules/openmotion.md |
 | vendor/motionmaxxing | ENGINE + METHOD | READY | Launch teasers/promos with computed quality gates | modules/motionmaxxing.md |
 | vendor/onetake | ENGINE + METHOD | READY (noncommercial licence) | One-composition films with true motion blur, 44 moves | modules/onetake.md |
 | vendor/scenario-skills | ENGINE + METHOD | READY (code-driven subset) | Beat-synced kinetic type, true 9:16 lyric videos, loops, text cards, colour grade | modules/scenario-skills.md |

@@ -10,3 +10,5 @@ Written from memory, NOT yet run on the real Colab. The first run decides which 
 | t11_demucs | split vocals/instruments | ~3 GB | song.wav |
 | t12_musicgen_small | instrumental music from text | ~3 GB | - |
 | t20_wan_t2v_1_3b | AI video clip 480p (Wan 2.1 1.3B) | ~8 GB | - |
+| t30_openmotion_app | can the OpenMotion app start headless on Colab (optional) | - | - |
+| t31_animate_export | does animate export a real MP4 on Colab | - | - |

@@ -90,3 +90,8 @@ dotLottie needs `@lottiefiles/dotlottie-web` dist files copied locally (WASM) - 
 
 ## CREDIT
 heygen-com/hyperframes, Apache-2.0. SFX: Pixabay Content License.
+
+## EXTENDED VENDOR (2026-12-19, Joey's favourite engine)
+vendor/hyperframes now holds, besides skills/: `registry/` (ALL 213 blocks + components + examples, 24 MB: ready scenes such as ai-chat-reveal, app-showcase, apple-money-count), `docs/` (the full upstream docs as md/mdx, no images: concepts, contracts, catalog, community, contributing), `community-skills/` (community skill packs, e.g. agent-wrapped), `examples/`, `UPSTREAM-{AGENTS,CLAUDE,DESIGN,README,CREDITS}.md`, `UPSTREAM-skills-manifest.json`, plugin.json.
+How to use: need a ready-made scene? `ls vendor/hyperframes/registry/blocks`, read its folder (html + README), copy it into the project, change text/colours with composition variables. Rules and gotchas: docs/ (start with docs/concepts and docs/contracts). Pair with `animate` (drawn styles) and `openmotion` (Motion.md pacing references).
+The CLI itself is not vendored: `npm i hyperframes gsap` (tested). Colab: same command inside a job (Node 22 + Chrome are present; install in the job).
