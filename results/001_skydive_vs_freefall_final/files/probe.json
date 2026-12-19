@@ -1,0 +1,25 @@
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920,
+            "r_frame_rate": "30/1",
+            "duration": "67.000000",
+            "nb_frames": "2010"
+        },
+        {
+            "codec_type": "audio",
+            "r_frame_rate": "0/0",
+            "duration": "67.028000",
+            "nb_frames": "3143"
+        }
+    ],
+    "format": {
+        "duration": "67.028000",
+        "size": "49293478"
+    }
+}

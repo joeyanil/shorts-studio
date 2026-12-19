@@ -18,3 +18,6 @@ PROGRESS 56% chunk 5/8
 PROGRESS 68% chunk 6/8
 [ 195.4s] chunk 1512-1764 38.4s (7 motion-blurred) -> /content/skyfall/chunks/c006.mp4
 PROGRESS 79% chunk 7/8
+[ 203.4s] chunk 1764-2011 41.3s (24 motion-blurred) -> /content/skyfall/chunks/c007.mp4
+PROGRESS 90% chunk 8/8
+[ 203.9s] joined + muxed
