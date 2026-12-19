@@ -1,0 +1,19 @@
+{
+  "state": "online",
+  "time": "2026-12-19T16:07:09Z",
+  "gpu": "no GPU detected",
+  "worker_version": "2.1",
+  "runtime": "cpu",
+  "ram_total_gb": 12.7,
+  "ram_free_gb": 11.4,
+  "cpus": 2,
+  "waiting_for_gpu": [],
+  "gpu_util_pct": "?",
+  "vram_used_mb": "?",
+  "vram_total_mb": "?",
+  "temp_c": "?",
+  "disk_free_gb": 115.5,
+  "current_job": null,
+  "queue": 1,
+  "jobs_done": 0
+}
