@@ -1,0 +1,9 @@
+{
+  "job": "001_skydive_vs_freefall_final",
+  "project": "2026-12-18-skydive-vs-freefall",
+  "started": "2026-12-19T16:07:12Z",
+  "timeout_s": 2400,
+  "state": "running",
+  "exit_code": null,
+  "seconds": 0
+}
