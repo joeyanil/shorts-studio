@@ -1,3 +1,21 @@
+# CORRECTIONS 2026-12-19 (read these first; they override the older lines below)
+
+Checked 2026-12-19 against: openai.com/index/meet-skydive (updated 18 Dec), OpenAI Help Center "Using Skydive on Mac and Windows", Cybernews 15 Dec, Freefall GitHub README (v0.3.0, 17 Dec 2026), Digg/Techmeme/Digital Trends/Inquisitr on the Windows launch and holiday promo.
+
+- NARRATOR: now **Clawd** (Joey's reference photo). The "original character, NOT Clawd" line in BRIEF is retired. See notes/character-decision.md.
+- OUTDATED: "Mac only for now; Windows soon". Skydive came to the ChatGPT desktop app for **Windows on 18 Dec 2026**. On Mac it needs macOS 26 or later.
+- OUTDATED: "Not on ... Plus ($20)". Holiday promo: eligible **Plus** and **Business Standard** users can try Skydive free for up to **60 minutes per week** at Default speed, until **2 Jan 2027, 10 a.m. PT**, rolling out gradually. Plus excludes the EEA, UK and Switzerland. Pro 100/200/500 include Skydive outside those regions; Business Premium includes it everywhere ChatGPT is available.
+- Pro limits per OpenAI: Pro 100 = 5 h/week, Pro 200 = 10 h, Pro 500 = 25 h at Default (2.7 h at Fastest), Business Premium = 5 h, if the whole allowance is spent on Skydive.
+- BENCHMARK (OpenAI's own, OSWorld 2.1): about 2 min per task vs 11 min before, accuracy similar to the same model in the old computer use ("over 5x faster"). The 17x (Default) and 26x (Fastest) are a different test (reaction time); do not mix them. Human median 1.6 h per task, per OpenAI.
+- WALID'S CLAIM (Cybernews, 15 Dec): used Skydive to reverse-engineer the interface; X post: "Thirty minutes later, I had an open-source alternative. Built with Astra 6.3 and Fable 5.2." Claim about the first prototype only. Astra 6.3 = OpenAI. Fable 5.2 = Anthropic's Claude Fable 5.2. (His post does not say the word "Claude".)
+- FREEFALL now (README, v0.3.0, 17 Dec): Mac, Windows, Linux; Mac = macOS 14+ on Apple silicon (Intel not supported); Windows (MSI, unsigned) and Linux (AppImage) are previews. MIT. Works with OpenAI, Anthropic, Gemini, OpenRouter, local models, or a ChatGPT plan via Codex CLI. Free app, you pay model usage. Dry-run shows where it would act and clicks nothing; Esc twice stops everything. Whole screen is sent to the model you pick unless you use a local model.
+- STARS: 2,600 on day one (Cybernews), 26,479 on 18 Dec (earlier line below), 31.6k on 19 Dec. Not used in the v2 script (changes too fast).
+- README's own comparison table still says Skydive is macOS only and OpenAI only; the Mac-only part is now outdated. Do not repeat it.
+- Not found: any independent test comparing Freefall with Skydive. Say "nobody has proved it is as good".
+
+---------------------------------------------------------------
+# OLD FILE (checked 2026-12-18 03:14 UTC), kept for history
+
 # Facts (every number in the video must trace back to a line here). Checked 2026-12-18 03:14 UTC.
 
 ## BRIEF
