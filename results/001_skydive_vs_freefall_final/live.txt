@@ -10,3 +10,5 @@ PROGRESS 11% chunk 1/8
 PROGRESS 22% chunk 2/8
 [  99.4s] chunk 504-756 39.1s (19 motion-blurred) -> /content/skyfall/chunks/c002.mp4
 PROGRESS 34% chunk 3/8
+[ 123.4s] chunk 756-1008 54.7s (37 motion-blurred) -> /content/skyfall/chunks/c003.mp4
+PROGRESS 45% chunk 4/8
