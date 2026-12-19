@@ -1,0 +1,783 @@
+{
+ "length": 67.028,
+ "voice": {
+  "file": "audio/voice/voice.wav",
+  "gain_db": 0
+ },
+ "music": {
+  "file": "audio/music/music.wav",
+  "under_voice_db": -9.0
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "name": "lib:impact:impactsoft-heavy-000",
+   "level": "normal",
+   "gain_db": 5,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 1.88,
+   "name": "lib:riser:685256",
+   "level": "normal",
+   "gain_db": -4,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 2.3273,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 3.7173,
+   "name": "lib:impact:impactsoft-heavy-000",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 4.172,
+   "name": "womp",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 4.644,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 4.764,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 5.398,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": -1,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 5.4742,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": -1,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 5.5505,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": -1,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 5.6267,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": -1,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 5.703,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": -1,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 5.7793,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": -1,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 5.8555,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": -1,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 6.6133,
+   "name": "shutter",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 7.2693,
+   "name": "shutter",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 7.6693,
+   "name": "shutter",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 7.8773,
+   "name": "shutter",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 8.1173,
+   "name": "shutter",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 8.3673,
+   "name": "womp",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 8.688,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 8.808,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 9.4053,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 10.5213,
+   "name": "lib:impact:impactsoft-heavy-000",
+   "level": "normal",
+   "gain_db": 3,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 10.6403,
+   "name": "lib:transition:swoosh-v2",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 11.5493,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 12.0073,
+   "name": "lib:click:click-001",
+   "level": "normal",
+   "gain_db": 5,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 12.508,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 12.628,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 14.1093,
+   "name": "lib:impact:impactsoft-heavy-000",
+   "level": "normal",
+   "gain_db": 6,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 14.1293,
+   "name": "lib:riser:685256",
+   "level": "normal",
+   "gain_db": -2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 16.0653,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 17.6523,
+   "name": "lib:ding:confirmation-001",
+   "level": "normal",
+   "gain_db": 5,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 18.39,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": -2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 19.1733,
+   "name": "chime_up",
+   "level": "normal",
+   "gain_db": 3,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 19.1933,
+   "name": "success",
+   "level": "normal",
+   "gain_db": -1,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 21.11,
+   "name": "clap_hands",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 21.5743,
+   "name": "zip",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 23.1213,
+   "name": "lib:impact:impactsoft-heavy-000",
+   "level": "normal",
+   "gain_db": 5,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 24.296,
+   "name": "lib:ding:glass-001",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 25.09,
+   "name": "lib:transition:swoosh-v2",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 25.6093,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 25.7293,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 25.8493,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 25.9693,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 26.0893,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 26.526,
+   "name": "lib:transition:swoosh-v2",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 27.176,
+   "name": "lib:riser:685256",
+   "level": "normal",
+   "gain_db": -1,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 27.6853,
+   "name": "lib:impact:impactsoft-heavy-000",
+   "level": "normal",
+   "gain_db": 5,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 29.12,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 29.24,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 30.08,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 31.7373,
+   "name": "lib:impact:lowfrequency-explosion-000",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 32.188,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 33.3093,
+   "name": "swoosh_up",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 33.8093,
+   "name": "lib:ding:confirmation-001",
+   "level": "normal",
+   "gain_db": -2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 35.0773,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 3,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 35.1773,
+   "name": "lib:riser:685256",
+   "level": "normal",
+   "gain_db": -2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 36.4533,
+   "name": "lib:impact:impactsoft-heavy-000",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 36.668,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 36.788,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 36.993,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 37.622,
+   "name": "lib:transition:swoosh-v2",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 39.1613,
+   "name": "womp",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 40.0853,
+   "name": "lib:impact:impactsoft-heavy-000",
+   "level": "normal",
+   "gain_db": 7,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 40.1053,
+   "name": "stinger_dramatic",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 40.846,
+   "name": "lib:transition:swipe-various",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 41.7693,
+   "name": "lib:impact:impactsoft-heavy-001",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 42.1253,
+   "name": "lib:impact:impactsoft-heavy-001",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 43.5173,
+   "name": "lib:impact:impactsoft-heavy-001",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 44.508,
+   "name": "lib:typing:data-reveal",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 46.488,
+   "name": "lib:typing:data-reveal",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 48.712,
+   "name": "lib:tick:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 49.228,
+   "name": "lib:ding:confirmation-001",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 50.2773,
+   "name": "lib:ding:lil-pip",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 51.7333,
+   "name": "lib:click:click-001",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 51.7573,
+   "name": "lib:transition:swoosh-v2",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 52.0773,
+   "name": "lib:impact:impactsoft-heavy-001",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 52.9293,
+   "name": "lib:impact:impactsoft-heavy-001",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 53.5373,
+   "name": "lib:impact:impactsoft-heavy-001",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 54.8653,
+   "name": "lib:ding:confirmation-001",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 55.7213,
+   "name": "error",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 56.6213,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 57.9507,
+   "name": "lib:impact:524817",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 59.3213,
+   "name": "lib:click:toggle-001",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 60.2813,
+   "name": "lib:click:select-002",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 61.0133,
+   "name": "lib:click:select-002",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 61.0633,
+   "name": "lib:ding:confirmation-001",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 62.018,
+   "name": "lib:transition:swipe-various",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 62.268,
+   "name": "lib:typing:79388",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  },
+  {
+   "t": 63.824,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 63.89,
+   "name": "lib:click:click-001",
+   "level": "normal",
+   "gain_db": 4,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 63.944,
+   "name": "lib:whoosh:0",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 0,
+   "pan": 0
+  },
+  {
+   "t": 65.0013,
+   "name": "lib:pop:pop-in-sfx",
+   "level": "normal",
+   "gain_db": 0,
+   "seed": 2,
+   "pan": 0
+  },
+  {
+   "t": 65.8853,
+   "name": "chime_up",
+   "level": "normal",
+   "gain_db": 2,
+   "seed": 1,
+   "pan": 0
+  }
+ ],
+ "beds": [
+  {
+   "name": "room_tone",
+   "gain_db": -44
+  }
+ ],
+ "master": {
+  "lufs": -14.0,
+  "ceiling_dbtp": -1.5
+ }
+}

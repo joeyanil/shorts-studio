@@ -1,0 +1,580 @@
+[
+ {
+  "t": 0,
+  "sfx": "impact",
+  "gain": -3,
+  "scene": "S01"
+ },
+ {
+  "t": 1.88,
+  "sfx": "riser",
+  "gain": -12,
+  "scene": "S01"
+ },
+ {
+  "t": 2.3273,
+  "sfx": "tick",
+  "gain": -8,
+  "scene": "S01"
+ },
+ {
+  "t": 3.7173,
+  "sfx": "impact",
+  "gain": -4,
+  "scene": "S02"
+ },
+ {
+  "t": 4.172,
+  "sfx": "sad",
+  "gain": -6,
+  "scene": "S02"
+ },
+ {
+  "t": 4.644,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S03",
+  "transition": true
+ },
+ {
+  "t": 4.764,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S03"
+ },
+ {
+  "t": 5.398,
+  "sfx": "pop",
+  "gain": -9,
+  "scene": "S03"
+ },
+ {
+  "t": 5.4742,
+  "sfx": "pop",
+  "gain": -9,
+  "scene": "S03"
+ },
+ {
+  "t": 5.5505,
+  "sfx": "pop",
+  "gain": -9,
+  "scene": "S03"
+ },
+ {
+  "t": 5.6267,
+  "sfx": "pop",
+  "gain": -9,
+  "scene": "S03"
+ },
+ {
+  "t": 5.703,
+  "sfx": "pop",
+  "gain": -9,
+  "scene": "S03"
+ },
+ {
+  "t": 5.7793,
+  "sfx": "pop",
+  "gain": -9,
+  "scene": "S03"
+ },
+ {
+  "t": 5.8555,
+  "sfx": "pop",
+  "gain": -9,
+  "scene": "S03"
+ },
+ {
+  "t": 6.6133,
+  "sfx": "shutter",
+  "gain": -4,
+  "scene": "S04"
+ },
+ {
+  "t": 7.2693,
+  "sfx": "shutter",
+  "gain": -4,
+  "scene": "S04"
+ },
+ {
+  "t": 7.6693,
+  "sfx": "shutter",
+  "gain": -4,
+  "scene": "S04"
+ },
+ {
+  "t": 7.8773,
+  "sfx": "shutter",
+  "gain": -4,
+  "scene": "S04"
+ },
+ {
+  "t": 8.1173,
+  "sfx": "shutter",
+  "gain": -4,
+  "scene": "S04"
+ },
+ {
+  "t": 8.3673,
+  "sfx": "sad",
+  "gain": -6,
+  "scene": "S04"
+ },
+ {
+  "t": 8.688,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S05",
+  "transition": true
+ },
+ {
+  "t": 8.808,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S05"
+ },
+ {
+  "t": 9.4053,
+  "sfx": "pop",
+  "gain": -6,
+  "scene": "S05"
+ },
+ {
+  "t": 10.5213,
+  "sfx": "impact",
+  "gain": -5,
+  "scene": "S05"
+ },
+ {
+  "t": 10.6403,
+  "sfx": "swoosh",
+  "gain": -8,
+  "scene": "S05"
+ },
+ {
+  "t": 11.5493,
+  "sfx": "pop",
+  "gain": -6,
+  "scene": "S06"
+ },
+ {
+  "t": 12.0073,
+  "sfx": "click",
+  "gain": -3,
+  "scene": "S06"
+ },
+ {
+  "t": 12.508,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S07",
+  "transition": true
+ },
+ {
+  "t": 12.628,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S07"
+ },
+ {
+  "t": 14.1093,
+  "sfx": "impact",
+  "gain": -2,
+  "scene": "S07"
+ },
+ {
+  "t": 14.1293,
+  "sfx": "riser",
+  "gain": -10,
+  "scene": "S07"
+ },
+ {
+  "t": 16.0653,
+  "sfx": "tick",
+  "gain": -4,
+  "scene": "S08"
+ },
+ {
+  "t": 17.6523,
+  "sfx": "ding",
+  "gain": -3,
+  "scene": "S08"
+ },
+ {
+  "t": 18.39,
+  "sfx": "tick",
+  "gain": -10,
+  "scene": "S09"
+ },
+ {
+  "t": 19.1733,
+  "sfx": "sparkle",
+  "gain": -5,
+  "scene": "S09"
+ },
+ {
+  "t": 19.1933,
+  "sfx": "confetti",
+  "gain": -9,
+  "scene": "S09"
+ },
+ {
+  "t": 21.11,
+  "sfx": "clap",
+  "gain": -8,
+  "scene": "S10"
+ },
+ {
+  "t": 21.5743,
+  "sfx": "rip",
+  "gain": -4,
+  "scene": "S10"
+ },
+ {
+  "t": 23.1213,
+  "sfx": "impact",
+  "gain": -3,
+  "scene": "S11"
+ },
+ {
+  "t": 24.296,
+  "sfx": "coins",
+  "gain": -8,
+  "scene": "S11"
+ },
+ {
+  "t": 25.09,
+  "sfx": "swoosh",
+  "gain": -8,
+  "scene": "S12"
+ },
+ {
+  "t": 25.6093,
+  "sfx": "tick",
+  "gain": -6,
+  "scene": "S12"
+ },
+ {
+  "t": 25.7293,
+  "sfx": "tick",
+  "gain": -6,
+  "scene": "S12"
+ },
+ {
+  "t": 25.8493,
+  "sfx": "tick",
+  "gain": -6,
+  "scene": "S12"
+ },
+ {
+  "t": 25.9693,
+  "sfx": "tick",
+  "gain": -6,
+  "scene": "S12"
+ },
+ {
+  "t": 26.0893,
+  "sfx": "tick",
+  "gain": -6,
+  "scene": "S12"
+ },
+ {
+  "t": 26.526,
+  "sfx": "swoosh",
+  "gain": -8,
+  "scene": "S12"
+ },
+ {
+  "t": 27.176,
+  "sfx": "riser",
+  "gain": -9,
+  "scene": "S12"
+ },
+ {
+  "t": 27.6853,
+  "sfx": "impact",
+  "gain": -3,
+  "scene": "S12"
+ },
+ {
+  "t": 29.12,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S13",
+  "transition": true
+ },
+ {
+  "t": 29.24,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S13"
+ },
+ {
+  "t": 30.08,
+  "sfx": "tick",
+  "gain": -8,
+  "scene": "S13"
+ },
+ {
+  "t": 31.7373,
+  "sfx": "boom",
+  "gain": -4,
+  "scene": "S13"
+ },
+ {
+  "t": 32.188,
+  "sfx": "pop",
+  "gain": -6,
+  "scene": "S14"
+ },
+ {
+  "t": 33.3093,
+  "sfx": "marker",
+  "gain": -8,
+  "scene": "S14"
+ },
+ {
+  "t": 33.8093,
+  "sfx": "ding",
+  "gain": -10,
+  "scene": "S14"
+ },
+ {
+  "t": 35.0773,
+  "sfx": "tick",
+  "gain": -5,
+  "scene": "S15"
+ },
+ {
+  "t": 35.1773,
+  "sfx": "riser",
+  "gain": -10,
+  "scene": "S15"
+ },
+ {
+  "t": 36.4533,
+  "sfx": "impact",
+  "gain": -4,
+  "scene": "S15"
+ },
+ {
+  "t": 36.668,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S16",
+  "transition": true
+ },
+ {
+  "t": 36.788,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S16"
+ },
+ {
+  "t": 36.993,
+  "sfx": "pop",
+  "gain": -8,
+  "scene": "S16"
+ },
+ {
+  "t": 37.622,
+  "sfx": "swoosh",
+  "gain": -8,
+  "scene": "S16"
+ },
+ {
+  "t": 39.1613,
+  "sfx": "sad",
+  "gain": -6,
+  "scene": "S16"
+ },
+ {
+  "t": 40.0853,
+  "sfx": "impact",
+  "gain": -1,
+  "scene": "S17"
+ },
+ {
+  "t": 40.1053,
+  "sfx": "sting",
+  "gain": -6,
+  "scene": "S17"
+ },
+ {
+  "t": 40.846,
+  "sfx": "tape",
+  "gain": -6,
+  "scene": "S18",
+  "transition": true
+ },
+ {
+  "t": 41.7693,
+  "sfx": "thud",
+  "gain": -4,
+  "scene": "S18"
+ },
+ {
+  "t": 42.1253,
+  "sfx": "thud",
+  "gain": -4,
+  "scene": "S18"
+ },
+ {
+  "t": 43.5173,
+  "sfx": "thud",
+  "gain": -4,
+  "scene": "S18"
+ },
+ {
+  "t": 44.508,
+  "sfx": "counter",
+  "gain": -8,
+  "scene": "S19"
+ },
+ {
+  "t": 46.488,
+  "sfx": "counter",
+  "gain": -8,
+  "scene": "S19"
+ },
+ {
+  "t": 48.712,
+  "sfx": "tick",
+  "gain": -6,
+  "scene": "S19"
+ },
+ {
+  "t": 49.228,
+  "sfx": "ding",
+  "gain": -4,
+  "scene": "S19"
+ },
+ {
+  "t": 50.2773,
+  "sfx": "coin",
+  "gain": -8,
+  "scene": "S20"
+ },
+ {
+  "t": 51.7333,
+  "sfx": "click",
+  "gain": -4,
+  "scene": "S20"
+ },
+ {
+  "t": 51.7573,
+  "sfx": "swoosh",
+  "gain": -8,
+  "scene": "S20"
+ },
+ {
+  "t": 52.0773,
+  "sfx": "thud",
+  "gain": -6,
+  "scene": "S20"
+ },
+ {
+  "t": 52.9293,
+  "sfx": "thud",
+  "gain": -6,
+  "scene": "S20"
+ },
+ {
+  "t": 53.5373,
+  "sfx": "thud",
+  "gain": -6,
+  "scene": "S20"
+ },
+ {
+  "t": 54.8653,
+  "sfx": "ding",
+  "gain": -6,
+  "scene": "S20"
+ },
+ {
+  "t": 55.7213,
+  "sfx": "alarm",
+  "gain": -8,
+  "scene": "S21"
+ },
+ {
+  "t": 56.6213,
+  "sfx": "pop",
+  "gain": -8,
+  "scene": "S21"
+ },
+ {
+  "t": 57.9507,
+  "sfx": "stamp",
+  "gain": -4,
+  "scene": "S21"
+ },
+ {
+  "t": 59.3213,
+  "sfx": "switch",
+  "gain": -6,
+  "scene": "S22"
+ },
+ {
+  "t": 60.2813,
+  "sfx": "key",
+  "gain": -4,
+  "scene": "S22"
+ },
+ {
+  "t": 61.0133,
+  "sfx": "key",
+  "gain": -4,
+  "scene": "S22"
+ },
+ {
+  "t": 61.0633,
+  "sfx": "ding",
+  "gain": -6,
+  "scene": "S22"
+ },
+ {
+  "t": 62.018,
+  "sfx": "tape",
+  "gain": -6,
+  "scene": "S23",
+  "transition": true
+ },
+ {
+  "t": 62.268,
+  "sfx": "typing",
+  "gain": -6,
+  "scene": "S23"
+ },
+ {
+  "t": 63.824,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S24",
+  "transition": true
+ },
+ {
+  "t": 63.89,
+  "sfx": "click",
+  "gain": -4,
+  "scene": "S23"
+ },
+ {
+  "t": 63.944,
+  "sfx": "whoosh",
+  "gain": -6,
+  "scene": "S24"
+ },
+ {
+  "t": 65.0013,
+  "sfx": "pop",
+  "gain": -8,
+  "scene": "S24"
+ },
+ {
+  "t": 65.8853,
+  "sfx": "sparkle",
+  "gain": -6,
+  "scene": "S24"
+ }
+]

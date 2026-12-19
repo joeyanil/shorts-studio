@@ -1,0 +1,281 @@
+{
+ "title": "Skydive vs Freefall",
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "l01",
+   "beat": "hook",
+   "emo": "jealous",
+   "text": "OpenAI just shipped a feature I don't have.",
+   "speed": 1.08,
+   "pre": 0.12,
+   "stress": [
+    "don't"
+   ]
+  },
+  {
+   "id": "l02",
+   "beat": "hook",
+   "emo": "shaken",
+   "text": "And I am not okay.",
+   "speed": 0.98,
+   "pre": 0.18,
+   "stress": [
+    "not"
+   ]
+  },
+  {
+   "id": "l03",
+   "beat": "name",
+   "emo": "neutral",
+   "text": "It's called Skydive.",
+   "speed": 1.11,
+   "pre": 0.26,
+   "stress": [
+    "Skydive."
+   ]
+  },
+  {
+   "id": "l04",
+   "beat": "how",
+   "emo": "smug_sad",
+   "text": "I take screenshots. One. At. A. Time.",
+   "speed": 1.0,
+   "pre": 0.16,
+   "stress": [
+    "Time."
+   ]
+  },
+  {
+   "id": "l05",
+   "beat": "how",
+   "emo": "awe",
+   "text": "Skydive watches your screen as live video.",
+   "speed": 1.11,
+   "pre": 0.18,
+   "stress": [
+    "live"
+   ]
+  },
+  {
+   "id": "l06",
+   "beat": "how",
+   "emo": "awe",
+   "text": "You talk. It clicks.",
+   "speed": 1.05,
+   "pre": 0.14,
+   "stress": [
+    "talk.",
+    "clicks."
+   ]
+  },
+  {
+   "id": "l07",
+   "beat": "proof",
+   "emo": "awe",
+   "text": "OpenAI says it's over ten times faster.",
+   "speed": 1.13,
+   "pre": 0.18,
+   "stress": [
+    "ten"
+   ]
+  },
+  {
+   "id": "l08",
+   "beat": "proof",
+   "emo": "awe",
+   "text": "Their own test: eleven minutes, down to two.",
+   "speed": 1.11,
+   "pre": 0.14,
+   "stress": [
+    "eleven",
+    "two."
+   ]
+  },
+  {
+   "id": "l09",
+   "beat": "impressed",
+   "emo": "impressed",
+   "text": "Honestly? That's incredible.",
+   "speed": 1.0,
+   "pre": 0.24,
+   "stress": [
+    "incredible."
+   ]
+  },
+  {
+   "id": "l10",
+   "beat": "impressed",
+   "emo": "jealous",
+   "text": "Competition is great. I hate it.",
+   "speed": 1.11,
+   "pre": 0.14,
+   "stress": [
+    "hate"
+   ]
+  },
+  {
+   "id": "l11",
+   "beat": "catch",
+   "emo": "deadpan",
+   "text": "But it costs a hundred dollars a month.",
+   "speed": 1.11,
+   "pre": 0.26,
+   "stress": [
+    "hundred"
+   ]
+  },
+  {
+   "id": "l12",
+   "beat": "catch",
+   "emo": "deadpan",
+   "text": "Mac only. About five hours a week. And not on the twenty dollar plan.",
+   "speed": 1.14,
+   "pre": 0.14,
+   "stress": [
+    "Mac",
+    "five",
+    "twenty"
+   ]
+  },
+  {
+   "id": "l14",
+   "beat": "twist",
+   "emo": "gasp",
+   "text": "So within hours, one developer chose chaos.",
+   "speed": 1.13,
+   "pre": 0.34,
+   "stress": [
+    "chaos."
+   ]
+  },
+  {
+   "id": "l15",
+   "beat": "reveal",
+   "emo": "awe",
+   "text": "Walid Boulanouar built Freefall.",
+   "speed": 1.08,
+   "pre": 0.16,
+   "stress": [
+    "Freefall."
+   ]
+  },
+  {
+   "id": "l16",
+   "beat": "reveal",
+   "emo": "awe",
+   "text": "First version: about thirty minutes, he says.",
+   "speed": 1.13,
+   "pre": 0.14,
+   "stress": [
+    "thirty"
+   ]
+  },
+  {
+   "id": "l17",
+   "beat": "reveal",
+   "emo": "smug_sad",
+   "text": "He used Skydive. And a model from my own family.",
+   "speed": 1.12,
+   "pre": 0.16,
+   "stress": [
+    "family."
+   ]
+  },
+  {
+   "id": "l18",
+   "beat": "reveal",
+   "emo": "betrayed",
+   "text": "Traitor.",
+   "speed": 0.95,
+   "pre": 0.18,
+   "stress": [
+    "Traitor."
+   ]
+  },
+  {
+   "id": "l19",
+   "beat": "stack",
+   "emo": "awe",
+   "text": "Freefall is free, open source, and works with any model.",
+   "speed": 1.13,
+   "pre": 0.3,
+   "stress": [
+    "free,",
+    "open",
+    "any"
+   ]
+  },
+  {
+   "id": "l20",
+   "beat": "proof2",
+   "emo": "awe",
+   "text": "Twenty-six thousand stars and a hundred and thirty thousand downloads. In three days.",
+   "speed": 1.14,
+   "pre": 0.14,
+   "stress": [
+    "twenty-six",
+    "hundred",
+    "days."
+   ]
+  },
+  {
+   "id": "l22",
+   "beat": "free",
+   "emo": "neutral",
+   "text": "You only pay for the AI you plug in. Gemini, Groq and OpenRouter all give free keys.",
+   "speed": 1.14,
+   "pre": 0.26,
+   "stress": [
+    "plug",
+    "free"
+   ]
+  },
+  {
+   "id": "l24",
+   "beat": "free",
+   "emo": "neutral",
+   "text": "Limits apply. Windows and Linux are previews.",
+   "speed": 1.14,
+   "pre": 0.12,
+   "stress": [
+    "Limits",
+    "previews."
+   ]
+  },
+  {
+   "id": "l25",
+   "beat": "safe",
+   "emo": "neutral",
+   "text": "Start in dry-run mode. Escape twice stops it.",
+   "speed": 1.12,
+   "pre": 0.24,
+   "stress": [
+    "dry-run",
+    "twice"
+   ]
+  },
+  {
+   "id": "l26",
+   "beat": "cta",
+   "emo": "smug_sad",
+   "text": "Search Freefall on GitHub.",
+   "speed": 1.11,
+   "pre": 0.26,
+   "stress": [
+    "GitHub."
+   ]
+  },
+  {
+   "id": "l27",
+   "beat": "cta",
+   "emo": "pleading",
+   "text": "And Anthropic? Live video. Please.",
+   "speed": 1.0,
+   "pre": 0.18,
+   "stress": [
+    "Please."
+   ]
+  }
+ ]
+}

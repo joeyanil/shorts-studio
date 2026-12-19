@@ -1,0 +1,1818 @@
+{
+ "voice": "am_michael",
+ "duration": 67.028,
+ "lines": [
+  {
+   "id": "l01",
+   "beat": "hook",
+   "emo": "jealous",
+   "text": "OpenAI just shipped a feature I don't have.",
+   "start": 0.444,
+   "end": 3.066,
+   "stress": [
+    "don't"
+   ],
+   "start_clip": 0.42
+  },
+  {
+   "id": "l02",
+   "beat": "hook",
+   "emo": "shaken",
+   "text": "And I am not okay.",
+   "start": 3.344,
+   "end": 4.582,
+   "stress": [
+    "not"
+   ],
+   "start_clip": 3.246
+  },
+  {
+   "id": "l03",
+   "beat": "name",
+   "emo": "neutral",
+   "text": "It's called Skydive.",
+   "start": 4.864,
+   "end": 6.038,
+   "stress": [
+    "Skydive."
+   ],
+   "start_clip": 4.842
+  },
+  {
+   "id": "l04",
+   "beat": "how",
+   "emo": "smug_sad",
+   "text": "I take screenshots. One. At. A. Time.",
+   "start": 6.292,
+   "end": 8.692,
+   "stress": [
+    "Time."
+   ],
+   "start_clip": 6.198
+  },
+  {
+   "id": "l05",
+   "beat": "how",
+   "emo": "awe",
+   "text": "Skydive watches your screen as live video.",
+   "start": 8.908,
+   "end": 11.299,
+   "stress": [
+    "live"
+   ],
+   "start_clip": 8.872
+  },
+  {
+   "id": "l06",
+   "beat": "how",
+   "emo": "awe",
+   "text": "You talk. It clicks.",
+   "start": 11.464,
+   "end": 12.524,
+   "stress": [
+    "talk.",
+    "clicks."
+   ],
+   "start_clip": 11.439
+  },
+  {
+   "id": "l07",
+   "beat": "proof",
+   "emo": "awe",
+   "text": "OpenAI says it's over ten times faster.",
+   "start": 12.728,
+   "end": 15.321,
+   "stress": [
+    "ten"
+   ],
+   "start_clip": 12.704
+  },
+  {
+   "id": "l08",
+   "beat": "proof",
+   "emo": "awe",
+   "text": "Their own test: eleven minutes, down to two.",
+   "start": 15.484,
+   "end": 18.079,
+   "stress": [
+    "eleven",
+    "two."
+   ],
+   "start_clip": 15.461
+  },
+  {
+   "id": "l09",
+   "beat": "impressed",
+   "emo": "impressed",
+   "text": "Honestly? That's incredible.",
+   "start": 18.34,
+   "end": 20.072,
+   "stress": [
+    "incredible."
+   ],
+   "start_clip": 18.319
+  },
+  {
+   "id": "l10",
+   "beat": "impressed",
+   "emo": "jealous",
+   "text": "Competition is great. I hate it.",
+   "start": 20.236,
+   "end": 22.216,
+   "stress": [
+    "hate"
+   ],
+   "start_clip": 20.212
+  },
+  {
+   "id": "l11",
+   "beat": "catch",
+   "emo": "deadpan",
+   "text": "But it costs a hundred dollars a month.",
+   "start": 22.504,
+   "end": 24.485,
+   "stress": [
+    "hundred"
+   ],
+   "start_clip": 22.476
+  },
+  {
+   "id": "l12",
+   "beat": "catch",
+   "emo": "deadpan",
+   "text": "Mac only. About five hours a week. And not on the twenty dollar plan.",
+   "start": 24.652,
+   "end": 28.971,
+   "stress": [
+    "Mac",
+    "five",
+    "twenty"
+   ],
+   "start_clip": 24.625
+  },
+  {
+   "id": "l14",
+   "beat": "twist",
+   "emo": "gasp",
+   "text": "So within hours, one developer chose chaos.",
+   "start": 29.34,
+   "end": 32.0,
+   "stress": [
+    "chaos."
+   ],
+   "start_clip": 29.311
+  },
+  {
+   "id": "l15",
+   "beat": "reveal",
+   "emo": "awe",
+   "text": "Walid Boulanouar built Freefall.",
+   "start": 32.188,
+   "end": 34.005,
+   "stress": [
+    "Freefall."
+   ],
+   "start_clip": 32.16
+  },
+  {
+   "id": "l16",
+   "beat": "reveal",
+   "emo": "awe",
+   "text": "First version: about thirty minutes, he says.",
+   "start": 34.192,
+   "end": 36.677,
+   "stress": [
+    "thirty"
+   ],
+   "start_clip": 34.145
+  },
+  {
+   "id": "l17",
+   "beat": "reveal",
+   "emo": "smug_sad",
+   "text": "He used Skydive. And a model from my own family.",
+   "start": 36.888,
+   "end": 39.948,
+   "stress": [
+    "family."
+   ],
+   "start_clip": 36.837
+  },
+  {
+   "id": "l18",
+   "beat": "reveal",
+   "emo": "betrayed",
+   "text": "Traitor.",
+   "start": 40.152,
+   "end": 40.762,
+   "stress": [
+    "Traitor."
+   ],
+   "start_clip": 40.128
+  },
+  {
+   "id": "l19",
+   "beat": "stack",
+   "emo": "awe",
+   "text": "Freefall is free, open source, and works with any model.",
+   "start": 41.096,
+   "end": 44.444,
+   "stress": [
+    "free,",
+    "open",
+    "any"
+   ],
+   "start_clip": 41.062
+  },
+  {
+   "id": "l20",
+   "beat": "proof2",
+   "emo": "awe",
+   "text": "Twenty-six thousand stars and a hundred and thirty thousand downloads. In three days.",
+   "start": 44.608,
+   "end": 49.443,
+   "stress": [
+    "twenty-six",
+    "hundred",
+    "days."
+   ],
+   "start_clip": 44.584
+  },
+  {
+   "id": "l22",
+   "beat": "free",
+   "emo": "neutral",
+   "text": "You only pay for the AI you plug in. Gemini, Groq and OpenRouter all give free keys.",
+   "start": 49.732,
+   "end": 55.644,
+   "stress": [
+    "plug",
+    "free"
+   ],
+   "start_clip": 49.703
+  },
+  {
+   "id": "l24",
+   "beat": "free",
+   "emo": "neutral",
+   "text": "Limits apply. Windows and Linux are previews.",
+   "start": 55.788,
+   "end": 58.693,
+   "stress": [
+    "Limits",
+    "previews."
+   ],
+   "start_clip": 55.764
+  },
+  {
+   "id": "l25",
+   "beat": "safe",
+   "emo": "neutral",
+   "text": "Start in dry-run mode. Escape twice stops it.",
+   "start": 58.968,
+   "end": 61.972,
+   "stress": [
+    "dry-run",
+    "twice"
+   ],
+   "start_clip": 58.933
+  },
+  {
+   "id": "l26",
+   "beat": "cta",
+   "emo": "smug_sad",
+   "text": "Search Freefall on GitHub.",
+   "start": 62.268,
+   "end": 63.84,
+   "stress": [
+    "GitHub."
+   ],
+   "start_clip": 62.232
+  },
+  {
+   "id": "l27",
+   "beat": "cta",
+   "emo": "pleading",
+   "text": "And Anthropic? Live video. Please.",
+   "start": 64.044,
+   "end": 66.478,
+   "stress": [
+    "Please."
+   ],
+   "start_clip": 64.02
+  }
+ ],
+ "words": [
+  {
+   "w": "OpenAI",
+   "start": 0.444,
+   "end": 0.936,
+   "line": "l01",
+   "idx": 0,
+   "start_est": 0.42
+  },
+  {
+   "w": "just",
+   "start": 0.956,
+   "end": 1.304,
+   "line": "l01",
+   "idx": 1,
+   "start_est": 0.956
+  },
+  {
+   "w": "shipped",
+   "start": 1.324,
+   "end": 1.684,
+   "line": "l01",
+   "idx": 2,
+   "start_est": 1.289,
+   "refined": true
+  },
+  {
+   "w": "a",
+   "start": 1.704,
+   "end": 1.86,
+   "line": "l01",
+   "idx": 3,
+   "start_est": 1.711,
+   "refined": true
+  },
+  {
+   "w": "feature",
+   "start": 1.88,
+   "end": 2.296,
+   "line": "l01",
+   "idx": 4,
+   "start_est": 1.886,
+   "refined": true
+  },
+  {
+   "w": "I",
+   "start": 2.316,
+   "end": 2.374,
+   "line": "l01",
+   "idx": 5,
+   "start_est": 2.345,
+   "refined": true
+  },
+  {
+   "w": "don't",
+   "start": 2.394,
+   "end": 2.66,
+   "line": "l01",
+   "idx": 6,
+   "start_est": 2.394
+  },
+  {
+   "w": "have.",
+   "start": 2.68,
+   "end": 3.066,
+   "line": "l01",
+   "idx": 7,
+   "start_est": 2.645,
+   "refined": true
+  },
+  {
+   "w": "And",
+   "start": 3.344,
+   "end": 3.425,
+   "line": "l02",
+   "idx": 0,
+   "start_est": 3.246
+  },
+  {
+   "w": "I",
+   "start": 3.445,
+   "end": 3.69,
+   "line": "l02",
+   "idx": 1,
+   "start_est": 3.445
+  },
+  {
+   "w": "am",
+   "start": 3.71,
+   "end": 3.764,
+   "line": "l02",
+   "idx": 2,
+   "start_est": 3.71
+  },
+  {
+   "w": "not",
+   "start": 3.784,
+   "end": 4.152,
+   "line": "l02",
+   "idx": 3,
+   "start_est": 3.784
+  },
+  {
+   "w": "okay.",
+   "start": 4.172,
+   "end": 4.582,
+   "line": "l02",
+   "idx": 4,
+   "start_est": 4.133,
+   "refined": true
+  },
+  {
+   "w": "It's",
+   "start": 4.864,
+   "end": 5.012,
+   "line": "l03",
+   "idx": 0,
+   "start_est": 4.842
+  },
+  {
+   "w": "called",
+   "start": 5.032,
+   "end": 5.408,
+   "line": "l03",
+   "idx": 1,
+   "start_est": 5.061,
+   "refined": true
+  },
+  {
+   "w": "Skydive.",
+   "start": 5.428,
+   "end": 6.038,
+   "line": "l03",
+   "idx": 2,
+   "start_est": 5.437,
+   "refined": true
+  },
+  {
+   "w": "I",
+   "start": 6.292,
+   "end": 6.396,
+   "line": "l04",
+   "idx": 0,
+   "start_est": 6.198
+  },
+  {
+   "w": "take",
+   "start": 6.416,
+   "end": 6.66,
+   "line": "l04",
+   "idx": 1,
+   "start_est": 6.418,
+   "refined": true
+  },
+  {
+   "w": "screenshots.",
+   "start": 6.68,
+   "end": 7.316,
+   "line": "l04",
+   "idx": 2,
+   "start_est": 6.688,
+   "refined": true
+  },
+  {
+   "w": "One.",
+   "start": 7.336,
+   "end": 7.716,
+   "line": "l04",
+   "idx": 3,
+   "start_est": 7.332,
+   "refined": true
+  },
+  {
+   "w": "At.",
+   "start": 7.736,
+   "end": 7.924,
+   "line": "l04",
+   "idx": 4,
+   "start_est": 7.742,
+   "refined": true
+  },
+  {
+   "w": "A.",
+   "start": 7.944,
+   "end": 8.164,
+   "line": "l04",
+   "idx": 5,
+   "start_est": 7.95,
+   "refined": true
+  },
+  {
+   "w": "Time.",
+   "start": 8.184,
+   "end": 8.692,
+   "line": "l04",
+   "idx": 6,
+   "start_est": 8.242,
+   "refined": true
+  },
+  {
+   "w": "Skydive",
+   "start": 8.908,
+   "end": 9.452,
+   "line": "l05",
+   "idx": 0,
+   "start_est": 8.872
+  },
+  {
+   "w": "watches",
+   "start": 9.472,
+   "end": 9.656,
+   "line": "l05",
+   "idx": 1,
+   "start_est": 9.401,
+   "refined": true
+  },
+  {
+   "w": "your",
+   "start": 9.676,
+   "end": 10.052,
+   "line": "l05",
+   "idx": 2,
+   "start_est": 9.76,
+   "refined": true
+  },
+  {
+   "w": "screen",
+   "start": 10.072,
+   "end": 10.42,
+   "line": "l05",
+   "idx": 3,
+   "start_est": 10.083,
+   "refined": true
+  },
+  {
+   "w": "as",
+   "start": 10.44,
+   "end": 10.568,
+   "line": "l05",
+   "idx": 4,
+   "start_est": 10.412,
+   "refined": true
+  },
+  {
+   "w": "live",
+   "start": 10.588,
+   "end": 10.687,
+   "line": "l05",
+   "idx": 5,
+   "start_est": 10.57,
+   "refined": true
+  },
+  {
+   "w": "video.",
+   "start": 10.707,
+   "end": 11.299,
+   "line": "l05",
+   "idx": 6,
+   "start_est": 10.707
+  },
+  {
+   "w": "You",
+   "start": 11.464,
+   "end": 11.596,
+   "line": "l06",
+   "idx": 0,
+   "start_est": 11.439
+  },
+  {
+   "w": "talk.",
+   "start": 11.616,
+   "end": 11.992,
+   "line": "l06",
+   "idx": 1,
+   "start_est": 11.625,
+   "refined": true
+  },
+  {
+   "w": "It",
+   "start": 12.012,
+   "end": 12.062,
+   "line": "l06",
+   "idx": 2,
+   "start_est": 12.021,
+   "refined": true
+  },
+  {
+   "w": "clicks.",
+   "start": 12.074,
+   "end": 12.524,
+   "line": "l06",
+   "idx": 3,
+   "start_est": 12.074
+  },
+  {
+   "w": "OpenAI",
+   "start": 12.728,
+   "end": 13.221,
+   "line": "l07",
+   "idx": 0,
+   "start_est": 12.704
+  },
+  {
+   "w": "says",
+   "start": 13.241,
+   "end": 13.58,
+   "line": "l07",
+   "idx": 1,
+   "start_est": 13.241
+  },
+  {
+   "w": "it's",
+   "start": 13.6,
+   "end": 13.684,
+   "line": "l07",
+   "idx": 2,
+   "start_est": 13.595,
+   "refined": true
+  },
+  {
+   "w": "over",
+   "start": 13.704,
+   "end": 14.156,
+   "line": "l07",
+   "idx": 3,
+   "start_est": 13.707,
+   "refined": true
+  },
+  {
+   "w": "ten",
+   "start": 14.176,
+   "end": 14.42,
+   "line": "l07",
+   "idx": 4,
+   "start_est": 14.174,
+   "refined": true
+  },
+  {
+   "w": "times",
+   "start": 14.44,
+   "end": 14.832,
+   "line": "l07",
+   "idx": 5,
+   "start_est": 14.419,
+   "refined": true
+  },
+  {
+   "w": "faster.",
+   "start": 14.852,
+   "end": 15.321,
+   "line": "l07",
+   "idx": 6,
+   "start_est": 14.828,
+   "refined": true
+  },
+  {
+   "w": "Their",
+   "start": 15.484,
+   "end": 15.612,
+   "line": "l08",
+   "idx": 0,
+   "start_est": 15.461
+  },
+  {
+   "w": "own",
+   "start": 15.632,
+   "end": 15.872,
+   "line": "l08",
+   "idx": 1,
+   "start_est": 15.653,
+   "refined": true
+  },
+  {
+   "w": "test",
+   "start": 15.892,
+   "end": 16.112,
+   "line": "l08",
+   "idx": 2,
+   "start_est": 15.902,
+   "refined": true
+  },
+  {
+   "w": "eleven",
+   "start": 16.132,
+   "end": 16.536,
+   "line": "l08",
+   "idx": 3,
+   "start_est": 16.137,
+   "refined": true
+  },
+  {
+   "w": "minutes,",
+   "start": 16.556,
+   "end": 17.292,
+   "line": "l08",
+   "idx": 4,
+   "start_est": 16.631,
+   "refined": true
+  },
+  {
+   "w": "down",
+   "start": 17.312,
+   "end": 17.696,
+   "line": "l08",
+   "idx": 5,
+   "start_est": 17.312,
+   "refined": true
+  },
+  {
+   "w": "to",
+   "start": 17.716,
+   "end": 17.766,
+   "line": "l08",
+   "idx": 6,
+   "start_est": 17.604,
+   "refined": true
+  },
+  {
+   "w": "two.",
+   "start": 17.719,
+   "end": 18.079,
+   "line": "l08",
+   "idx": 7,
+   "start_est": 17.719
+  },
+  {
+   "w": "Honestly?",
+   "start": 18.34,
+   "end": 19.012,
+   "line": "l09",
+   "idx": 0,
+   "start_est": 18.319
+  },
+  {
+   "w": "That's",
+   "start": 19.032,
+   "end": 19.22,
+   "line": "l09",
+   "idx": 1,
+   "start_est": 19.033,
+   "refined": true
+  },
+  {
+   "w": "incredible.",
+   "start": 19.24,
+   "end": 20.072,
+   "line": "l09",
+   "idx": 2,
+   "start_est": 19.245,
+   "refined": true
+  },
+  {
+   "w": "Competition",
+   "start": 20.236,
+   "end": 21.064,
+   "line": "l10",
+   "idx": 0,
+   "start_est": 20.212
+  },
+  {
+   "w": "is",
+   "start": 21.084,
+   "end": 21.134,
+   "line": "l10",
+   "idx": 1,
+   "start_est": 21.06,
+   "refined": true
+  },
+  {
+   "w": "great.",
+   "start": 21.11,
+   "end": 21.568,
+   "line": "l10",
+   "idx": 2,
+   "start_est": 21.11
+  },
+  {
+   "w": "I",
+   "start": 21.588,
+   "end": 21.638,
+   "line": "l10",
+   "idx": 3,
+   "start_est": 21.591,
+   "refined": true
+  },
+  {
+   "w": "hate",
+   "start": 21.641,
+   "end": 21.844,
+   "line": "l10",
+   "idx": 4,
+   "start_est": 21.641
+  },
+  {
+   "w": "it.",
+   "start": 21.864,
+   "end": 22.216,
+   "line": "l10",
+   "idx": 5,
+   "start_est": 21.861,
+   "refined": true
+  },
+  {
+   "w": "But",
+   "start": 22.504,
+   "end": 22.644,
+   "line": "l11",
+   "idx": 0,
+   "start_est": 22.476
+  },
+  {
+   "w": "it",
+   "start": 22.664,
+   "end": 22.956,
+   "line": "l11",
+   "idx": 1,
+   "start_est": 22.664,
+   "refined": true
+  },
+  {
+   "w": "costs",
+   "start": 22.976,
+   "end": 23.026,
+   "line": "l11",
+   "idx": 2,
+   "start_est": 22.884,
+   "refined": true
+  },
+  {
+   "w": "a",
+   "start": 23.032,
+   "end": 23.168,
+   "line": "l11",
+   "idx": 3,
+   "start_est": 23.034,
+   "refined": true
+  },
+  {
+   "w": "hundred",
+   "start": 23.188,
+   "end": 23.56,
+   "line": "l11",
+   "idx": 4,
+   "start_est": 23.178,
+   "refined": true
+  },
+  {
+   "w": "dollars",
+   "start": 23.58,
+   "end": 23.966,
+   "line": "l11",
+   "idx": 5,
+   "start_est": 23.588,
+   "refined": true
+  },
+  {
+   "w": "a",
+   "start": 23.986,
+   "end": 24.276,
+   "line": "l11",
+   "idx": 6,
+   "start_est": 23.986
+  },
+  {
+   "w": "month.",
+   "start": 24.296,
+   "end": 24.485,
+   "line": "l11",
+   "idx": 7,
+   "start_est": 24.214,
+   "refined": true
+  },
+  {
+   "w": "Mac",
+   "start": 24.652,
+   "end": 24.836,
+   "line": "l12",
+   "idx": 0,
+   "start_est": 24.625
+  },
+  {
+   "w": "only.",
+   "start": 24.856,
+   "end": 25.42,
+   "line": "l12",
+   "idx": 1,
+   "start_est": 24.865,
+   "refined": true
+  },
+  {
+   "w": "About",
+   "start": 25.44,
+   "end": 25.656,
+   "line": "l12",
+   "idx": 2,
+   "start_est": 25.379,
+   "refined": true
+  },
+  {
+   "w": "five",
+   "start": 25.676,
+   "end": 26.04,
+   "line": "l12",
+   "idx": 3,
+   "start_est": 25.762,
+   "refined": true
+  },
+  {
+   "w": "hours",
+   "start": 26.06,
+   "end": 26.336,
+   "line": "l12",
+   "idx": 4,
+   "start_est": 26.067,
+   "refined": true
+  },
+  {
+   "w": "a",
+   "start": 26.356,
+   "end": 26.406,
+   "line": "l12",
+   "idx": 5,
+   "start_est": 26.368,
+   "refined": true
+  },
+  {
+   "w": "week.",
+   "start": 26.405,
+   "end": 26.856,
+   "line": "l12",
+   "idx": 6,
+   "start_est": 26.405
+  },
+  {
+   "w": "And",
+   "start": 26.876,
+   "end": 27.068,
+   "line": "l12",
+   "idx": 7,
+   "start_est": 26.87,
+   "refined": true
+  },
+  {
+   "w": "not",
+   "start": 27.088,
+   "end": 27.176,
+   "line": "l12",
+   "idx": 8,
+   "start_est": 27.095,
+   "refined": true
+  },
+  {
+   "w": "on",
+   "start": 27.196,
+   "end": 27.4,
+   "line": "l12",
+   "idx": 9,
+   "start_est": 27.226,
+   "refined": true
+  },
+  {
+   "w": "the",
+   "start": 27.42,
+   "end": 27.732,
+   "line": "l12",
+   "idx": 10,
+   "start_est": 27.417,
+   "refined": true
+  },
+  {
+   "w": "twenty",
+   "start": 27.752,
+   "end": 28.068,
+   "line": "l12",
+   "idx": 11,
+   "start_est": 27.748,
+   "refined": true
+  },
+  {
+   "w": "dollar",
+   "start": 28.088,
+   "end": 28.568,
+   "line": "l12",
+   "idx": 12,
+   "start_est": 28.093,
+   "refined": true
+  },
+  {
+   "w": "plan.",
+   "start": 28.588,
+   "end": 28.971,
+   "line": "l12",
+   "idx": 13,
+   "start_est": 28.595,
+   "refined": true
+  },
+  {
+   "w": "So",
+   "start": 29.34,
+   "end": 29.572,
+   "line": "l14",
+   "idx": 0,
+   "start_est": 29.311
+  },
+  {
+   "w": "within",
+   "start": 29.592,
+   "end": 30.06,
+   "line": "l14",
+   "idx": 1,
+   "start_est": 29.564,
+   "refined": true
+  },
+  {
+   "w": "hours,",
+   "start": 30.08,
+   "end": 30.32,
+   "line": "l14",
+   "idx": 2,
+   "start_est": 30.007,
+   "refined": true
+  },
+  {
+   "w": "one",
+   "start": 30.34,
+   "end": 30.7,
+   "line": "l14",
+   "idx": 3,
+   "start_est": 30.314,
+   "refined": true
+  },
+  {
+   "w": "developer",
+   "start": 30.72,
+   "end": 31.384,
+   "line": "l14",
+   "idx": 4,
+   "start_est": 30.597,
+   "refined": true
+  },
+  {
+   "w": "chose",
+   "start": 31.404,
+   "end": 31.784,
+   "line": "l14",
+   "idx": 5,
+   "start_est": 31.388,
+   "refined": true
+  },
+  {
+   "w": "chaos.",
+   "start": 31.804,
+   "end": 32.0,
+   "line": "l14",
+   "idx": 6,
+   "start_est": 31.67,
+   "refined": true
+  },
+  {
+   "w": "Walid",
+   "start": 32.188,
+   "end": 32.556,
+   "line": "l15",
+   "idx": 0,
+   "start_est": 32.16
+  },
+  {
+   "w": "Boulanouar",
+   "start": 32.576,
+   "end": 33.208,
+   "line": "l15",
+   "idx": 1,
+   "start_est": 32.583,
+   "refined": true
+  },
+  {
+   "w": "built",
+   "start": 33.228,
+   "end": 33.356,
+   "line": "l15",
+   "idx": 2,
+   "start_est": 33.236,
+   "refined": true
+  },
+  {
+   "w": "Freefall.",
+   "start": 33.376,
+   "end": 34.005,
+   "line": "l15",
+   "idx": 3,
+   "start_est": 33.378,
+   "refined": true
+  },
+  {
+   "w": "First",
+   "start": 34.192,
+   "end": 34.448,
+   "line": "l16",
+   "idx": 0,
+   "start_est": 34.145
+  },
+  {
+   "w": "version",
+   "start": 34.468,
+   "end": 34.956,
+   "line": "l16",
+   "idx": 1,
+   "start_est": 34.462,
+   "refined": true
+  },
+  {
+   "w": "about",
+   "start": 34.976,
+   "end": 35.124,
+   "line": "l16",
+   "idx": 2,
+   "start_est": 34.88,
+   "refined": true
+  },
+  {
+   "w": "thirty",
+   "start": 35.144,
+   "end": 35.552,
+   "line": "l16",
+   "idx": 3,
+   "start_est": 35.149,
+   "refined": true
+  },
+  {
+   "w": "minutes,",
+   "start": 35.572,
+   "end": 36.076,
+   "line": "l16",
+   "idx": 4,
+   "start_est": 35.58,
+   "refined": true
+  },
+  {
+   "w": "he",
+   "start": 36.096,
+   "end": 36.5,
+   "line": "l16",
+   "idx": 5,
+   "start_est": 36.108,
+   "refined": true
+  },
+  {
+   "w": "says.",
+   "start": 36.52,
+   "end": 36.677,
+   "line": "l16",
+   "idx": 6,
+   "start_est": 36.377,
+   "refined": true
+  },
+  {
+   "w": "He",
+   "start": 36.888,
+   "end": 36.973,
+   "line": "l17",
+   "idx": 0,
+   "start_est": 36.837
+  },
+  {
+   "w": "used",
+   "start": 36.993,
+   "end": 37.36,
+   "line": "l17",
+   "idx": 1,
+   "start_est": 36.993
+  },
+  {
+   "w": "Skydive.",
+   "start": 37.38,
+   "end": 37.952,
+   "line": "l17",
+   "idx": 2,
+   "start_est": 37.386,
+   "refined": true
+  },
+  {
+   "w": "And",
+   "start": 37.972,
+   "end": 38.196,
+   "line": "l17",
+   "idx": 3,
+   "start_est": 37.961,
+   "refined": true
+  },
+  {
+   "w": "a",
+   "start": 38.216,
+   "end": 38.266,
+   "line": "l17",
+   "idx": 4,
+   "start_est": 38.193,
+   "refined": true
+  },
+  {
+   "w": "model",
+   "start": 38.236,
+   "end": 38.664,
+   "line": "l17",
+   "idx": 5,
+   "start_est": 38.236
+  },
+  {
+   "w": "from",
+   "start": 38.684,
+   "end": 38.88,
+   "line": "l17",
+   "idx": 6,
+   "start_est": 38.688,
+   "refined": true
+  },
+  {
+   "w": "my",
+   "start": 38.9,
+   "end": 39.164,
+   "line": "l17",
+   "idx": 7,
+   "start_est": 38.903,
+   "refined": true
+  },
+  {
+   "w": "own",
+   "start": 39.184,
+   "end": 39.234,
+   "line": "l17",
+   "idx": 8,
+   "start_est": 39.159,
+   "refined": true
+  },
+  {
+   "w": "family.",
+   "start": 39.228,
+   "end": 39.948,
+   "line": "l17",
+   "idx": 9,
+   "start_est": 39.228
+  },
+  {
+   "w": "Traitor.",
+   "start": 40.152,
+   "end": 40.762,
+   "line": "l18",
+   "idx": 0,
+   "start_est": 40.128
+  },
+  {
+   "w": "Freefall",
+   "start": 41.096,
+   "end": 41.572,
+   "line": "l19",
+   "idx": 0,
+   "start_est": 41.062
+  },
+  {
+   "w": "is",
+   "start": 41.592,
+   "end": 41.816,
+   "line": "l19",
+   "idx": 1,
+   "start_est": 41.569,
+   "refined": true
+  },
+  {
+   "w": "free,",
+   "start": 41.836,
+   "end": 42.172,
+   "line": "l19",
+   "idx": 2,
+   "start_est": 41.811,
+   "refined": true
+  },
+  {
+   "w": "open",
+   "start": 42.192,
+   "end": 42.364,
+   "line": "l19",
+   "idx": 3,
+   "start_est": 42.141,
+   "refined": true
+  },
+  {
+   "w": "source,",
+   "start": 42.384,
+   "end": 42.852,
+   "line": "l19",
+   "idx": 4,
+   "start_est": 42.38,
+   "refined": true
+  },
+  {
+   "w": "and",
+   "start": 42.872,
+   "end": 43.012,
+   "line": "l19",
+   "idx": 5,
+   "start_est": 42.875,
+   "refined": true
+  },
+  {
+   "w": "works",
+   "start": 43.032,
+   "end": 43.244,
+   "line": "l19",
+   "idx": 6,
+   "start_est": 42.999,
+   "refined": true
+  },
+  {
+   "w": "with",
+   "start": 43.264,
+   "end": 43.564,
+   "line": "l19",
+   "idx": 7,
+   "start_est": 43.267,
+   "refined": true
+  },
+  {
+   "w": "any",
+   "start": 43.584,
+   "end": 43.78,
+   "line": "l19",
+   "idx": 8,
+   "start_est": 43.594,
+   "refined": true
+  },
+  {
+   "w": "model.",
+   "start": 43.8,
+   "end": 44.444,
+   "line": "l19",
+   "idx": 9,
+   "start_est": 43.856,
+   "refined": true
+  },
+  {
+   "w": "Twenty-six",
+   "start": 44.608,
+   "end": 45.132,
+   "line": "l20",
+   "idx": 0,
+   "start_est": 44.584
+  },
+  {
+   "w": "thousand",
+   "start": 45.152,
+   "end": 45.584,
+   "line": "l20",
+   "idx": 1,
+   "start_est": 45.165,
+   "refined": true
+  },
+  {
+   "w": "stars",
+   "start": 45.604,
+   "end": 45.952,
+   "line": "l20",
+   "idx": 2,
+   "start_est": 45.679,
+   "refined": true
+  },
+  {
+   "w": "and",
+   "start": 45.972,
+   "end": 46.228,
+   "line": "l20",
+   "idx": 3,
+   "start_est": 45.975,
+   "refined": true
+  },
+  {
+   "w": "a",
+   "start": 46.248,
+   "end": 46.468,
+   "line": "l20",
+   "idx": 4,
+   "start_est": 46.19,
+   "refined": true
+  },
+  {
+   "w": "hundred",
+   "start": 46.488,
+   "end": 46.756,
+   "line": "l20",
+   "idx": 5,
+   "start_est": 46.445,
+   "refined": true
+  },
+  {
+   "w": "and",
+   "start": 46.776,
+   "end": 47.068,
+   "line": "l20",
+   "idx": 6,
+   "start_est": 46.776,
+   "refined": true
+  },
+  {
+   "w": "thirty",
+   "start": 47.088,
+   "end": 47.452,
+   "line": "l20",
+   "idx": 7,
+   "start_est": 47.09,
+   "refined": true
+  },
+  {
+   "w": "thousand",
+   "start": 47.472,
+   "end": 48.0,
+   "line": "l20",
+   "idx": 8,
+   "start_est": 47.476,
+   "refined": true
+  },
+  {
+   "w": "downloads.",
+   "start": 48.02,
+   "end": 48.692,
+   "line": "l20",
+   "idx": 9,
+   "start_est": 48.026,
+   "refined": true
+  },
+  {
+   "w": "In",
+   "start": 48.712,
+   "end": 48.762,
+   "line": "l20",
+   "idx": 10,
+   "start_est": 48.621,
+   "refined": true
+  },
+  {
+   "w": "three",
+   "start": 48.735,
+   "end": 49.208,
+   "line": "l20",
+   "idx": 11,
+   "start_est": 48.735
+  },
+  {
+   "w": "days.",
+   "start": 49.228,
+   "end": 49.443,
+   "line": "l20",
+   "idx": 12,
+   "start_est": 49.149,
+   "refined": true
+  },
+  {
+   "w": "You",
+   "start": 49.732,
+   "end": 50.024,
+   "line": "l22",
+   "idx": 0,
+   "start_est": 49.703
+  },
+  {
+   "w": "only",
+   "start": 50.044,
+   "end": 50.324,
+   "line": "l22",
+   "idx": 1,
+   "start_est": 50.021,
+   "refined": true
+  },
+  {
+   "w": "pay",
+   "start": 50.344,
+   "end": 50.56,
+   "line": "l22",
+   "idx": 2,
+   "start_est": 50.346,
+   "refined": true
+  },
+  {
+   "w": "for",
+   "start": 50.58,
+   "end": 50.806,
+   "line": "l22",
+   "idx": 3,
+   "start_est": 50.575,
+   "refined": true
+  },
+  {
+   "w": "the",
+   "start": 50.826,
+   "end": 51.196,
+   "line": "l22",
+   "idx": 4,
+   "start_est": 50.826
+  },
+  {
+   "w": "AI",
+   "start": 51.216,
+   "end": 51.271,
+   "line": "l22",
+   "idx": 5,
+   "start_est": 51.196,
+   "refined": true
+  },
+  {
+   "w": "you",
+   "start": 51.291,
+   "end": 51.78,
+   "line": "l22",
+   "idx": 6,
+   "start_est": 51.291
+  },
+  {
+   "w": "plug",
+   "start": 51.8,
+   "end": 51.85,
+   "line": "l22",
+   "idx": 7,
+   "start_est": 51.656,
+   "refined": true
+  },
+  {
+   "w": "in.",
+   "start": 51.822,
+   "end": 52.124,
+   "line": "l22",
+   "idx": 8,
+   "start_est": 51.822
+  },
+  {
+   "w": "Gemini,",
+   "start": 52.144,
+   "end": 52.976,
+   "line": "l22",
+   "idx": 9,
+   "start_est": 52.151,
+   "refined": true
+  },
+  {
+   "w": "Groq",
+   "start": 52.996,
+   "end": 53.38,
+   "line": "l22",
+   "idx": 10,
+   "start_est": 52.978,
+   "refined": true
+  },
+  {
+   "w": "and",
+   "start": 53.4,
+   "end": 53.584,
+   "line": "l22",
+   "idx": 11,
+   "start_est": 53.312,
+   "refined": true
+  },
+  {
+   "w": "OpenRouter",
+   "start": 53.604,
+   "end": 54.388,
+   "line": "l22",
+   "idx": 12,
+   "start_est": 53.561,
+   "refined": true
+  },
+  {
+   "w": "all",
+   "start": 54.408,
+   "end": 54.636,
+   "line": "l22",
+   "idx": 13,
+   "start_est": 54.409,
+   "refined": true
+  },
+  {
+   "w": "give",
+   "start": 54.656,
+   "end": 54.912,
+   "line": "l22",
+   "idx": 14,
+   "start_est": 54.659,
+   "refined": true
+  },
+  {
+   "w": "free",
+   "start": 54.932,
+   "end": 55.188,
+   "line": "l22",
+   "idx": 15,
+   "start_est": 54.935,
+   "refined": true
+  },
+  {
+   "w": "keys.",
+   "start": 55.208,
+   "end": 55.644,
+   "line": "l22",
+   "idx": 16,
+   "start_est": 55.212,
+   "refined": true
+  },
+  {
+   "w": "Limits",
+   "start": 55.788,
+   "end": 56.2,
+   "line": "l24",
+   "idx": 0,
+   "start_est": 55.764
+  },
+  {
+   "w": "apply.",
+   "start": 56.22,
+   "end": 56.668,
+   "line": "l24",
+   "idx": 1,
+   "start_est": 56.218,
+   "refined": true
+  },
+  {
+   "w": "Windows",
+   "start": 56.688,
+   "end": 57.14,
+   "line": "l24",
+   "idx": 2,
+   "start_est": 56.676,
+   "refined": true
+  },
+  {
+   "w": "and",
+   "start": 57.16,
+   "end": 57.392,
+   "line": "l24",
+   "idx": 3,
+   "start_est": 57.158,
+   "refined": true
+  },
+  {
+   "w": "Linux",
+   "start": 57.412,
+   "end": 57.836,
+   "line": "l24",
+   "idx": 4,
+   "start_est": 57.399,
+   "refined": true
+  },
+  {
+   "w": "are",
+   "start": 57.856,
+   "end": 58.064,
+   "line": "l24",
+   "idx": 5,
+   "start_est": 57.861,
+   "refined": true
+  },
+  {
+   "w": "previews.",
+   "start": 58.084,
+   "end": 58.693,
+   "line": "l24",
+   "idx": 6,
+   "start_est": 58.075,
+   "refined": true
+  },
+  {
+   "w": "Start",
+   "start": 58.968,
+   "end": 59.208,
+   "line": "l25",
+   "idx": 0,
+   "start_est": 58.933
+  },
+  {
+   "w": "in",
+   "start": 59.228,
+   "end": 59.368,
+   "line": "l25",
+   "idx": 1,
+   "start_est": 59.218,
+   "refined": true
+  },
+  {
+   "w": "dry-run",
+   "start": 59.388,
+   "end": 59.962,
+   "line": "l25",
+   "idx": 2,
+   "start_est": 59.421,
+   "refined": true
+  },
+  {
+   "w": "mode.",
+   "start": 59.982,
+   "end": 60.328,
+   "line": "l25",
+   "idx": 3,
+   "start_est": 59.982
+  },
+  {
+   "w": "Escape",
+   "start": 60.348,
+   "end": 61.06,
+   "line": "l25",
+   "idx": 4,
+   "start_est": 60.397,
+   "refined": true
+  },
+  {
+   "w": "twice",
+   "start": 61.08,
+   "end": 61.148,
+   "line": "l25",
+   "idx": 5,
+   "start_est": 61.023,
+   "refined": true
+  },
+  {
+   "w": "stops",
+   "start": 61.168,
+   "end": 61.472,
+   "line": "l25",
+   "idx": 6,
+   "start_est": 61.252,
+   "refined": true
+  },
+  {
+   "w": "it.",
+   "start": 61.492,
+   "end": 61.972,
+   "line": "l25",
+   "idx": 7,
+   "start_est": 61.564,
+   "refined": true
+  },
+  {
+   "w": "Search",
+   "start": 62.268,
+   "end": 62.452,
+   "line": "l26",
+   "idx": 0,
+   "start_est": 62.232
+  },
+  {
+   "w": "Freefall",
+   "start": 62.472,
+   "end": 63.031,
+   "line": "l26",
+   "idx": 1,
+   "start_est": 62.48,
+   "refined": true
+  },
+  {
+   "w": "on",
+   "start": 63.051,
+   "end": 63.272,
+   "line": "l26",
+   "idx": 2,
+   "start_est": 63.051
+  },
+  {
+   "w": "GitHub.",
+   "start": 63.292,
+   "end": 63.84,
+   "line": "l26",
+   "idx": 3,
+   "start_est": 63.291,
+   "refined": true
+  },
+  {
+   "w": "And",
+   "start": 64.044,
+   "end": 64.316,
+   "line": "l27",
+   "idx": 0,
+   "start_est": 64.02
+  },
+  {
+   "w": "Anthropic?",
+   "start": 64.336,
+   "end": 65.048,
+   "line": "l27",
+   "idx": 1,
+   "start_est": 64.316,
+   "refined": true
+  },
+  {
+   "w": "Live",
+   "start": 65.068,
+   "end": 65.436,
+   "line": "l27",
+   "idx": 2,
+   "start_est": 65.066,
+   "refined": true
+  },
+  {
+   "w": "video.",
+   "start": 65.456,
+   "end": 65.932,
+   "line": "l27",
+   "idx": 3,
+   "start_est": 65.425,
+   "refined": true
+  },
+  {
+   "w": "Please.",
+   "start": 65.952,
+   "end": 66.478,
+   "line": "l27",
+   "idx": 4,
+   "start_est": 65.953,
+   "refined": true
+  }
+ ]
+}

@@ -1,0 +1,1261 @@
+{
+ "lines": [
+  {
+   "id": "l01",
+   "start": 0.42,
+   "onset": 0.444,
+   "diff_ms": 24
+  },
+  {
+   "id": "l02",
+   "start": 3.246,
+   "onset": 3.344,
+   "diff_ms": 98
+  },
+  {
+   "id": "l03",
+   "start": 4.842,
+   "onset": 4.864,
+   "diff_ms": 22
+  },
+  {
+   "id": "l04",
+   "start": 6.198,
+   "onset": 6.292,
+   "diff_ms": 94
+  },
+  {
+   "id": "l05",
+   "start": 8.872,
+   "onset": 8.908,
+   "diff_ms": 36
+  },
+  {
+   "id": "l06",
+   "start": 11.439,
+   "onset": 11.464,
+   "diff_ms": 25
+  },
+  {
+   "id": "l07",
+   "start": 12.704,
+   "onset": 12.728,
+   "diff_ms": 24
+  },
+  {
+   "id": "l08",
+   "start": 15.461,
+   "onset": 15.484,
+   "diff_ms": 23
+  },
+  {
+   "id": "l09",
+   "start": 18.319,
+   "onset": 18.34,
+   "diff_ms": 21
+  },
+  {
+   "id": "l10",
+   "start": 20.212,
+   "onset": 20.236,
+   "diff_ms": 24
+  },
+  {
+   "id": "l11",
+   "start": 22.476,
+   "onset": 22.504,
+   "diff_ms": 28
+  },
+  {
+   "id": "l12",
+   "start": 24.625,
+   "onset": 24.652,
+   "diff_ms": 27
+  },
+  {
+   "id": "l14",
+   "start": 29.311,
+   "onset": 29.34,
+   "diff_ms": 29
+  },
+  {
+   "id": "l15",
+   "start": 32.16,
+   "onset": 32.188,
+   "diff_ms": 28
+  },
+  {
+   "id": "l16",
+   "start": 34.145,
+   "onset": 34.192,
+   "diff_ms": 47
+  },
+  {
+   "id": "l17",
+   "start": 36.837,
+   "onset": 36.888,
+   "diff_ms": 51
+  },
+  {
+   "id": "l18",
+   "start": 40.128,
+   "onset": 40.152,
+   "diff_ms": 24
+  },
+  {
+   "id": "l19",
+   "start": 41.062,
+   "onset": 41.096,
+   "diff_ms": 34
+  },
+  {
+   "id": "l20",
+   "start": 44.584,
+   "onset": 44.608,
+   "diff_ms": 24
+  },
+  {
+   "id": "l22",
+   "start": 49.703,
+   "onset": 49.732,
+   "diff_ms": 29
+  },
+  {
+   "id": "l24",
+   "start": 55.764,
+   "onset": 55.788,
+   "diff_ms": 24
+  },
+  {
+   "id": "l25",
+   "start": 58.933,
+   "onset": 58.968,
+   "diff_ms": 35
+  },
+  {
+   "id": "l26",
+   "start": 62.232,
+   "onset": 62.268,
+   "diff_ms": 36
+  },
+  {
+   "id": "l27",
+   "start": 64.02,
+   "onset": 64.044,
+   "diff_ms": 24
+  }
+ ],
+ "words": [
+  {
+   "line": "l01",
+   "word": "just",
+   "est": 0.956,
+   "final": 0.956,
+   "depth_db": 2.7,
+   "refined": false
+  },
+  {
+   "line": "l01",
+   "word": "shipped",
+   "est": 1.289,
+   "final": 1.324,
+   "depth_db": 13.1,
+   "refined": true
+  },
+  {
+   "line": "l01",
+   "word": "a",
+   "est": 1.711,
+   "final": 1.704,
+   "depth_db": 48.5,
+   "refined": true
+  },
+  {
+   "line": "l01",
+   "word": "feature",
+   "est": 1.886,
+   "final": 1.88,
+   "depth_db": 12.4,
+   "refined": true
+  },
+  {
+   "line": "l01",
+   "word": "I",
+   "est": 2.345,
+   "final": 2.316,
+   "depth_db": 47.9,
+   "refined": true
+  },
+  {
+   "line": "l01",
+   "word": "have.",
+   "est": 2.645,
+   "final": 2.68,
+   "depth_db": 10.3,
+   "refined": true
+  },
+  {
+   "line": "l02",
+   "word": "I",
+   "est": 3.445,
+   "final": 3.445,
+   "depth_db": 3.7,
+   "refined": false
+  },
+  {
+   "line": "l02",
+   "word": "am",
+   "est": 3.71,
+   "final": 3.71,
+   "depth_db": 4.3,
+   "refined": false
+  },
+  {
+   "line": "l02",
+   "word": "not",
+   "est": 3.784,
+   "final": 3.784,
+   "depth_db": 3.8,
+   "refined": false
+  },
+  {
+   "line": "l02",
+   "word": "okay.",
+   "est": 4.133,
+   "final": 4.172,
+   "depth_db": 45.4,
+   "refined": true
+  },
+  {
+   "line": "l03",
+   "word": "called",
+   "est": 5.061,
+   "final": 5.032,
+   "depth_db": 35.3,
+   "refined": true
+  },
+  {
+   "line": "l03",
+   "word": "Skydive.",
+   "est": 5.437,
+   "final": 5.428,
+   "depth_db": 41.0,
+   "refined": true
+  },
+  {
+   "line": "l04",
+   "word": "take",
+   "est": 6.418,
+   "final": 6.416,
+   "depth_db": 24.7,
+   "refined": true
+  },
+  {
+   "line": "l04",
+   "word": "screenshots.",
+   "est": 6.688,
+   "final": 6.68,
+   "depth_db": 46.3,
+   "refined": true
+  },
+  {
+   "line": "l04",
+   "word": "One.",
+   "est": 7.332,
+   "final": 7.336,
+   "depth_db": 29.9,
+   "refined": true
+  },
+  {
+   "line": "l04",
+   "word": "At.",
+   "est": 7.742,
+   "final": 7.736,
+   "depth_db": 50.5,
+   "refined": true
+  },
+  {
+   "line": "l04",
+   "word": "A.",
+   "est": 7.95,
+   "final": 7.944,
+   "depth_db": 19.9,
+   "refined": true
+  },
+  {
+   "line": "l04",
+   "word": "Time.",
+   "est": 8.242,
+   "final": 8.184,
+   "depth_db": 46.7,
+   "refined": true
+  },
+  {
+   "line": "l05",
+   "word": "watches",
+   "est": 9.401,
+   "final": 9.472,
+   "depth_db": 16.9,
+   "refined": true
+  },
+  {
+   "line": "l05",
+   "word": "your",
+   "est": 9.76,
+   "final": 9.676,
+   "depth_db": 39.5,
+   "refined": true
+  },
+  {
+   "line": "l05",
+   "word": "screen",
+   "est": 10.083,
+   "final": 10.072,
+   "depth_db": 48.1,
+   "refined": true
+  },
+  {
+   "line": "l05",
+   "word": "as",
+   "est": 10.412,
+   "final": 10.44,
+   "depth_db": 15.9,
+   "refined": true
+  },
+  {
+   "line": "l05",
+   "word": "live",
+   "est": 10.57,
+   "final": 10.588,
+   "depth_db": 13.9,
+   "refined": true
+  },
+  {
+   "line": "l05",
+   "word": "video.",
+   "est": 10.707,
+   "final": 10.707,
+   "depth_db": 2.9,
+   "refined": false
+  },
+  {
+   "line": "l06",
+   "word": "talk.",
+   "est": 11.625,
+   "final": 11.616,
+   "depth_db": 23.5,
+   "refined": true
+  },
+  {
+   "line": "l06",
+   "word": "It",
+   "est": 12.021,
+   "final": 12.012,
+   "depth_db": 32.2,
+   "refined": true
+  },
+  {
+   "line": "l07",
+   "word": "says",
+   "est": 13.241,
+   "final": 13.241,
+   "depth_db": 4.9,
+   "refined": false
+  },
+  {
+   "line": "l07",
+   "word": "it's",
+   "est": 13.595,
+   "final": 13.6,
+   "depth_db": 11.4,
+   "refined": true
+  },
+  {
+   "line": "l07",
+   "word": "over",
+   "est": 13.707,
+   "final": 13.704,
+   "depth_db": 10.8,
+   "refined": true
+  },
+  {
+   "line": "l07",
+   "word": "ten",
+   "est": 14.174,
+   "final": 14.176,
+   "depth_db": 46.8,
+   "refined": true
+  },
+  {
+   "line": "l07",
+   "word": "times",
+   "est": 14.419,
+   "final": 14.44,
+   "depth_db": 21.9,
+   "refined": true
+  },
+  {
+   "line": "l07",
+   "word": "faster.",
+   "est": 14.828,
+   "final": 14.852,
+   "depth_db": 18.6,
+   "refined": true
+  },
+  {
+   "line": "l08",
+   "word": "own",
+   "est": 15.653,
+   "final": 15.632,
+   "depth_db": 19.2,
+   "refined": true
+  },
+  {
+   "line": "l08",
+   "word": "test",
+   "est": 15.902,
+   "final": 15.892,
+   "depth_db": 34.9,
+   "refined": true
+  },
+  {
+   "line": "l08",
+   "word": "eleven",
+   "est": 16.137,
+   "final": 16.132,
+   "depth_db": 19.2,
+   "refined": true
+  },
+  {
+   "line": "l08",
+   "word": "minutes,",
+   "est": 16.631,
+   "final": 16.556,
+   "depth_db": 54.2,
+   "refined": true
+  },
+  {
+   "line": "l08",
+   "word": "down",
+   "est": 17.312,
+   "final": 17.312,
+   "depth_db": 38.7,
+   "refined": true
+  },
+  {
+   "line": "l08",
+   "word": "to",
+   "est": 17.604,
+   "final": 17.716,
+   "depth_db": 24.7,
+   "refined": true
+  },
+  {
+   "line": "l09",
+   "word": "That's",
+   "est": 19.033,
+   "final": 19.032,
+   "depth_db": 50.2,
+   "refined": true
+  },
+  {
+   "line": "l09",
+   "word": "incredible.",
+   "est": 19.245,
+   "final": 19.24,
+   "depth_db": 29.3,
+   "refined": true
+  },
+  {
+   "line": "l10",
+   "word": "is",
+   "est": 21.06,
+   "final": 21.084,
+   "depth_db": 18.0,
+   "refined": true
+  },
+  {
+   "line": "l10",
+   "word": "I",
+   "est": 21.591,
+   "final": 21.588,
+   "depth_db": 48.3,
+   "refined": true
+  },
+  {
+   "line": "l10",
+   "word": "it.",
+   "est": 21.861,
+   "final": 21.864,
+   "depth_db": 16.4,
+   "refined": true
+  },
+  {
+   "line": "l11",
+   "word": "it",
+   "est": 22.664,
+   "final": 22.664,
+   "depth_db": 51.1,
+   "refined": true
+  },
+  {
+   "line": "l11",
+   "word": "costs",
+   "est": 22.884,
+   "final": 22.976,
+   "depth_db": 12.7,
+   "refined": true
+  },
+  {
+   "line": "l11",
+   "word": "a",
+   "est": 23.034,
+   "final": 23.032,
+   "depth_db": 9.8,
+   "refined": true
+  },
+  {
+   "line": "l11",
+   "word": "hundred",
+   "est": 23.178,
+   "final": 23.188,
+   "depth_db": 12.9,
+   "refined": true
+  },
+  {
+   "line": "l11",
+   "word": "dollars",
+   "est": 23.588,
+   "final": 23.58,
+   "depth_db": 18.2,
+   "refined": true
+  },
+  {
+   "line": "l11",
+   "word": "a",
+   "est": 23.986,
+   "final": 23.986,
+   "depth_db": 5.8,
+   "refined": false
+  },
+  {
+   "line": "l11",
+   "word": "month.",
+   "est": 24.214,
+   "final": 24.296,
+   "depth_db": 27.5,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "only.",
+   "est": 24.865,
+   "final": 24.856,
+   "depth_db": 52.8,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "About",
+   "est": 25.379,
+   "final": 25.44,
+   "depth_db": 32.9,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "five",
+   "est": 25.762,
+   "final": 25.676,
+   "depth_db": 35.4,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "hours",
+   "est": 26.067,
+   "final": 26.06,
+   "depth_db": 12.2,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "a",
+   "est": 26.368,
+   "final": 26.356,
+   "depth_db": 33.1,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "And",
+   "est": 26.87,
+   "final": 26.876,
+   "depth_db": 9.5,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "not",
+   "est": 27.095,
+   "final": 27.088,
+   "depth_db": 41.0,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "on",
+   "est": 27.226,
+   "final": 27.196,
+   "depth_db": 13.7,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "the",
+   "est": 27.417,
+   "final": 27.42,
+   "depth_db": 39.2,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "twenty",
+   "est": 27.748,
+   "final": 27.752,
+   "depth_db": 11.3,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "dollar",
+   "est": 28.093,
+   "final": 28.088,
+   "depth_db": 22.8,
+   "refined": true
+  },
+  {
+   "line": "l12",
+   "word": "plan.",
+   "est": 28.595,
+   "final": 28.588,
+   "depth_db": 42.4,
+   "refined": true
+  },
+  {
+   "line": "l14",
+   "word": "within",
+   "est": 29.564,
+   "final": 29.592,
+   "depth_db": 11.2,
+   "refined": true
+  },
+  {
+   "line": "l14",
+   "word": "hours,",
+   "est": 30.007,
+   "final": 30.08,
+   "depth_db": 24.1,
+   "refined": true
+  },
+  {
+   "line": "l14",
+   "word": "one",
+   "est": 30.314,
+   "final": 30.34,
+   "depth_db": 47.1,
+   "refined": true
+  },
+  {
+   "line": "l14",
+   "word": "developer",
+   "est": 30.597,
+   "final": 30.72,
+   "depth_db": 12.9,
+   "refined": true
+  },
+  {
+   "line": "l14",
+   "word": "chose",
+   "est": 31.388,
+   "final": 31.404,
+   "depth_db": 42.4,
+   "refined": true
+  },
+  {
+   "line": "l14",
+   "word": "chaos.",
+   "est": 31.67,
+   "final": 31.804,
+   "depth_db": 22.1,
+   "refined": true
+  },
+  {
+   "line": "l15",
+   "word": "Boulanouar",
+   "est": 32.583,
+   "final": 32.576,
+   "depth_db": 17.4,
+   "refined": true
+  },
+  {
+   "line": "l15",
+   "word": "built",
+   "est": 33.236,
+   "final": 33.228,
+   "depth_db": 15.3,
+   "refined": true
+  },
+  {
+   "line": "l15",
+   "word": "Freefall.",
+   "est": 33.378,
+   "final": 33.376,
+   "depth_db": 37.7,
+   "refined": true
+  },
+  {
+   "line": "l16",
+   "word": "version",
+   "est": 34.462,
+   "final": 34.468,
+   "depth_db": 28.1,
+   "refined": true
+  },
+  {
+   "line": "l16",
+   "word": "about",
+   "est": 34.88,
+   "final": 34.976,
+   "depth_db": 38.6,
+   "refined": true
+  },
+  {
+   "line": "l16",
+   "word": "thirty",
+   "est": 35.149,
+   "final": 35.144,
+   "depth_db": 45.3,
+   "refined": true
+  },
+  {
+   "line": "l16",
+   "word": "minutes,",
+   "est": 35.58,
+   "final": 35.572,
+   "depth_db": 24.8,
+   "refined": true
+  },
+  {
+   "line": "l16",
+   "word": "he",
+   "est": 36.108,
+   "final": 36.096,
+   "depth_db": 30.3,
+   "refined": true
+  },
+  {
+   "line": "l16",
+   "word": "says.",
+   "est": 36.377,
+   "final": 36.52,
+   "depth_db": 10.5,
+   "refined": true
+  },
+  {
+   "line": "l17",
+   "word": "used",
+   "est": 36.993,
+   "final": 36.993,
+   "depth_db": 5.2,
+   "refined": false
+  },
+  {
+   "line": "l17",
+   "word": "Skydive.",
+   "est": 37.386,
+   "final": 37.38,
+   "depth_db": 43.2,
+   "refined": true
+  },
+  {
+   "line": "l17",
+   "word": "And",
+   "est": 37.961,
+   "final": 37.972,
+   "depth_db": 26.9,
+   "refined": true
+  },
+  {
+   "line": "l17",
+   "word": "a",
+   "est": 38.193,
+   "final": 38.216,
+   "depth_db": 45.7,
+   "refined": true
+  },
+  {
+   "line": "l17",
+   "word": "from",
+   "est": 38.688,
+   "final": 38.684,
+   "depth_db": 15.4,
+   "refined": true
+  },
+  {
+   "line": "l17",
+   "word": "my",
+   "est": 38.903,
+   "final": 38.9,
+   "depth_db": 16.5,
+   "refined": true
+  },
+  {
+   "line": "l17",
+   "word": "own",
+   "est": 39.159,
+   "final": 39.184,
+   "depth_db": 26.4,
+   "refined": true
+  },
+  {
+   "line": "l19",
+   "word": "is",
+   "est": 41.569,
+   "final": 41.592,
+   "depth_db": 12.0,
+   "refined": true
+  },
+  {
+   "line": "l19",
+   "word": "free,",
+   "est": 41.811,
+   "final": 41.836,
+   "depth_db": 18.6,
+   "refined": true
+  },
+  {
+   "line": "l19",
+   "word": "open",
+   "est": 42.141,
+   "final": 42.192,
+   "depth_db": 53.3,
+   "refined": true
+  },
+  {
+   "line": "l19",
+   "word": "source,",
+   "est": 42.38,
+   "final": 42.384,
+   "depth_db": 51.8,
+   "refined": true
+  },
+  {
+   "line": "l19",
+   "word": "and",
+   "est": 42.875,
+   "final": 42.872,
+   "depth_db": 17.5,
+   "refined": true
+  },
+  {
+   "line": "l19",
+   "word": "works",
+   "est": 42.999,
+   "final": 43.032,
+   "depth_db": 35.4,
+   "refined": true
+  },
+  {
+   "line": "l19",
+   "word": "with",
+   "est": 43.267,
+   "final": 43.264,
+   "depth_db": 44.8,
+   "refined": true
+  },
+  {
+   "line": "l19",
+   "word": "any",
+   "est": 43.594,
+   "final": 43.584,
+   "depth_db": 41.4,
+   "refined": true
+  },
+  {
+   "line": "l19",
+   "word": "model.",
+   "est": 43.856,
+   "final": 43.8,
+   "depth_db": 10.6,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "thousand",
+   "est": 45.165,
+   "final": 45.152,
+   "depth_db": 27.2,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "stars",
+   "est": 45.679,
+   "final": 45.604,
+   "depth_db": 55.6,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "and",
+   "est": 45.975,
+   "final": 45.972,
+   "depth_db": 8.1,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "a",
+   "est": 46.19,
+   "final": 46.248,
+   "depth_db": 13.8,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "hundred",
+   "est": 46.445,
+   "final": 46.488,
+   "depth_db": 11.7,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "and",
+   "est": 46.776,
+   "final": 46.776,
+   "depth_db": 42.4,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "thirty",
+   "est": 47.09,
+   "final": 47.088,
+   "depth_db": 16.5,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "thousand",
+   "est": 47.476,
+   "final": 47.472,
+   "depth_db": 13.5,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "downloads.",
+   "est": 48.026,
+   "final": 48.02,
+   "depth_db": 25.8,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "In",
+   "est": 48.621,
+   "final": 48.712,
+   "depth_db": 17.0,
+   "refined": true
+  },
+  {
+   "line": "l20",
+   "word": "days.",
+   "est": 49.149,
+   "final": 49.228,
+   "depth_db": 40.4,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "only",
+   "est": 50.021,
+   "final": 50.044,
+   "depth_db": 45.3,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "pay",
+   "est": 50.346,
+   "final": 50.344,
+   "depth_db": 11.2,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "for",
+   "est": 50.575,
+   "final": 50.58,
+   "depth_db": 49.7,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "the",
+   "est": 50.826,
+   "final": 50.826,
+   "depth_db": 2.1,
+   "refined": false
+  },
+  {
+   "line": "l22",
+   "word": "AI",
+   "est": 51.196,
+   "final": 51.216,
+   "depth_db": 36.5,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "plug",
+   "est": 51.656,
+   "final": 51.8,
+   "depth_db": 38.1,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "Gemini,",
+   "est": 52.151,
+   "final": 52.144,
+   "depth_db": 53.7,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "Groq",
+   "est": 52.978,
+   "final": 52.996,
+   "depth_db": 29.9,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "and",
+   "est": 53.312,
+   "final": 53.4,
+   "depth_db": 55.9,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "OpenRouter",
+   "est": 53.561,
+   "final": 53.604,
+   "depth_db": 56.7,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "all",
+   "est": 54.409,
+   "final": 54.408,
+   "depth_db": 51.2,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "give",
+   "est": 54.659,
+   "final": 54.656,
+   "depth_db": 15.6,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "free",
+   "est": 54.935,
+   "final": 54.932,
+   "depth_db": 11.6,
+   "refined": true
+  },
+  {
+   "line": "l22",
+   "word": "keys.",
+   "est": 55.212,
+   "final": 55.208,
+   "depth_db": 11.2,
+   "refined": true
+  },
+  {
+   "line": "l24",
+   "word": "apply.",
+   "est": 56.218,
+   "final": 56.22,
+   "depth_db": 52.2,
+   "refined": true
+  },
+  {
+   "line": "l24",
+   "word": "Windows",
+   "est": 56.676,
+   "final": 56.688,
+   "depth_db": 29.6,
+   "refined": true
+  },
+  {
+   "line": "l24",
+   "word": "and",
+   "est": 57.158,
+   "final": 57.16,
+   "depth_db": 11.3,
+   "refined": true
+  },
+  {
+   "line": "l24",
+   "word": "Linux",
+   "est": 57.399,
+   "final": 57.412,
+   "depth_db": 6.3,
+   "refined": true
+  },
+  {
+   "line": "l24",
+   "word": "are",
+   "est": 57.861,
+   "final": 57.856,
+   "depth_db": 34.5,
+   "refined": true
+  },
+  {
+   "line": "l24",
+   "word": "previews.",
+   "est": 58.075,
+   "final": 58.084,
+   "depth_db": 46.6,
+   "refined": true
+  },
+  {
+   "line": "l25",
+   "word": "in",
+   "est": 59.218,
+   "final": 59.228,
+   "depth_db": 11.8,
+   "refined": true
+  },
+  {
+   "line": "l25",
+   "word": "dry-run",
+   "est": 59.421,
+   "final": 59.388,
+   "depth_db": 9.0,
+   "refined": true
+  },
+  {
+   "line": "l25",
+   "word": "mode.",
+   "est": 59.982,
+   "final": 59.982,
+   "depth_db": 2.3,
+   "refined": false
+  },
+  {
+   "line": "l25",
+   "word": "Escape",
+   "est": 60.397,
+   "final": 60.348,
+   "depth_db": 15.3,
+   "refined": true
+  },
+  {
+   "line": "l25",
+   "word": "twice",
+   "est": 61.023,
+   "final": 61.08,
+   "depth_db": 55.6,
+   "refined": true
+  },
+  {
+   "line": "l25",
+   "word": "stops",
+   "est": 61.252,
+   "final": 61.168,
+   "depth_db": 21.4,
+   "refined": true
+  },
+  {
+   "line": "l25",
+   "word": "it.",
+   "est": 61.564,
+   "final": 61.492,
+   "depth_db": 51.4,
+   "refined": true
+  },
+  {
+   "line": "l26",
+   "word": "Freefall",
+   "est": 62.48,
+   "final": 62.472,
+   "depth_db": 26.9,
+   "refined": true
+  },
+  {
+   "line": "l26",
+   "word": "on",
+   "est": 63.051,
+   "final": 63.051,
+   "depth_db": 3.3,
+   "refined": false
+  },
+  {
+   "line": "l26",
+   "word": "GitHub.",
+   "est": 63.291,
+   "final": 63.292,
+   "depth_db": 14.3,
+   "refined": true
+  },
+  {
+   "line": "l27",
+   "word": "Anthropic?",
+   "est": 64.316,
+   "final": 64.336,
+   "depth_db": 16.7,
+   "refined": true
+  },
+  {
+   "line": "l27",
+   "word": "Live",
+   "est": 65.066,
+   "final": 65.068,
+   "depth_db": 50.9,
+   "refined": true
+  },
+  {
+   "line": "l27",
+   "word": "video.",
+   "est": 65.425,
+   "final": 65.456,
+   "depth_db": 13.7,
+   "refined": true
+  },
+  {
+   "line": "l27",
+   "word": "Please.",
+   "est": 65.953,
+   "final": 65.952,
+   "depth_db": 16.3,
+   "refined": true
+  }
+ ],
+ "summary": {
+  "words_checked": 138,
+  "words_snapped": 127,
+  "mean_abs_shift_ms": 26.5,
+  "max_abs_shift_ms": 144.0,
+  "line_onset_max_abs_ms": 98
+ }
+}

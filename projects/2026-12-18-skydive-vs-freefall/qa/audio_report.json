@@ -1,0 +1,22 @@
+{
+ "layers": [
+  "voice audio/voice/voice.wav lufs -16.0",
+  "music audio/music/music.wav -> -25.0 LUFS under voice",
+  "bed room_tone at -44 dB RMS",
+  "95 sfx"
+ ],
+ "lufs": -14.11,
+ "true_peak_dbtp": -1.5,
+ "seconds": 67.028,
+ "music_a": {
+  "style": "comedy",
+  "bpm": 121.951,
+  "key": "C"
+ },
+ "music_b": {
+  "style": "upbeat",
+  "bpm": 120.291,
+  "key": "G"
+ },
+ "switch_at": 29.22
+}
