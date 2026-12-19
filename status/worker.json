@@ -1,6 +1,6 @@
 {
-  "state": "online",
-  "time": "2026-12-19T16:10:41Z",
+  "state": "stopped",
+  "time": "2026-12-19T16:12:32Z",
   "gpu": "no GPU detected",
   "worker_version": "2.1",
   "runtime": "cpu",
@@ -12,8 +12,8 @@
   "vram_used_mb": "?",
   "vram_total_mb": "?",
   "temp_c": "?",
-  "disk_free_gb": 115.3,
-  "current_job": "001_skydive_vs_freefall_final",
+  "disk_free_gb": 115.2,
+  "current_job": null,
   "queue": 0,
   "jobs_done": 0
 }
